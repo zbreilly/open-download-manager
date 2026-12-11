@@ -14,7 +14,7 @@
 //! only to the repository's own host (never to the CDN it redirects to).
 //! Which host may have which token is decided in one place, [`pick_token`].
 
-use crate::model::{AddRequest, Checksum};
+use crate::model::{AddRequest, Checksum, HfRecord};
 use crate::util;
 use crate::CoreError;
 use futures_util::StreamExt;
@@ -88,6 +88,17 @@ pub struct HfFile {
     /// SHA-256 of the content, for files kept in LFS / Xet
     #[serde(default)]
     pub sha256: Option<String>,
+    /// the git blob id of the file (for an LFS / Xet file, of its pointer)
+    #[serde(default)]
+    pub oid: Option<String>,
+}
+
+impl HfFile {
+    /// What the Hub and the `hf` tool call the file's version: its SHA-256
+    /// when it is kept in LFS / Xet, its git blob id otherwise.
+    pub fn etag(&self) -> Option<&str> {
+        self.sha256.as_deref().or(self.oid.as_deref())
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -403,6 +414,8 @@ struct TreeEntry {
     #[serde(default)]
     size: u64,
     #[serde(default)]
+    oid: Option<String>,
+    #[serde(default)]
     lfs: Option<LfsInfo>,
 }
 
@@ -535,9 +548,10 @@ pub async fn list(
                 .lfs
                 .as_ref()
                 .map(|l| l.oid.trim().to_ascii_lowercase())
-                .filter(|o| o.len() == 64 && o.chars().all(|c| c.is_ascii_hexdigit()));
+                .filter(|o| is_hex(o, 64));
             let size = e.lfs.as_ref().and_then(|l| l.size).unwrap_or(e.size);
-            files.push(HfFile { path: e.path, size, sha256 });
+            let oid = e.oid.map(|o| o.trim().to_ascii_lowercase()).filter(|o| is_hex(o, 40));
+            files.push(HfFile { path: e.path, size, sha256, oid });
         }
     }
     files.sort_by(|a, b| a.path.cmp(&b.path));
@@ -598,14 +612,119 @@ pub fn local_target(root: &Path, repo_path: &str) -> Option<(PathBuf, String)> {
     Some((dir, name))
 }
 
-/// The size of each file already saved where a pull would put it.
-pub fn existing(root: &Path, paths: &[String]) -> Vec<Option<u64>> {
-    paths
+fn is_hex(s: &str, len: usize) -> bool {
+    s.len() == len && s.chars().all(|c| c.is_ascii_hexdigit())
+}
+
+// ---------------------------------------------------------------- records
+//
+// The `hf` tool, downloading into a folder (`hf download --local-dir`),
+// keeps a record of each file it fetched: `.cache/huggingface/download/
+// <path>.metadata`, three lines (commit, etag, the time it was written).
+// It takes a file as up to date when the record is newer than the file and
+// names the commit asked for or the file's current etag. The app writes the
+// same records, so each tool knows the other's files.
+
+/// Where the `hf` tool expects a repository file under `root`: its path
+/// as it is. `None` when making it safe for this system changed the name
+/// (the tool wouldn't look for it where the app saved it).
+fn hf_target(root: &Path, repo_path: &str) -> Option<PathBuf> {
+    let parts: Vec<&str> = repo_path.split('/').collect();
+    if parts.iter().any(|p| p.is_empty() || *p == "." || *p == ".." || p.contains('\\')) {
+        return None;
+    }
+    let (dir, name) = local_target(root, repo_path)?;
+    let mut raw = root.to_path_buf();
+    raw.extend(&parts);
+    (raw == dir.join(name)).then_some(raw)
+}
+
+/// The `hf` tool's bookkeeping folder in a local folder.
+fn hf_dir(root: &Path) -> PathBuf {
+    root.join(".cache").join("huggingface")
+}
+
+fn record_path(root: &Path, repo_path: &str) -> PathBuf {
+    let mut p = hf_dir(root).join("download");
+    p.extend(repo_path.split('/'));
+    let mut name = p.file_name().map(|n| n.to_os_string()).unwrap_or_default();
+    name.push(".metadata");
+    p.set_file_name(name);
+    p
+}
+
+/// The tool's tag for folders backup programs may skip.
+const CACHEDIR_TAG: &str = "Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by huggingface_hub.\n# For information about cache directory tags, see:\n#\thttps://bford.info/cachedir/\n";
+
+/// Record that `file`, a completed download, is the repository file `rec`
+/// describes. `Ok(false)`: nothing written, because the file isn't where
+/// the `hf` tool would look for it (it was renamed) or the record is not
+/// one the tool would read.
+pub fn write_record(rec: &HfRecord, file: &Path) -> std::io::Result<bool> {
+    let root = PathBuf::from(&rec.root);
+    if hf_target(&root, &rec.path).as_deref() != Some(file)
+        || !is_hex(&rec.commit, 40)
+        || !(is_hex(&rec.etag, 40) || is_hex(&rec.etag, 64))
+    {
+        return Ok(false);
+    }
+    let dir = hf_dir(&root);
+    std::fs::create_dir_all(&dir)?;
+    // like the tool: keep the folder out of git and out of backups
+    for (name, text) in [(".gitignore", "*"), ("CACHEDIR.TAG", CACHEDIR_TAG)] {
+        let p = dir.join(name);
+        if !p.exists() {
+            let _ = std::fs::write(p, text);
+        }
+    }
+    let path = record_path(&root, &rec.path);
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs_f64();
+    // written whole and then moved into place: the tool never reads half a record
+    let tmp = path.with_extension("metadata.odm-tmp");
+    std::fs::write(&tmp, format!("{}\n{}\n{now:.6}\n", rec.commit, rec.etag))?;
+    std::fs::rename(&tmp, &path)?;
+    Ok(true)
+}
+
+/// The `hf` tool's record of a file, if there is one it would trust: the
+/// file is there and was not changed after the record was written.
+fn read_record(root: &Path, repo_path: &str) -> Option<(String, String)> {
+    let file = hf_target(root, repo_path)?;
+    let text = std::fs::read_to_string(record_path(root, repo_path)).ok()?;
+    let mut lines = text.lines().map(str::trim);
+    let (commit, etag, ts) = (lines.next()?, lines.next()?, lines.next()?.parse::<f64>().ok()?);
+    let modified = std::fs::metadata(&file).ok()?.modified().ok()?;
+    let mtime = modified.duration_since(std::time::UNIX_EPOCH).ok()?.as_secs_f64();
+    (mtime - 1.0 <= ts).then(|| (commit.to_string(), etag.to_string()))
+}
+
+/// A repository file already saved where a pull would put it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LocalFile {
+    pub size: u64,
+    /// what the download record (the app's or the `hf` tool's) says: the
+    /// version listed at `sha` (`true`), another one (`false`), or there is
+    /// no record to go by (`None`)
+    pub current: Option<bool>,
+}
+
+/// Each file of a listing (at commit `sha`) already saved under `root`.
+pub fn existing(root: &Path, files: &[HfFile], sha: &str) -> Vec<Option<LocalFile>> {
+    files
         .iter()
-        .map(|p| {
-            let (dir, name) = local_target(root, p)?;
+        .map(|f| {
+            let (dir, name) = local_target(root, &f.path)?;
             let m = std::fs::metadata(dir.join(name)).ok()?;
-            m.is_file().then_some(m.len())
+            if !m.is_file() {
+                return None;
+            }
+            let current = read_record(root, &f.path)
+                .map(|(commit, etag)| commit.eq_ignore_ascii_case(sha) || f.etag().is_some_and(|e| e.eq_ignore_ascii_case(&etag)));
+            Some(LocalFile { size: m.len(), current })
         })
         .collect()
 }
@@ -649,6 +768,17 @@ pub fn requests(p: &HfPull, token: Option<&str>) -> Result<Vec<AddRequest>, Core
     let mut out = vec![];
     for f in &p.files {
         let Some((dir, name)) = local_target(&root, &f.path) else { continue };
+        // the `hf` tool's record, written when the file is complete (only
+        // for a file at the very path the tool would look for it)
+        let record = match (f.etag(), hf_target(&root, &f.path)) {
+            (Some(etag), Some(_)) if is_hex(&p.sha, 40) => Some(HfRecord {
+                root: root.to_string_lossy().into_owned(),
+                path: f.path.clone(),
+                commit: p.sha.to_ascii_lowercase(),
+                etag: etag.to_ascii_lowercase(),
+            }),
+            _ => None,
+        };
         out.push(AddRequest {
             url: file_url(&p.repo, &p.sha, &f.path),
             file_name: Some(name),
@@ -662,6 +792,7 @@ pub fn requests(p: &HfPull, token: Option<&str>) -> Result<Vec<AddRequest>, Core
             on_exists: Some("overwrite".into()),
             description: Some(format!("{} @ {short}: {}", p.repo.id, f.path)),
             total_bytes: Some(f.size).filter(|s| *s > 0),
+            hf_record: record,
             ..Default::default()
         });
     }
@@ -749,9 +880,9 @@ mod tests {
             repo: p("a/b"),
             sha: "0123456789abcdef0123456789abcdef01234567".into(),
             files: vec![
-                HfFile { path: "w/model.safetensors".into(), size: 10, sha256: Some("ab".repeat(32)) },
-                HfFile { path: "../x".into(), size: 1, sha256: None },
-                HfFile { path: "README.md".into(), size: 0, sha256: None },
+                HfFile { path: "w/model.safetensors".into(), size: 10, sha256: Some("ab".repeat(32)), oid: None },
+                HfFile { path: "../x".into(), size: 1, sha256: None, oid: None },
+                HfFile { path: "README.md".into(), size: 0, sha256: None, oid: Some("cd".repeat(20)) },
             ],
             base_dir: "/dl".into(),
             folder: "b".into(),
@@ -769,6 +900,11 @@ mod tests {
         assert_eq!(r.headers, vec![("Authorization".to_string(), "Bearer hf_x".to_string())]);
         assert_eq!(r.total_bytes, Some(10));
         assert!(reqs[1].checksum.is_none() && reqs[1].total_bytes.is_none());
+        // the `hf` tool's record: the SHA-256 of an LFS file, the blob id of another
+        let rec = reqs[0].hf_record.as_ref().unwrap();
+        assert_eq!((rec.path.as_str(), rec.etag.as_str()), ("w/model.safetensors", "ab".repeat(32).as_str()));
+        assert_eq!(PathBuf::from(&rec.root), Path::new("/dl").join("b"));
+        assert_eq!(reqs[1].hf_record.as_ref().unwrap().etag, "cd".repeat(20));
         assert!(requests(&HfPull { base_dir: " ".into(), ..pull.clone() }, None).is_err());
         assert!(requests(&pull, None).unwrap()[0].headers.is_empty());
     }
@@ -798,6 +934,47 @@ mod tests {
         let port = p("https://mirror.example:8443/a/b");
         assert_eq!(pick_token(&port, Some("hf_typed"), saved, true, Some("mirror.example")), None);
         assert_eq!(pick_token(&port, Some("hf_typed"), saved, true, Some("mirror.example:8443")).as_deref(), Some("hf_typed"));
+    }
+
+    #[test]
+    fn records_like_the_hf_tool() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("repo");
+        let commit = "0123456789abcdef0123456789abcdef01234567".to_string();
+        let file = root.join("onnx").join("model.onnx");
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(&file, b"weights").unwrap();
+        let f = HfFile { path: "onnx/model.onnx".into(), size: 7, sha256: Some("ab".repeat(32)), oid: None };
+        // no record yet: nothing to go by but the size
+        assert_eq!(existing(&root, std::slice::from_ref(&f), &commit), vec![Some(LocalFile { size: 7, current: None })]);
+
+        let rec = HfRecord { root: root.to_string_lossy().into(), path: f.path.clone(), commit: commit.clone(), etag: "ab".repeat(32) };
+        assert!(write_record(&rec, &file).unwrap());
+        let text = std::fs::read_to_string(root.join(".cache/huggingface/download/onnx/model.onnx.metadata")).unwrap();
+        let lines: Vec<&str> = text.lines().collect();
+        assert_eq!((lines[0], lines[1]), (commit.as_str(), "ab".repeat(32).as_str()));
+        assert!(lines[2].parse::<f64>().unwrap() > 1.7e9);
+        assert_eq!(std::fs::read_to_string(root.join(".cache/huggingface/.gitignore")).unwrap(), "*");
+        assert!(root.join(".cache/huggingface/CACHEDIR.TAG").is_file());
+
+        // the same commit, or another commit where the file didn't change: current
+        assert_eq!(existing(&root, std::slice::from_ref(&f), &commit)[0].as_ref().unwrap().current, Some(true));
+        let other = "f".repeat(40);
+        assert_eq!(existing(&root, std::slice::from_ref(&f), &other)[0].as_ref().unwrap().current, Some(true));
+        // another commit where it did change: outdated, whatever its size
+        let changed = HfFile { sha256: Some("ef".repeat(32)), ..f.clone() };
+        assert_eq!(existing(&root, &[changed], &other)[0].as_ref().unwrap().current, Some(false));
+
+        // a file changed after its record was written: the record is not trusted
+        let later = std::time::SystemTime::now() + std::time::Duration::from_secs(60);
+        std::fs::File::options().write(true).open(&file).unwrap().set_modified(later).unwrap();
+        assert_eq!(existing(&root, std::slice::from_ref(&f), &commit)[0].as_ref().unwrap().current, None);
+
+        // a file saved under another name than the tool would look for: no record
+        let renamed = HfRecord { path: "onnx/model:1.onnx".into(), ..rec.clone() };
+        assert!(!write_record(&renamed, &root.join("onnx").join("model_1.onnx")).unwrap());
+        assert!(!write_record(&rec, &root.join("elsewhere.onnx")).unwrap());
+        assert!(!write_record(&HfRecord { commit: "main".into(), ..rec }, &file).unwrap());
     }
 
     #[test]

@@ -498,14 +498,20 @@ pub async fn hf_list(
     odm_core::hf::list(&client, &r, token.as_deref(), &s.user_agent).await.map_err(err)
 }
 
-/// The size of each repository file already saved where a pull would put it.
+/// Each repository file already saved where a pull would put it, and whether
+/// its download record says it is the version listed.
 #[tauri::command]
-pub async fn hf_existing(base_dir: String, folder: String, paths: Vec<String>) -> R<Vec<Option<u64>>> {
+pub async fn hf_existing(
+    base_dir: String,
+    folder: String,
+    files: Vec<odm_core::hf::HfFile>,
+    sha: String,
+) -> R<Vec<Option<odm_core::hf::LocalFile>>> {
     if base_dir.trim().is_empty() {
-        return Ok(vec![None; paths.len()]);
+        return Ok(vec![None; files.len()]);
     }
     let root = odm_core::hf::root_dir(&base_dir, &folder);
-    tauri::async_runtime::spawn_blocking(move || odm_core::hf::existing(&root, &paths)).await.map_err(err)
+    tauri::async_runtime::spawn_blocking(move || odm_core::hf::existing(&root, &files, &sha)).await.map_err(err)
 }
 
 /// Add a download for each chosen file of a listed repository.

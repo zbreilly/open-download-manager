@@ -796,6 +796,7 @@ impl Manager {
                 retries_used: 0,
                 on_exists: Some(policy),
                 description: req.description.clone(),
+                hf_record: req.hf_record.clone(),
                 auto_name,
                 auto_dir,
                 restarts: 0,
@@ -1929,12 +1930,13 @@ impl Manager {
                         e.d.checksum_ok == Some(false),
                         e.d.url.clone(),
                         e.d.referrer.clone(),
+                        e.d.hf_record.clone(),
                     ))
                 }
                 _ => None,
             }
         };
-        let Some((final_path, checksum, policy, prior_bad, url, referrer)) = info else {
+        let Some((final_path, checksum, policy, prior_bad, url, referrer, hf_record)) = info else {
             self.finish_run(id, rt, None);
             return;
         };
@@ -2073,6 +2075,15 @@ impl Manager {
         };
         if let Some(q) = queue_id {
             *self.inner.state.lock().queue_completed.entry(q).or_insert(0) += 1;
+        }
+        // a Hugging Face file: tell the `hf` tool it is here and up to date
+        // (after the file is in place and verified, so the record is newer)
+        if let (true, Some(rec)) = (completed, hf_record) {
+            let file = dest.clone();
+            let wrote = tokio::task::spawn_blocking(move || crate::hf::write_record(&rec, &file)).await;
+            if let Ok(Err(e)) = wrote {
+                tracing::warn!("could not write the Hugging Face download record: {e}");
+            }
         }
         self.changed(id);
         if let Some(d) = self.get(id) {

@@ -40,7 +40,7 @@ fn a_downloads_token_stays_in_the_engine() {
     let pull = hf::HfPull {
         repo: hf::parse("a/b", hf::RepoKind::Model).unwrap(),
         sha: "0123456789abcdef0123456789abcdef01234567".into(),
-        files: vec![hf::HfFile { path: "config.json".into(), size: 10, sha256: None }],
+        files: vec![hf::HfFile { path: "config.json".into(), size: 10, sha256: None, oid: None }],
         base_dir: dir.path().join("dl").to_string_lossy().into_owned(),
         folder: "b".into(),
         start: false,

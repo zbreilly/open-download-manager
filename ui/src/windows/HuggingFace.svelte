@@ -30,7 +30,8 @@
   let busy = $state(false);
   let err = $state('');
   let listing = $state<HfListing | null>(null);
-  type Row = { path: string; size: number; sha256: string | null; ext: string; on: boolean; have: number | null };
+  /** `have`: the size of a file already saved there; `current`: what its download record says (null: none). */
+  type Row = { path: string; size: number; sha256: string | null; oid: string | null; ext: string; on: boolean; have: number | null; current: boolean | null };
   let rows = $state<Row[]>([]);
   let filterText = $state('');
   let baseDir = $state('');
@@ -86,8 +87,10 @@
   /** Selected files that would take the place of a different file already there. */
   const replacing = $derived(chosen.filter((r) => r.have !== null && !isSaved(r)).length);
 
+  /** This version is already saved: its download record says so, or, with no record, the size matches. */
   function isSaved(r: Row) {
-    return r.have !== null && r.have === r.size;
+    if (r.have === null) return false;
+    return r.current ?? r.have === r.size;
   }
 
   function extOf(p: string) {
@@ -115,7 +118,7 @@
       kind = l.repo.kind;
       folder = l.repo.id.split('/').pop() || l.repo.id;
       const focus = l.repo.focus;
-      rows = l.files.map((x) => ({ ...x, ext: extOf(x.path), on: focus ? x.path === focus : true, have: null }));
+      rows = l.files.map((x) => ({ ...x, oid: x.oid ?? null, ext: extOf(x.path), on: focus ? x.path === focus : true, have: null, current: null }));
       if (!rows.length) err = l.repo.subpath ? 'That folder has no files.' : 'This repository has no files.';
       else if (focus && !rows.some((r) => r.on)) err = `“${focus}” is not in this revision.`;
       freshPending = true;
@@ -137,10 +140,13 @@
     const seq = ++checkSeq;
     if (!rows.length) return;
     try {
-      const have = await api.hfExisting(baseDir.trim(), folder.trim(), rows.map((r) => r.path));
+      if (!listing) return;
+      const have = await api.hfExisting(baseDir.trim(), folder.trim(),
+        rows.map((r) => ({ path: r.path, size: r.size, sha256: r.sha256, oid: r.oid })), listing.sha);
       if (seq !== checkSeq) return;
       rows.forEach((r, i) => {
-        r.have = have[i] ?? null;
+        r.have = have[i]?.size ?? null;
+        r.current = have[i]?.current ?? null;
         if (freshPending && isSaved(r)) r.on = false;
       });
       freshPending = false;
@@ -195,7 +201,7 @@
     try {
       await api.hfPull({
         repo: listing.repo, sha: listing.sha,
-        files: chosen.map((r) => ({ path: r.path, size: r.size, sha256: r.sha256 })),
+        files: chosen.map((r) => ({ path: r.path, size: r.size, sha256: r.sha256, oid: r.oid })),
         baseDir: baseDir.trim(), folder: folder.trim(), start,
         queueId: queueId || (start ? null : 'main'), connections: settings?.defaultConnections,
       }, token.trim() || null, auth.login && useLogin, mirrorOk || null);
@@ -327,7 +333,7 @@
           <input type="checkbox" bind:checked={r.on} />
           <FileBadge ext={r.ext} />
           <span class="ellipsis mono nm" title={r.path}>{r.path}</span>
-          <span class="muted small tagcell">{#if isSaved(r)}<span class="tag" title="A file of this size is already saved there">Saved</span>{:else if r.have !== null}<span class="tag warn" title="A different file of this name is saved there; it will be replaced">Replace</span>{/if}</span>
+          <span class="muted small tagcell">{#if isSaved(r)}<span class="tag" title={r.current ? 'This version is already saved there (its download record says so)' : 'A file of this size is already saved there (no download record to confirm its version)'}>Saved</span>{:else if r.have !== null}<span class="tag warn" title={r.current === false ? 'An older version is saved there; it will be replaced' : 'A different file of this name is saved there; it will be replaced'}>Replace</span>{/if}</span>
           <span class="mono muted small sz">{f.bytes(r.size)}</span>
         </label>
       {:else}

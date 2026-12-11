@@ -4,6 +4,10 @@ Color profiles for Open Download Manager. Each `.odmtheme` file is one profile w
 
 ## Use one
 
+Sakura, Matrix Terminal and LCARS (TNG) are built into the app: open the Theme studio, pick one under **Built in** and press **Save & use**. Their files are here too, and are what the app is built from.
+
+For the others:
+
 1. Download a file below.
 2. In the app, open the Theme studio (More menu, or Settings → Appearance → Theme studio).
 3. Press **Import…** and pick the file. Every open window shows the theme straight away.
@@ -33,20 +37,32 @@ Deep teal with green accents and a soft glow, over northern lights.
 
 ### Sakura
 
-A light theme in cream and rose, with rounder corners.
+Twilight plum glass with soft rose outlines, over a cherry blossom evening by a lake, with petals drifting across the windows. Set in Nunito and M PLUS 1 Code. Uses the *Soft glass* interface style.
 
 [Download sakura.odmtheme](https://github.com/zbreilly/open-download-manager/raw/main/themes/sakura.odmtheme)
 
 ![The main window with the Sakura theme](previews/sakura.png)
 
-### Terminal
+### Matrix Terminal
 
-Green on black with square corners, and everything set in JetBrains Mono.
+A green-phosphor CRT: square wireframe boxes, scanlines, inverted highlights, a blinking cursor and code falling behind the panels. Set in VT323 and Share Tech Mono. Uses the *CRT terminal* interface style.
 
 [Download terminal.odmtheme](https://github.com/zbreilly/open-download-manager/raw/main/themes/terminal.odmtheme)
 
-![The main window with the Terminal theme](previews/terminal.png)
+![The main window with the Matrix Terminal theme](previews/terminal.png)
+
+### LCARS (TNG)
+
+A starship console: colour-blocked pill buttons, curved elbow bars, condensed capitals in Antonio on black, and an emblem below the sidebar. Uses the *Starship deck* interface style.
+
+[Download lcars.odmtheme](https://github.com/zbreilly/open-download-manager/raw/main/themes/lcars.odmtheme)
+
+## Fonts
+
+Sakura, Matrix Terminal and LCARS (TNG) carry their fonts inside the file. All of them are under the SIL Open Font License 1.1; the licences are in [`fonts`](fonts): Antonio, M PLUS 1 Code, Nunito, Share Tech Mono and VT323.
 
 ## Make your own
 
-Start from any profile in the Theme studio, change what you like, and press **Export…** to save it as a `.odmtheme` file you can share. The background pictures in Synthwave and Aurora were drawn for this project.
+Start from any profile in the Theme studio, change what you like, and press **Export…** to save it as a `.odmtheme` file you can share. The background pictures in Synthwave, Aurora and Sakura were drawn for this project.
+
+The Theme studio also imports Claude Prism's `.prismtheme` files.

@@ -138,6 +138,22 @@ export interface AddRequest {
 
 export interface GrabbedLink { url: string; fileName: string; ext: string; category: string; source: string }
 
+export type HfKind = 'model' | 'dataset' | 'space';
+export interface HfRef { endpoint: string; kind: HfKind; id: string; revision: string; subpath: string; focus: string | null }
+export interface HfFile { path: string; size: number; sha256: string | null; oid?: string | null }
+/** A repository file already saved: `current` is what its download record says (null: no record). */
+export interface HfLocalFile { size: number; current: boolean | null }
+export interface HfListing {
+  repo: HfRef; sha: string; private: boolean; gated: string | null;
+  /** 'token-needed' | 'denied' when the files can't be fetched as things stand */
+  access: string | null;
+  files: HfFile[]; truncated: boolean;
+}
+export interface HfPull {
+  repo: HfRef; sha: string; files: HfFile[]; baseDir: string; folder: string;
+  start: boolean; queueId: string | null; connections?: number;
+}
+
 export const api = {
   listDownloads: () => invoke<Download[]>('list_downloads'),
   getDownload: (id: string) => invoke<Download | null>('get_download', { id }),
@@ -176,6 +192,17 @@ export const api = {
   expandBatch: (pattern: string) => invoke<string[]>('expand_batch', { pattern }),
   grab: (url: string, depth: number, extensions: string[], sameHost = true) =>
     invoke<GrabbedLink[]>('grab', { url, depth, extensions, sameHost }),
+  /** Which tokens there are (never the tokens): the CLI login's, and a remembered one ('saved' | 'locked'). */
+  hfAuth: () => invoke<{ login: boolean; saved: 'saved' | 'locked' | null }>('hf_auth'),
+  /** Remember a token, sealed by the system; an empty one forgets it. */
+  hfSaveToken: (token: string) => invoke<void>('hf_save_token', { token }),
+  /** `mirrorHost`: the host other than huggingface.co the user agreed to send the typed token to (the engine checks it). */
+  hfList: (input: string, kind: HfKind, token: string | null, useLogin: boolean, mirrorHost: string | null) =>
+    invoke<HfListing>('hf_list', { input, kind, token, useLogin, mirrorHost }),
+  hfExisting: (baseDir: string, folder: string, files: HfFile[], sha: string) =>
+    invoke<(HfLocalFile | null)[]>('hf_existing', { baseDir, folder, files, sha }),
+  hfPull: (pull: HfPull, token: string | null, useLogin: boolean, mirrorHost: string | null) =>
+    invoke<string[]>('hf_pull', { pull, token, useLogin, mirrorHost }),
   openWindow: (view: string, key?: string | null, params?: unknown) =>
     invoke<void>('open_window', { view, key: key ?? null, params: params ?? null }),
   takeParams: (token: string) => invoke<any>('take_params', { token }),

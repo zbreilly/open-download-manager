@@ -6,6 +6,7 @@
 //! * `manager`  — download list, queues, scheduler, limits, events
 //! * `store`    — SQLite persistence
 //! * `grabber`  — site grabber (link extraction)
+//! * `hf`       — Hugging Face Hub repositories (list files, pull them)
 //! * `util`     — names, categories, batch patterns, hashing
 //! * `pairing`  — shared key and sealed messages for the browser extension
 //! * `secret`   — protection of stored cookies, passwords and keys
@@ -15,6 +16,7 @@ pub mod dash;
 pub mod ftp;
 pub mod hls;
 pub mod grabber;
+pub mod hf;
 pub mod limiter;
 pub mod manager;
 pub mod model;

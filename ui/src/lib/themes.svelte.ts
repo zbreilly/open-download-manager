@@ -6,6 +6,10 @@
 // sets them on <html>, so a profile overrides the built-in light/dark themes
 // without touching the stylesheet.
 //
+// A profile can also pick an interface style (<html data-theme-style>, see
+// theme-styles.css), which reshapes the windows rather than recolouring them,
+// and two ambient effects drawn behind or over the windows (lib/effects).
+//
 // Storage (the app's key-value store, shared by all windows):
 //   theme_profiles      JSON array of the user's saved profiles
 //   theme_active        id of the profile in use ('' = built-in light/dark)
@@ -15,6 +19,12 @@
 // saved state).
 import { api, on } from './ipc';
 import { setThemeOverride } from './theme';
+import { setMatrixRain } from './effects/matrix-rain';
+import { setSakuraPetals } from './effects/sakura-petals';
+// the ready-made themes that are built in (see "themes that ship with the app")
+import lcarsProfile from '../../../themes/lcars.odmtheme?profile';
+import sakuraProfile from '../../../themes/sakura.odmtheme?profile';
+import terminalProfile from '../../../themes/terminal.odmtheme?profile';
 
 // ------------------------------------------------------------------ model
 
@@ -108,6 +118,21 @@ export const BUTTON_SLOTS = [
   { icon: 'copy-link', label: 'Copy link' },
 ] as const;
 
+/**
+ * Interface styles: how the windows are shaped, beyond their colours.
+ * Each one is a block of rules in theme-styles.css keyed on <html data-theme-style>.
+ */
+export const LAYOUT_STYLES = [
+  { value: 'standard', label: 'Standard', hint: 'Rounded glass panels.' },
+  { value: 'lcars', label: 'Starship deck', hint: 'Colour-blocked pill buttons, curved elbow bars and black consoles, in condensed capitals.' },
+  { value: 'matrix', label: 'CRT terminal', hint: 'Square wireframe boxes, scanlines, inverted highlights and a blinking cursor.' },
+  { value: 'sakura', label: 'Soft glass', hint: 'Frosted plum glass with soft rose outlines.' },
+] as const;
+export type LayoutStyle = (typeof LAYOUT_STYLES)[number]['value'];
+const LAYOUT_IDS = new Set<string>(LAYOUT_STYLES.map((s) => s.value));
+/** Strongest code rain: past this the rain is louder than the text. */
+export const MAX_RAIN = 0.65;
+
 export interface ThemeProfile {
   v: 1;
   id: string;
@@ -115,6 +140,12 @@ export interface ThemeProfile {
   builtin?: boolean;
   /** Which built-in theme the profile sits on (native controls, scrollbars). */
   base: 'dark' | 'light';
+  /** How the windows are shaped (see LAYOUT_STYLES). */
+  layoutStyle: LayoutStyle;
+  /** 0..MAX_RAIN: falling code behind the panels; 0 is off. Off while the window background has a picture. */
+  matrixRain: number;
+  /** 0..1: cherry blossom petals drifting over the windows; 0 is off. */
+  sakuraPetals: number;
   colors: ThemeColors;
   /** 0..1: how see-through the panels and the header/sidebar are. */
   panelOpacity: number;
@@ -234,7 +265,7 @@ const LIGHT: ThemeColors = {
 
 function make(id: string, name: string, base: 'dark' | 'light', colors: Partial<ThemeColors>, rest: Partial<ThemeProfile> = {}): ThemeProfile {
   return {
-    v: 1, id, name, builtin: true, base,
+    v: 1, id, name, builtin: true, base, layoutStyle: 'standard', matrixRain: 0, sakuraPetals: 0,
     colors: { ...(base === 'dark' ? DARK : LIGHT), ...colors },
     panelOpacity: base === 'dark' ? 0.78 : 0.86, chromeOpacity: base === 'dark' ? 0.74 : 0.7, blur: 18, glow: 1, flat: false,
     outline: { window: 0, panel: 1, control: 1, neon: 0, radius: 1 },
@@ -285,37 +316,50 @@ export const isImageUrl = (s: unknown): s is string => isAssetUrl(s) && s.starts
 export const MAX_ASSET = 15_000_000;
 /** Largest file that can be imported, in bytes. */
 export const MAX_IMPORT = 6 * 1024 * 1024;
-/** Longest side an SVG is drawn at when it is turned into a picture. */
-const SVG_SIDE = 2048;
+/**
+ * Longest side a picture is drawn at when the window turns it into a PNG.
+ * Photos are scaled down to it: as PNGs they grow several times larger than
+ * the JPEG or WebP they came from.
+ */
+const RASTER_SIDE = 2048;
 
 /**
- * Draw an SVG the user picked and return it as a PNG. An SVG is a document
- * (it can carry scripts, links and other documents), so one is never kept
- * or shared: only the picture it draws is.
+ * Draw a picture in the window and return it as a PNG. `kind` only words
+ * the errors. An SVG is a document (it can carry scripts, links and other
+ * documents), so one is never kept or shared: only the picture it draws is.
+ * A JPEG or WebP goes the same way, so the app only ever reads PNGs itself.
+ * `upscale`: draw small pictures (icons) larger so they stay sharp.
  */
-async function rasterizeSvg(dataUrl: string): Promise<string> {
+async function rasterize(dataUrl: string, kind: string, upscale: boolean): Promise<string> {
   const img = new Image();
   img.src = dataUrl;
-  try { await img.decode(); } catch { throw new Error('That SVG could not be read'); }
+  try { await img.decode(); } catch { throw new Error(`That ${kind} could not be read`); }
   const w = img.naturalWidth, h = img.naturalHeight;
-  if (!w || !h) throw new Error('That SVG has no size; give it a width and height');
-  // small drawings (icons) are drawn larger so they stay sharp
-  const scale = Math.min(SVG_SIDE / Math.max(w, h), Math.max(1, 1024 / Math.max(w, h)));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.max(1, Math.round(w * scale));
-  canvas.height = Math.max(1, Math.round(h * scale));
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('That SVG could not be read');
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  // throws if the drawing pulled in anything the page may not read
-  try { return canvas.toDataURL('image/png'); } catch { throw new Error('That SVG cannot be used: it embeds other content'); }
+  if (!w || !h) throw new Error(`That ${kind} has no size; give it a width and height`);
+  const side = Math.max(w, h);
+  let scale = Math.min(RASTER_SIDE / side, upscale ? Math.max(1, 1024 / side) : 1);
+  // a detailed photo can make a PNG larger than the app takes (MAX_IMPORT): draw it smaller until it fits
+  for (let tries = 0; ; tries++) {
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error(`That ${kind} could not be read`);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    let png: string;
+    // throws if the drawing pulled in anything the page may not read
+    try { png = canvas.toDataURL('image/png'); } catch { throw new Error(`That ${kind} cannot be used: it embeds other content`); }
+    if (png.length * 0.75 <= MAX_IMPORT * 0.9 || tries >= 4) return png;
+    scale *= 0.75;
+  }
 }
 
 /**
  * A file in the form the app keeps. Every picture is decoded and written
  * out again by the app (`clean_theme_asset`), so what is stored, drawn and
- * exported holds the pixels and nothing else the file carried. `svg`: also
- * take an SVG (a file the user picked), as the picture it draws.
+ * exported holds the pixels and nothing else the file carried. A JPEG or
+ * WebP is first drawn as a PNG. `svg`: also take an SVG (a file the user
+ * picked), as the picture it draws.
  */
 export async function cleanAsset(dataUrl: unknown, svg = false): Promise<string> {
   const unsupported = 'That file type is not supported, or the file is too large';
@@ -323,7 +367,9 @@ export async function cleanAsset(dataUrl: unknown, svg = false): Promise<string>
   let url = dataUrl;
   if (/^data:image\/svg\+xml;base64,/.test(url)) {
     if (!svg) throw new Error(unsupported);
-    url = await rasterizeSvg(url);
+    url = await rasterize(url, 'SVG', true);
+  } else if (/^data:image\/(jpeg|webp);base64,/.test(url)) {
+    url = await rasterize(url, 'picture', false);
   }
   const clean = await api.cleanThemeAsset(url);
   if (!isAssetUrl(clean)) throw new Error(unsupported);
@@ -351,6 +397,9 @@ export function sanitizeProfile(raw: unknown): ThemeProfile | null {
   p.blur = num(r.blur, 0, 40, d.blur);
   p.glow = num(r.glow, 0, 1, d.glow);
   p.flat = !!r.flat;
+  p.layoutStyle = LAYOUT_IDS.has(r.layoutStyle) ? r.layoutStyle : 'standard';
+  p.matrixRain = num(r.matrixRain, 0, MAX_RAIN, 0);
+  p.sakuraPetals = num(r.sakuraPetals, 0, 1, 0);
   p.outline = {
     window: num(r.outline?.window, 0, 8, 0), panel: num(r.outline?.panel, 0, 4, 1), control: num(r.outline?.control, 0, 3, 1),
     neon: num(r.outline?.neon, 0, 30, 0), radius: num(r.outline?.radius, 0, 2, 1),
@@ -390,6 +439,34 @@ export function assetIds(p: ThemeProfile): string[] {
   const ids = [p.fonts.uiAsset, p.fonts.monoAsset, p.skin.button, p.skin.primary,
     ...Object.values(p.art).map((a) => a?.asset), ...Object.values(p.icons).map((i) => i.asset)];
   return [...new Set(ids.filter((x): x is string => !!x))];
+}
+
+// ------------------------------------------------------------------ themes that ship with the app
+// The ready-made themes that use an interface style are built in, after the
+// plain presets. Each is read from its .odmtheme file in the repository's
+// `themes` folder (see vite.config.ts), so the file people download and the
+// built-in profile are the same thing. The profile is here from the start;
+// its pictures and fonts are a chunk of their own, fetched the first time a
+// window needs one.
+//
+// Those files are the app's own: they are never written to the database,
+// listed in the file index or removed with a profile. A profile the user
+// makes from one of these themes keeps pointing at them by id.
+
+type ShippedFiles = () => Promise<{ default: Record<string, string> }>;
+const SHIPPED: { id: string; profile: unknown; files: ShippedFiles }[] = [
+  { id: 'lcars', profile: lcarsProfile, files: () => import('../../../themes/lcars.odmtheme?assets') },
+  { id: 'sakura', profile: sakuraProfile, files: () => import('../../../themes/sakura.odmtheme?assets') },
+  { id: 'matrix-terminal', profile: terminalProfile, files: () => import('../../../themes/terminal.odmtheme?assets') },
+];
+/** Asset id → the files of the built-in theme it belongs to. */
+const shippedFiles = new Map<string, ShippedFiles>();
+for (const s of SHIPPED) {
+  // checked like any other profile: a theme file is data, whoever wrote it
+  const p = s.profile && typeof s.profile === 'object' ? sanitizeProfile({ ...s.profile, id: s.id }) : null;
+  if (!p) continue;
+  BUILTIN.push({ ...p, builtin: true });
+  for (const id of assetIds(p)) shippedFiles.set(id, s.files);
 }
 
 // ------------------------------------------------------------------ assets
@@ -437,7 +514,8 @@ export async function putAsset(dataUrl: unknown, svg = false): Promise<string> {
  */
 export async function collectAssets(keep: Iterable<string>) {
   if (!themeState.complete) return;
-  const wanted = new Set(keep);
+  // a built-in theme's files are not stored, so they are not listed either
+  const wanted = new Set([...keep].filter((id) => !shippedFiles.has(id)));
   const listed = await readIndex();
   await dropAssets(listed.filter((id) => !wanted.has(id)));
   await api.kvSet(ASSET_INDEX, JSON.stringify([...wanted]));
@@ -446,6 +524,13 @@ export const assetUrl = (id: string | undefined) => (id ? assets.get(id) : undef
 
 async function loadAssets(ids: string[]) {
   await Promise.all(ids.filter((id) => !assets.has(id)).map(async (id) => {
+    const shipped = shippedFiles.get(id);
+    if (shipped) {
+      // a built-in theme's file: from the app itself, not the database
+      const v = await shipped().then((m) => m.default[id], () => undefined);
+      if (isAssetUrl(v)) assets.set(id, v);
+      return;
+    }
     const v = await api.kvGet(`theme_asset.${id}`).catch(() => null);
     if (isAssetUrl(v)) { assets.set(id, v); return; }
     if (!v) return;
@@ -459,6 +544,8 @@ async function loadAssets(ids: string[]) {
 /** Free the stored copies of assets no saved profile uses any more. */
 async function dropAssets(ids: string[]) {
   for (const id of ids) {
+    // a built-in theme's files stay: nothing of them is stored
+    if (shippedFiles.has(id)) continue;
     assets.delete(id);
     await api.kvSet(`theme_asset.${id}`, '').catch(() => {});
   }
@@ -506,7 +593,9 @@ function tokens(p: ThemeProfile): Record<string, string> {
     '--outline-window-w': `${p.outline.window}px`, '--outline-window': c.outlineWindow,
     '--outline-neon': p.outline.neon > 0 ? `0 0 ${p.outline.neon}px ${rgba(c.outlinePanel, 0.75)}` : '0 0 0 transparent',
     '--outline-window-neon': p.outline.neon > 0 ? `inset 0 0 ${p.outline.neon * 1.5}px ${rgba(c.outlineWindow, 0.7)}` : '0 0 0 transparent',
-    '--font-ui': `"${p.fonts.uiAsset ? 'ODM Custom UI' : p.fonts.ui}", "IBM Plex Sans", system-ui, sans-serif`,
+    // the starship deck is set in a condensed face: if the profile's font is
+    // missing, fall back to another condensed one before the regular sans
+    '--font-ui': `"${p.fonts.uiAsset ? 'ODM Custom UI' : p.fonts.ui}", ${p.layoutStyle === 'lcars' ? '"Bahnschrift Condensed", "Fira Sans Condensed", "Nimbus Sans Narrow", "Arial Narrow", ' : ''}"IBM Plex Sans", system-ui, sans-serif`,
     '--font-mono': `"${p.fonts.monoAsset ? 'ODM Custom Mono' : p.fonts.mono}", "JetBrains Mono", ui-monospace, monospace`,
   };
   if (p.flat) { t['--shadow-card'] = '0 0 0 transparent'; t['--shadow-pop'] = '0 0 0 transparent'; }
@@ -550,7 +639,10 @@ function styleSheet(p: ThemeProfile): string {
   for (const s of ART_SLOTS) {
     const a = p.art[s.id], u = assetUrl(a?.asset);
     if (!a || !isImageUrl(u)) continue;
-    out.push(`${ART_CSS[s.id].sel}{background:${artBackground(p, s.id, u)} !important}`);
+    // on the starship deck the sidebar is a stack of solid bars: its picture
+    // is shown as an emblem in the bay below them instead
+    const sel = s.id === 'side' && p.layoutStyle === 'lcars' ? '.art-emblem' : ART_CSS[s.id].sel;
+    out.push(`${sel}{background:${artBackground(p, s.id, u)} !important}`);
   }
   const skin = (sel: string, id?: string) => {
     const u = assetUrl(id);
@@ -561,22 +653,40 @@ function styleSheet(p: ThemeProfile): string {
   return out.join('\n');
 }
 
+/** Counts calls to applyProfile: only the latest one may finish. */
+let applySeq = 0;
+
 /** Put a profile on this window. `null` returns to the built-in themes. */
 export async function applyProfile(p: ThemeProfile | null) {
+  const seq = ++applySeq;
   const root = document.documentElement;
-  for (const k of setProps) root.style.removeProperty(k);
-  setProps = [];
   let style = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
   if (!p) {
+    for (const k of setProps) root.style.removeProperty(k);
+    setProps = [];
     style?.remove();
+    delete root.dataset.themeStyle;
+    delete root.dataset.emblem;
     themeState.icons = {};
     setThemeOverride(null);
+    setMatrixRain({ strength: 0 });
+    setSakuraPetals({ strength: 0 });
     return;
   }
+  // Read the files first and swap the tokens in one go: clearing them while
+  // the files load would flash the default theme between two profiles.
   await loadAssets(assetIds(p));
+  // a later call (the Theme studio previews as the user drags) has taken over
+  if (seq !== applySeq) return;
   const t = tokens(p);
+  for (const k of setProps) if (!(k in t)) root.style.removeProperty(k);
   for (const [k, v] of Object.entries(t)) root.style.setProperty(k, v);
   setProps = Object.keys(t);
+  if (p.layoutStyle !== 'standard') root.dataset.themeStyle = p.layoutStyle;
+  else delete root.dataset.themeStyle;
+  // the starship deck shows the sidebar's picture as an emblem (see styleSheet)
+  if (p.layoutStyle === 'lcars' && isImageUrl(assetUrl(p.art.side?.asset))) root.dataset.emblem = '1';
+  else delete root.dataset.emblem;
   if (!style) {
     style = document.createElement('style');
     style.id = STYLE_ID;
@@ -590,6 +700,14 @@ export async function applyProfile(p: ThemeProfile | null) {
   }
   themeState.icons = icons;
   setThemeOverride(p.base);
+  // rain falls on the window background: a picture there would be hidden by it
+  const c = legible(p.colors).colors;
+  setMatrixRain({
+    strength: isImageUrl(assetUrl(p.art.window?.asset)) ? 0 : p.matrixRain,
+    color: c.accent, headColor: c.text, background: c.window,
+    font: p.fonts.monoAsset ? 'ODM Custom Mono' : p.fonts.mono,
+  });
+  setSakuraPetals({ strength: p.sakuraPetals });
 }
 
 // ------------------------------------------------------------------ saved state
@@ -682,11 +800,18 @@ export async function exportTheme(p: ThemeProfile): Promise<string> {
   return JSON.stringify(file);
 }
 
-/** Read a .odmtheme file. The profile gets a new id; its files are stored. */
+/**
+ * File formats `importTheme` reads. A Claude Prism theme (.prismtheme) is
+ * the same document under another name: its colours and panel art land on
+ * the matching parts of these windows.
+ */
+const THEME_FORMATS = new Set(['odm-theme', 'prism-theme']);
+
+/** Read a .odmtheme (or .prismtheme) file. The profile gets a new id; its files are stored. */
 export async function importTheme(text: string): Promise<ThemeProfile> {
   let file: any;
   try { file = JSON.parse(text); } catch { throw new Error('That is not a theme file'); }
-  if (file?.format !== 'odm-theme' || !file.profile) throw new Error('That is not a theme file');
+  if (!THEME_FORMATS.has(file?.format) || !file.profile) throw new Error('That is not a theme file');
   const p = sanitizeProfile({ ...file.profile, id: newProfileId() });
   if (!p) throw new Error('The theme file is damaged');
   // store each referenced file under a fresh id; drop references to missing or invalid ones

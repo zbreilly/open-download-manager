@@ -128,6 +128,8 @@ fn now_iso() -> String {
 
 /// Where the pairing key is kept in the database.
 const PAIRING_KEY: &str = "bridge.key";
+/// The remembered Hugging Face access token (sealed).
+const HF_TOKEN_KEY: &str = "hf.token";
 /// Environment variable that supplies the pairing key instead (64 hex
 /// digits), for automated tests that drive the bridge without the settings
 /// window. A key given this way is not stored.
@@ -548,6 +550,48 @@ impl Manager {
         self.inner.pairing.key_text()
     }
 
+    /// The Hugging Face access token the user asked to remember. Kept
+    /// sealed (see `secret`) under a key the windows' own key-value
+    /// commands can't reach.
+    pub fn hf_token(&self) -> Option<String> {
+        let st = &self.inner.store;
+        let t = st.get_secret(HF_TOKEN_KEY)?;
+        // stored before secrets could be protected: protect it now
+        if st.secret_was_plain(HF_TOKEN_KEY) {
+            st.set_secret(HF_TOKEN_KEY, &t);
+        }
+        Some(t)
+    }
+
+    /// Is a Hugging Face token remembered? "saved", or "locked" when it is
+    /// there but the keystore did not answer in this run.
+    pub fn hf_token_state(&self) -> Option<&'static str> {
+        let st = &self.inner.store;
+        if st.secret_unreadable(HF_TOKEN_KEY) {
+            Some("locked")
+        } else {
+            st.get_secret(HF_TOKEN_KEY).map(|_| "saved")
+        }
+    }
+
+    /// Remember a Hugging Face token, or forget it (`None`). A token that
+    /// can't be stored protected right now is not stored at all.
+    pub fn set_hf_token(&self, token: Option<&str>) -> Result<(), CoreError> {
+        match token.map(str::trim).filter(|t| !t.is_empty()) {
+            None => self.inner.store.set_kv(HF_TOKEN_KEY, ""),
+            Some(t) => {
+                let sealed = crate::secret::seal(t);
+                if sealed.is_empty() {
+                    return Err(CoreError::Other(
+                        "the token could not be stored safely: the system keychain did not unlock".into(),
+                    ));
+                }
+                self.inner.store.set_kv(HF_TOKEN_KEY, &sealed);
+            }
+        }
+        Ok(())
+    }
+
     pub fn kv_get(&self, key: &str) -> Option<String> {
         self.inner.store.get_kv(key)
     }
@@ -752,6 +796,7 @@ impl Manager {
                 retries_used: 0,
                 on_exists: Some(policy),
                 description: req.description.clone(),
+                hf_record: req.hf_record.clone(),
                 auto_name,
                 auto_dir,
                 restarts: 0,
@@ -1885,24 +1930,42 @@ impl Manager {
                         e.d.checksum_ok == Some(false),
                         e.d.url.clone(),
                         e.d.referrer.clone(),
+                        e.d.hf_record.clone(),
                     ))
                 }
                 _ => None,
             }
         };
-        let Some((final_path, checksum, policy, prior_bad, url, referrer)) = info else {
+        let Some((final_path, checksum, policy, prior_bad, url, referrer, hf_record)) = info else {
             self.finish_run(id, rt, None);
             return;
         };
         self.changed(id);
 
+        // the checksum result, when it was taken before the file moved
+        let mut checked = None;
+        // the download did not match its checksum and would have replaced a
+        // file: that file was kept and the download discarded
+        let mut kept = false;
         let dest = match part {
             Some(part) => {
                 let mut dest = final_path.clone();
                 if dest.exists() {
                     let replace = prior_bad || matches!(policy.as_deref(), Some("overwrite") | Some("resume"));
                     if replace {
-                        if let Err(e) = std::fs::remove_file(&dest) {
+                        // the file that is there is only given up for one
+                        // that is what it should be: verify before replacing
+                        if let Some(c) = &checksum {
+                            checked = Some(checksum_matches(&part, c).await);
+                            // deleted or reset while verifying; whoever did that handles the files
+                            if !self.inner.state.lock().entries.get(id).is_some_and(|e| e.current(rt)) {
+                                self.finish_run(id, rt, None);
+                                return;
+                            }
+                        }
+                        if checked == Some(false) {
+                            kept = true;
+                        } else if let Err(e) = std::fs::remove_file(&dest) {
                             self.fail(id, rt, format!("could not replace {}: {e}", dest.display()));
                             return;
                         }
@@ -1913,47 +1976,52 @@ impl Manager {
                         dest = dir.join(reserve_name(&st, &dir, &name, Some(id), false, false));
                     }
                 }
-                // marked while it still has its part-file name, so the file
-                // never exists under its final name without the mark (the
-                // mark travels with the rename)
-                util::mark_downloaded(&part, &url, referrer.as_deref());
-                if let Err(e) = std::fs::rename(&part, &dest) {
-                    self.fail(id, rt, format!("could not move finished file into place: {e}"));
-                    return;
-                }
-                *rt.placed.lock() = Some(dest.clone());
-                // record the move at once: if we're interrupted from here on,
-                // the next start only re-verifies
-                {
-                    let mut st = self.inner.state.lock();
-                    if let Some(e) = st.entries.get_mut(id) {
-                        if e.current(rt) {
-                            if let Some(n) = dest.file_name() {
-                                e.d.file_name = n.to_string_lossy().into_owned();
-                                e.d.ext = util::badge_ext(&e.d.file_name);
+                if kept {
+                    // nothing of this run stays: a retry downloads everything again
+                    let _ = std::fs::remove_file(&part);
+                    dest
+                } else {
+                    // marked while it still has its part-file name, so the file
+                    // never exists under its final name without the mark (the
+                    // mark travels with the rename)
+                    util::mark_downloaded(&part, &url, referrer.as_deref());
+                    if let Err(e) = std::fs::rename(&part, &dest) {
+                        self.fail(id, rt, format!("could not move finished file into place: {e}"));
+                        return;
+                    }
+                    *rt.placed.lock() = Some(dest.clone());
+                    // record the move at once: if we're interrupted from here on,
+                    // the next start only re-verifies
+                    {
+                        let mut st = self.inner.state.lock();
+                        if let Some(e) = st.entries.get_mut(id) {
+                            if e.current(rt) {
+                                if let Some(n) = dest.file_name() {
+                                    e.d.file_name = n.to_string_lossy().into_owned();
+                                    e.d.ext = util::badge_ext(&e.d.file_name);
+                                }
+                                e.d.total_bytes = Some(total);
+                                e.d.received_bytes = total;
+                                e.d.segments = done_segments(rt, total);
                             }
-                            e.d.total_bytes = Some(total);
-                            e.d.received_bytes = total;
-                            e.d.segments = done_segments(rt, total);
                         }
                     }
+                    self.changed(id);
+                    dest
                 }
-                self.changed(id);
-                dest
             }
             None => final_path,
         };
 
-        let mut checksum_ok = None;
-        if let Some(c) = checksum {
-            let algo = if c.algo.is_empty() { util::guess_algo(&c.expected).to_string() } else { c.algo.clone() };
-            let p = dest.clone();
-            let got = tokio::task::spawn_blocking(move || util::hash_file(&p, &algo)).await;
-            checksum_ok = Some(matches!(got, Ok(Ok(ref h)) if h.eq_ignore_ascii_case(c.expected.trim())));
+        let mut checksum_ok = checked;
+        if let (None, Some(c)) = (checksum_ok, &checksum) {
+            checksum_ok = Some(checksum_matches(&dest, c).await);
         }
-        // again under the final name: covers a file moved into place by an
-        // earlier, interrupted completion
-        util::mark_downloaded(&dest, &url, referrer.as_deref());
+        if !kept {
+            // again under the final name: covers a file moved into place by
+            // an earlier, interrupted completion
+            util::mark_downloaded(&dest, &url, referrer.as_deref());
+        }
 
         let outcome = {
             let mut st = self.inner.state.lock();
@@ -1968,9 +2036,14 @@ impl Manager {
                     e.fell_back = false;
                     if checksum_ok == Some(false) {
                         e.d.status = Status::Error;
-                        e.d.error = Some("checksum mismatch — the file may be corrupt".into());
-                        // the corrupt file stays for inspection; a retry
-                        // downloads everything again
+                        e.d.error = Some(if kept {
+                            "checksum mismatch — the download was discarded; the file that was already there is kept".into()
+                        } else {
+                            "checksum mismatch — the file may be corrupt".into()
+                        });
+                        // the corrupt file stays for inspection (unless it
+                        // would have replaced another); a retry downloads
+                        // everything again
                         e.d.segments.clear();
                         e.d.received_bytes = 0;
                         e.d.final_url = None;
@@ -2002,6 +2075,15 @@ impl Manager {
         };
         if let Some(q) = queue_id {
             *self.inner.state.lock().queue_completed.entry(q).or_insert(0) += 1;
+        }
+        // a Hugging Face file: tell the `hf` tool it is here and up to date
+        // (after the file is in place and verified, so the record is newer)
+        if let (true, Some(rec)) = (completed, hf_record) {
+            let file = dest.clone();
+            let wrote = tokio::task::spawn_blocking(move || crate::hf::write_record(&rec, &file)).await;
+            if let Ok(Err(e)) = wrote {
+                tracing::warn!("could not write the Hugging Face download record: {e}");
+            }
         }
         self.changed(id);
         if let Some(d) = self.get(id) {
@@ -2316,6 +2398,14 @@ fn split_name(name: &str) -> (&str, &str) {
         Some(i) if i > 0 => (&name[..i], &name[i..]),
         _ => (name, ""),
     }
+}
+
+/// Does the file at `path` have the checksum `c`?
+async fn checksum_matches(path: &Path, c: &crate::model::Checksum) -> bool {
+    let algo = if c.algo.is_empty() { util::guess_algo(&c.expected).to_string() } else { c.algo.clone() };
+    let p = path.to_path_buf();
+    let got = tokio::task::spawn_blocking(move || util::hash_file(&p, &algo)).await;
+    matches!(got, Ok(Ok(ref h)) if h.eq_ignore_ascii_case(c.expected.trim()))
 }
 
 /// Pick `name`, or `name (1)`, `name (2)`, ... in `dir`: the first that no

@@ -190,11 +190,13 @@ fn forward_events(app: AppHandle, engine: Engine) {
                 Err(_) => break,
             };
             match ev {
+                // the windows get a download without the values of its
+                // request headers (an access token stays in the engine)
                 Event::Added(d) => {
-                    let _ = app.emit("download_added", d);
+                    let _ = app.emit("download_added", d.for_window());
                 }
                 Event::Changed(d) => {
-                    let _ = app.emit("download_changed", d);
+                    let _ = app.emit("download_changed", d.for_window());
                 }
                 Event::Removed(id) => {
                     let _ = app.emit("download_removed", id);
@@ -449,6 +451,11 @@ pub fn run() {
             commands::folder_for,
             commands::expand_batch,
             commands::grab,
+            commands::hf_auth,
+            commands::hf_save_token,
+            commands::hf_list,
+            commands::hf_existing,
+            commands::hf_pull,
             commands::open_window,
             commands::take_params,
             commands::extension_status,

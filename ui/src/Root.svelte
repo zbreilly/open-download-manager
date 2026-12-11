@@ -8,6 +8,7 @@
   import Scheduler from './windows/Scheduler.svelte';
   import Settings from './windows/Settings.svelte';
   import Grabber from './windows/Grabber.svelte';
+  import HuggingFace from './windows/HuggingFace.svelte';
   import About from './windows/About.svelte';
   import Theme from './windows/Theme.svelte';
   import { initThemeEngine } from './lib/themes.svelte';
@@ -68,6 +69,7 @@
       {:else if view === 'scheduler'}<Scheduler {params} />
       {:else if view === 'settings'}<Settings {params} />
       {:else if view === 'grabber'}<Grabber {params} />
+      {:else if view === 'hf'}<HuggingFace {params} />
       {:else if view === 'about'}<About />
       {:else if view === 'theme'}<Theme />
       {/if}

@@ -198,7 +198,7 @@
 </script>
 
 <div class="wrap">
-  <nav class="glass-chrome" aria-label="Settings sections">
+  <nav class="pages glass-chrome" aria-label="Settings sections">
     <h1>Settings</h1>
     {#each PAGES as p}
       <button class="nav" class:on={page === p.id} onclick={() => (page = p.id)}><Icon name={p.icon} size={16} />{p.label}</button>

@@ -50,6 +50,22 @@ pub struct Checksum {
     pub expected: String,
 }
 
+/// The `hf` command-line tool's record of a file it downloaded into a
+/// folder (`<root>/.cache/huggingface/download/<path>.metadata`). Written
+/// for a Hugging Face file once it is complete, so the tool and the app each
+/// know the other's files are up to date (see `hf`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct HfRecord {
+    /// the folder the repository is saved in
+    pub root: String,
+    /// the file's path in the repository
+    pub path: String,
+    pub commit: String,
+    /// SHA-256 of an LFS / Xet file, the git blob id of any other
+    pub etag: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Download {
@@ -124,6 +140,9 @@ pub struct Download {
     pub on_exists: Option<String>,
     #[serde(default)]
     pub description: Option<String>,
+    /// a Hugging Face file: the `hf` tool's record to write once it is complete
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hf_record: Option<HfRecord>,
     /// name came from the URL; may be replaced by Content-Disposition
     #[serde(default)]
     pub auto_name: bool,
@@ -157,6 +176,17 @@ fn default_when_finished() -> String {
 impl Download {
     pub fn final_path(&self) -> std::path::PathBuf {
         std::path::Path::new(&self.save_dir).join(&self.file_name)
+    }
+
+    /// The download as a window gets it: the values of its custom request
+    /// headers (an access token, an API key) stay in the engine. The names
+    /// are kept, so a window can still say which headers a download has.
+    /// No window needs the values: the engine sends them itself.
+    pub fn for_window(mut self) -> Self {
+        for (_, v) in self.headers.iter_mut() {
+            v.clear();
+        }
+        self
     }
 }
 
@@ -197,6 +227,9 @@ pub struct AddRequest {
     pub remember_folder: bool,
     #[serde(default)]
     pub description: Option<String>,
+    /// a Hugging Face file: the `hf` tool's record to write once it is complete
+    #[serde(default)]
+    pub hf_record: Option<HfRecord>,
     /// pre-probed info (skip a second probe)
     #[serde(default)]
     pub total_bytes: Option<u64>,

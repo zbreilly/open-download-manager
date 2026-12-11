@@ -54,6 +54,23 @@
   let fromWeb = $state(false);
 
   // http(s), or FTP (ftps:// implicit TLS, ftpes:// explicit TLS)
+  /** A Hugging Face repository's page (not one file's content): offered to the repository window. */
+  const HF_PAGES = new Set(['api', 'docs', 'blog', 'login', 'join', 'settings', 'pricing', 'papers', 'collections', 'organizations', 'posts', 'learn', 'search', 'tasks', 'models', 'datasets', 'spaces']);
+  function isHfRepo(s: string) {
+    try {
+      const u = new URL(s.trim());
+      if (!/^(www\.)?(huggingface\.co|hf\.co)$/i.test(u.hostname) || !/^https?:$/.test(u.protocol)) return false;
+      const segs = u.pathname.split('/').filter(Boolean);
+      if (segs.includes('resolve')) return false;
+      const rest = ['datasets', 'spaces', 'models'].includes(segs[0]) ? segs.slice(1) : segs;
+      return rest.length > 0 && !(rest === segs && HF_PAGES.has(segs[0]));
+    } catch { return false; }
+  }
+  const hfRepo = $derived(!batch && isHfRepo(url));
+  async function pullRepo() {
+    await api.openWindow('hf', null, { repo: url.trim() });
+    await win.close();
+  }
   const isUrl = (s: string) => { try { const u = new URL(s.trim()); return ['http:', 'https:', 'ftp:', 'ftps:', 'ftpes:'].includes(u.protocol) && !!u.hostname; } catch { return false; } };
   // HLS/DASH: the qualities the manifest offers, and the user's choice
   const stream = $derived(!batch ? probe?.stream ?? null : null);
@@ -273,6 +290,10 @@
         <input bind:this={urlEl} class="input mono" class:invalid={!!url && (!isUrl(url) || !!probeErr)} type="url" bind:value={url} spellcheck="false" placeholder="https:// or ftp://" />
       {/if}
       {#if url && !batch && !isUrl(url)}<span class="bad">Enter a full http://, https:// or ftp:// address.</span>{/if}
+      {#if hfRepo}
+        <span class="hfhint"><Icon name="batch-download" size={14} />This is a Hugging Face repository page.
+          <button type="button" class="btn link" onclick={pullRepo}>Pull the repository's files…</button></span>
+      {/if}
     </label>
 
     {#if batch}
@@ -476,4 +497,5 @@
   .advbox { display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: var(--r-lg); }
   .existbox { padding: 12px; display: flex; flex-direction: column; gap: 10px; border-color: var(--warning); }
   .existbox :global(svg) { color: var(--warning); vertical-align: -2px; }
+  .hfhint { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--text-muted); }
 </style>

@@ -19,12 +19,12 @@ fn err<E: std::fmt::Display>(e: E) -> String {
 
 #[tauri::command]
 pub async fn list_downloads(st: State<'_, AppState>) -> R<Vec<Download>> {
-    Ok(st.mgr.list())
+    Ok(st.mgr.list().into_iter().map(Download::for_window).collect())
 }
 
 #[tauri::command]
 pub async fn get_download(st: State<'_, AppState>, id: String) -> R<Option<Download>> {
-    Ok(st.mgr.get(&id))
+    Ok(st.mgr.get(&id).map(Download::for_window))
 }
 
 #[derive(Deserialize, Default)]
@@ -456,6 +456,87 @@ pub async fn grab(
     )
     .await
     .map_err(err)
+}
+
+/// Which Hugging Face tokens there are: `login` (the command-line login's)
+/// and `saved` ("saved", "locked" or null). The tokens themselves never
+/// reach the windows: not here, and not in the downloads a pull adds (see
+/// `Download::for_window`).
+#[tauri::command]
+pub async fn hf_auth(st: State<'_, AppState>) -> R<Value> {
+    Ok(json!({ "login": odm_core::hf::login_token().is_some(), "saved": st.mgr.hf_token_state() }))
+}
+
+/// Remember a Hugging Face token (sealed), or forget it with an empty one.
+#[tauri::command]
+pub async fn hf_save_token(st: State<'_, AppState>, token: String) -> R<()> {
+    let t = token.trim();
+    st.mgr.set_hf_token((!t.is_empty()).then_some(t)).map_err(err)
+}
+
+/// List a Hugging Face repository's files. `kind` ("model", "dataset",
+/// "space") is used when `input` doesn't say. `mirror_host`: the host
+/// other than huggingface.co the user agreed to send the typed token to.
+#[tauri::command]
+pub async fn hf_list(
+    st: State<'_, AppState>,
+    input: String,
+    kind: Option<odm_core::hf::RepoKind>,
+    token: Option<String>,
+    use_login: Option<bool>,
+    mirror_host: Option<String>,
+) -> R<odm_core::hf::HfListing> {
+    let r = odm_core::hf::parse(&input, kind.unwrap_or_default()).map_err(err)?;
+    let token = odm_core::hf::pick_token(
+        &r,
+        token.as_deref(),
+        || st.mgr.hf_token(),
+        use_login.unwrap_or(false),
+        mirror_host.as_deref(),
+    );
+    let (client, s) = st.mgr.grab_client();
+    odm_core::hf::list(&client, &r, token.as_deref(), &s.user_agent).await.map_err(err)
+}
+
+/// The size of each repository file already saved where a pull would put it.
+#[tauri::command]
+pub async fn hf_existing(base_dir: String, folder: String, paths: Vec<String>) -> R<Vec<Option<u64>>> {
+    if base_dir.trim().is_empty() {
+        return Ok(vec![None; paths.len()]);
+    }
+    let root = odm_core::hf::root_dir(&base_dir, &folder);
+    tauri::async_runtime::spawn_blocking(move || odm_core::hf::existing(&root, &paths)).await.map_err(err)
+}
+
+/// Add a download for each chosen file of a listed repository.
+#[tauri::command]
+pub async fn hf_pull(
+    st: State<'_, AppState>,
+    pull: odm_core::hf::HfPull,
+    token: Option<String>,
+    use_login: Option<bool>,
+    mirror_host: Option<String>,
+) -> R<Vec<String>> {
+    let token = odm_core::hf::pick_token(
+        &pull.repo,
+        token.as_deref(),
+        || st.mgr.hf_token(),
+        use_login.unwrap_or(false),
+        mirror_host.as_deref(),
+    );
+    let reqs = odm_core::hf::requests(&pull, token.as_deref()).map_err(err)?;
+    let mut ids = vec![];
+    let mut errors = vec![];
+    for r in reqs {
+        match st.mgr.add(r) {
+            Ok(id) => ids.push(id),
+            Err(e) => errors.push(e.to_string()),
+        }
+    }
+    if ids.is_empty() && !errors.is_empty() {
+        return Err(errors.join("; "));
+    }
+    Ok(ids)
 }
 
 #[tauri::command]

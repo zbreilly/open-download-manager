@@ -353,6 +353,7 @@
         { label: 'Add batch download…', icon: 'batch-download', tone: 'blue', action: () => addUrl({ batch: true }) },
         { label: 'Add from clipboard', icon: 'add-from-clipboard', tone: 'teal', action: () => addUrl({ fromClipboard: true }) },
         { label: 'Site grabber…', icon: 'site-grabber', tone: 'teal', action: () => act(() => api.openWindow('grabber')) },
+        { label: 'Hugging Face repository…', icon: 'batch-download', tone: 'amber', action: () => act(() => api.openWindow('hf')) },
         { sep: true },
         { label: 'Import link list…', icon: 'import', tone: 'green', action: importList },
         { label: 'Export link list…', icon: 'export', tone: 'orange', action: exportList },
@@ -621,6 +622,8 @@
           </button>
         {/each}
       </nav>
+      <!-- the sidebar's picture, when the starship deck style shows it as an emblem -->
+      <div class="emblem art-emblem" aria-hidden="true"></div>
     </aside>
 
     <main class="main">
@@ -850,6 +853,8 @@
   .cnt { font-size: 11px; color: var(--text-muted); font-weight: 500; min-width: 22px; text-align: center; padding: 1px 6px; border-radius: var(--r-pill); background: var(--tint); }
   .nav.on .cnt { background: var(--c-soft); color: var(--c); }
   .run { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 6px var(--success); flex: none; }
+  /* shown by theme-styles.css when the profile has one */
+  .emblem { display: none; }
 
   .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 16px; }
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: none; }

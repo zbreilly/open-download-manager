@@ -39,6 +39,7 @@ pub fn build(app: &AppHandle, limit_on: bool) -> tauri::Result<(TrayIcon, CheckM
     let show = MenuItem::with_id(app, "show", "Show Open Download Manager", true, None::<&str>)?;
     let add = MenuItem::with_id(app, "add", "Add URL…", true, None::<&str>)?;
     let grab = MenuItem::with_id(app, "grabber", "Site grabber…", true, None::<&str>)?;
+    let hf = MenuItem::with_id(app, "hf", "Hugging Face repository…", true, None::<&str>)?;
     let sep1 = PredefinedMenuItem::separator(app)?;
     let start_q = MenuItem::with_id(app, "start_main", "Start main queue", true, None::<&str>)?;
     let pause_all = MenuItem::with_id(app, "pause_all", "Pause all", true, None::<&str>)?;
@@ -52,7 +53,7 @@ pub fn build(app: &AppHandle, limit_on: bool) -> tauri::Result<(TrayIcon, CheckM
     let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
-        &[&show, &add, &grab, &sep1, &start_q, &pause_all, &limit, &sep2, &sched, &settings, &reset_theme, &sep3, &quit],
+        &[&show, &add, &grab, &hf, &sep1, &start_q, &pause_all, &limit, &sep2, &sched, &settings, &reset_theme, &sep3, &quit],
     )?;
 
     let tray = TrayIconBuilder::with_id("odm-tray")
@@ -67,6 +68,7 @@ pub fn build(app: &AppHandle, limit_on: bool) -> tauri::Result<(TrayIcon, CheckM
                 "show" => windows_show(app),
                 "add" => open_any(app, "add"),
                 "grabber" => open_any(app, "grabber"),
+                "hf" => open_any(app, "hf"),
                 "scheduler" => open_any(app, "scheduler"),
                 "settings" => open_any(app, "settings"),
                 "reset_theme" => crate::reset_theme(app),

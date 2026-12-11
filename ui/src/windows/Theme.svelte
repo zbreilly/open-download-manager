@@ -13,9 +13,9 @@
   import { toast } from '../components/Toast.svelte';
   import { api, errText } from '../lib/ipc';
   import {
-    ART_DEFAULTS, ART_SLOTS, BUILTIN, artBackground, BUTTON_SLOTS, COLOR_GROUPS, MAX_IMPORT, applyProfile, isFontName, assetIds, assetUrl, collectAssets, defaultProfile, exportTheme, importTheme, legible,
+    ART_DEFAULTS, ART_SLOTS, BUILTIN, artBackground, BUTTON_SLOTS, COLOR_GROUPS, LAYOUT_STYLES, MAX_IMPORT, MAX_RAIN, applyProfile, isFontName, assetIds, assetUrl, collectAssets, defaultProfile, exportTheme, importTheme, legible,
     newProfileId, previewEverywhere, putAsset, sanitizeProfile, saveThemes, themeState,
-    type ArtSlot, type ColorKey, type PanelArt, type ThemeProfile,
+    type ArtSlot, type ColorKey, type LayoutStyle, type PanelArt, type ThemeProfile,
   } from '../lib/themes.svelte';
 
   const win = getCurrentWindow();
@@ -156,8 +156,17 @@
     });
   }
   const MIME: Record<string, string> = {
-    png: 'image/png', svg: 'image/svg+xml', ttf: 'font/ttf', otf: 'font/otf', woff: 'font/woff', woff2: 'font/woff2',
+    png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml',
+    ttf: 'font/ttf', otf: 'font/otf', woff: 'font/woff', woff2: 'font/woff2',
   };
+  /** The bytes a picture of each kind starts with, so a renamed file is caught here with a clear message. */
+  const looksLike: Record<string, (b: Uint8Array) => boolean> = {
+    png: (b) => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47,
+    jpg: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
+    webp: (b) => new TextDecoder().decode(b.slice(0, 4)) === 'RIFF' && new TextDecoder().decode(b.slice(8, 12)) === 'WEBP',
+  };
+  looksLike.jpeg = looksLike.jpg;
+  const KIND_NAME: Record<string, string> = { png: 'PNG', jpg: 'JPEG', jpeg: 'JPEG', webp: 'WebP' };
   /** Read a picked file into the asset store; returns its id. */
   async function importAsset(accept: string[]): Promise<string | null> {
     const file = await pickFile(accept.map((e) => '.' + e).join(','));
@@ -166,17 +175,17 @@
     if (!accept.includes(ext)) throw new Error(`Choose a ${accept.map((e) => '.' + e).join(' or ')} file`);
     if (file.size > MAX_IMPORT) throw new Error('That file is too large (limit 6 MB)');
     const bytes = new Uint8Array(await file.arrayBuffer());
-    if (ext === 'png' && !(bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47)) throw new Error('That is not a PNG image');
+    if (looksLike[ext] && !looksLike[ext](bytes)) throw new Error(`That is not a ${KIND_NAME[ext]} image`);
     if (ext === 'svg' && !new TextDecoder().decode(bytes.slice(0, 4096)).includes('<svg')) throw new Error('That is not an SVG image');
     let bin = '';
     for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-    // an SVG is kept as the picture it draws; every picture is rebuilt before it is stored
+    // an SVG, JPEG or WebP is kept as a PNG of the picture it draws; every picture is rebuilt before it is stored
     return putAsset(`data:${MIME[ext]};base64,${btoa(bin)}`, true);
   }
   async function act(fn: () => Promise<unknown>) {
     try { await fn(); } catch (e) { toast(errText(e), 'error'); }
   }
-  const IMAGES = ['png', 'svg'];
+  const IMAGES = ['png', 'jpg', 'jpeg', 'webp', 'svg'];
   const SKINS: { id: 'button' | 'primary'; label: string }[] = [{ id: 'button', label: 'Ordinary buttons' }, { id: 'primary', label: 'Primary buttons' }];
   const FONTS = ['ttf', 'otf', 'woff', 'woff2'];
 
@@ -271,7 +280,7 @@
     toast('Theme exported');
   });
   const doImport = () => act(async () => {
-    const file = await pickFile('.odmtheme,.json');
+    const file = await pickFile('.odmtheme,.prismtheme,.json');
     if (!file) return;
     if (file.size > 80_000_000) throw new Error('That file is too large to be a theme');
     const p = await importTheme(await file.text());
@@ -376,6 +385,11 @@
           {@render swatches('Text')}
           {@render swatches('Accent & status')}
         {:else if tab === 'outlines'}
+          <div class="rowc card stylerow">
+            <div class="t"><div class="tt">Interface style</div><div class="d">{LAYOUT_STYLES.find((s) => s.value === draft.layoutStyle)?.hint}</div></div>
+            <Segmented label="Interface style" bind:value={draft.layoutStyle}
+              options={LAYOUT_STYLES.map((s) => ({ value: s.value as LayoutStyle, label: s.label }))} />
+          </div>
           {@render swatches('Outlines')}
           {@render slider('Window outline', 'A frame around the inside edge of every window.', () => draft.outline.window, (v) => (draft.outline.window = v), 0, 8, 1, ' px')}
           {@render slider('Layer outline', 'Panels, the sidebar and header edges, menus and dialogs.', () => draft.outline.panel, (v) => (draft.outline.panel = v), 0, 4, 0.5, ' px')}
@@ -396,6 +410,11 @@
             <Switch label="Flat" bind:checked={draft.flat} />
           </div>
           {@render swatches('Background glow')}
+          <div class="label effects">Effects</div>
+          {@render slider('Code rain', draft.art.window ? 'Off while the window background has a picture.' : 'Falling code behind the panels, in the accent colour. 0% is off.',
+            () => draft.matrixRain, (v) => (draft.matrixRain = v), 0, MAX_RAIN, 0.01, '%')}
+          {@render slider('Falling petals', 'Cherry blossom petals drifting over the windows. 0% is off.', () => draft.sakuraPetals, (v) => (draft.sakuraPetals = v), 0, 1, 0.02, '%')}
+          <p class="muted small lead">Effects stop while a window is hidden, and hold still when your system asks for reduced motion.</p>
         {:else if tab === 'fonts'}
           <div class="rowc card">
             <div class="t"><div class="tt">Interface font</div><div class="d">{installed ? `${installed.length} fonts installed on this computer.` : 'Loading the fonts installed on this computer…'}</div></div>
@@ -426,13 +445,14 @@
             <div class="mono">0123456789 · 18.4 MB/s · 46% · C:\Users\me\Downloads</div>
           </div>
         {:else if tab === 'art'}
-          <p class="muted small lead">Put a .png or .svg behind any panel. “Colour wash” lays the panel’s own colour over the picture so text stays readable.</p>
+          <p class="muted small lead">Put a .png, .jpg, .webp or .svg behind any panel. “Colour wash” lays the panel’s own colour over the picture so text stays readable.</p>
           {#each ART_SLOTS as slot (slot.id)}
             {@const a = draft.art[slot.id]}
             {@const url = a && assetTick >= 0 ? assetUrl(a.asset) : undefined}
+            {@const emblem = slot.id === 'side' && draft.layoutStyle === 'lcars'}
             <div class="artrow card" class:has={!!a}>
               <div class="arthead">
-                <div class="t"><div class="tt">{slot.label}</div>{#if !a}<div class="d">No picture</div>{/if}</div>
+                <div class="t"><div class="tt">{slot.label}</div>{#if emblem}<div class="d">The Starship deck style shows this picture as an emblem below the sidebar buttons.</div>{:else if !a}<div class="d">No picture</div>{/if}</div>
                 {#if a}<button class="btn sm c-red" onclick={() => delete draft.art[slot.id]}>Remove</button>{/if}
                 <button class="btn sm" onclick={() => setArt(slot.id)}><Icon name="import" size={14} />{a ? 'Replace…' : 'Choose picture…'}</button>
               </div>
@@ -468,7 +488,7 @@
             </div>
           {/each}
         {:else if tab === 'buttons'}
-          <p class="muted small lead">Replace a button’s icon with your own .png or .svg. It changes everywhere that icon appears, menus included. “Tint” draws a single-colour picture in the button’s own colour.</p>
+          <p class="muted small lead">Replace a button’s icon with your own .png, .jpg, .webp or .svg. It changes everywhere that icon appears, menus included. “Tint” draws a single-colour picture in the button’s own colour.</p>
           <div class="btngrid">
             {#each BUTTON_SLOTS as b (b.icon)}
               {@const ov = draft.icons[b.icon]}
@@ -566,6 +586,9 @@
   .tt { font-weight: 500; }
   .d { font-size: var(--fs-sm); color: var(--text-muted); }
   .rowc input[type='range'] { width: 170px; }
+  .stylerow { flex-wrap: wrap; }
+  .stylerow .t { flex-basis: 220px; }
+  .effects { margin-top: 10px; }
   .num { width: 58px; text-align: right; font-size: var(--fs-sm); }
   .fnt { width: 240px; }
   .allf { margin-top: 6px; gap: 6px; color: var(--text-muted); }

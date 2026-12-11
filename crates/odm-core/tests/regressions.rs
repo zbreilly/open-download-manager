@@ -297,6 +297,51 @@ async fn checksum_failure_downloads_again_in_full() {
     assert!(std::fs::read(d.final_path()).unwrap() == common::expected(300_000));
 }
 
+/// "Overwrite" gives up the file that is there only for a download that is
+/// what it should be: one that fails its checksum is discarded instead.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn a_download_that_fails_its_checksum_does_not_replace_a_file() {
+    use sha2::Digest;
+    let srv = common::start().await;
+    let dir = tempfile::tempdir().unwrap();
+    let m = mgr(dir.path());
+    let dl = dir.path().join("dl");
+    std::fs::create_dir_all(&dl).unwrap();
+    std::fs::write(dl.join("keep.bin"), b"the file that was there").unwrap();
+    let pull = |expected: String| AddRequest {
+        url: format!("{}/f/new.bin?size=200000", srv.base),
+        file_name: Some("keep.bin".into()),
+        save_dir: Some(dl.to_string_lossy().into_owned()),
+        on_exists: Some("overwrite".into()),
+        checksum: Some(Checksum { algo: "sha256".into(), expected }),
+        start: true,
+        ..Default::default()
+    };
+
+    let bad = m.add(pull("0".repeat(64))).unwrap();
+    let d = wait_for(&m, &bad, &[Status::Error, Status::Complete], 20).await;
+    assert_eq!((d.status, d.checksum_ok), (Status::Error, Some(false)));
+    assert!(d.error.as_deref().unwrap_or("").contains("kept"), "{:?}", d.error);
+    assert_eq!(std::fs::read(dl.join("keep.bin")).unwrap(), b"the file that was there");
+    // nothing of the discarded download is left beside it
+    assert_eq!(files_in(&dl), vec!["keep.bin".to_string()]);
+    // and trying again does not replace it either
+    m.resume(std::slice::from_ref(&bad));
+    wait_for(&m, &bad, &[Status::Connecting, Status::Downloading], 5).await;
+    let d = wait_for(&m, &bad, &[Status::Error, Status::Complete], 20).await;
+    assert_eq!(d.status, Status::Error);
+    assert_eq!(std::fs::read(dl.join("keep.bin")).unwrap(), b"the file that was there");
+    m.delete(std::slice::from_ref(&bad), false);
+
+    // a download that matches does replace it
+    let data = common::expected(200_000);
+    let good = m.add(pull(odm_core::util::to_hex(&sha2::Sha256::digest(&data)))).unwrap();
+    let d = wait_for(&m, &good, &[Status::Error, Status::Complete], 20).await;
+    assert_eq!((d.status, d.checksum_ok, d.file_name.as_str()), (Status::Complete, Some(true), "keep.bin"));
+    assert!(std::fs::read(dl.join("keep.bin")).unwrap() == data);
+    assert_eq!(files_in(&dl), vec!["keep.bin".to_string()]);
+}
+
 // 6 ------------------------------------------------------------------------
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]

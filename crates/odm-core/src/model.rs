@@ -158,6 +158,17 @@ impl Download {
     pub fn final_path(&self) -> std::path::PathBuf {
         std::path::Path::new(&self.save_dir).join(&self.file_name)
     }
+
+    /// The download as a window gets it: the values of its custom request
+    /// headers (an access token, an API key) stay in the engine. The names
+    /// are kept, so a window can still say which headers a download has.
+    /// No window needs the values: the engine sends them itself.
+    pub fn for_window(mut self) -> Self {
+        for (_, v) in self.headers.iter_mut() {
+            v.clear();
+        }
+        self
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]

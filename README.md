@@ -55,14 +55,15 @@ A profile sets a color for each window layer, the text, the accent and each stat
 
 ### Ready-made themes
 
-Four profiles are in the [`themes`](themes) folder. Download one, open the Theme studio, press **Import…** and pick the file, then press **Save & use**.
+Five profiles are in the [`themes`](themes) folder. Download one, open the Theme studio, press **Import…** and pick the file, then press **Save & use**.
 
 | Theme | | File |
 |---|---|---|
 | **Synthwave** | Purple and magenta with neon outlines, over a sunset and a grid | [synthwave.odmtheme](https://github.com/zbreilly/open-download-manager/raw/main/themes/synthwave.odmtheme) |
 | **Aurora** | Deep teal with green accents, over northern lights | [aurora.odmtheme](https://github.com/zbreilly/open-download-manager/raw/main/themes/aurora.odmtheme) |
-| **Sakura** | A light theme in cream and rose | [sakura.odmtheme](https://github.com/zbreilly/open-download-manager/raw/main/themes/sakura.odmtheme) |
-| **Terminal** | Green on black, square corners, everything in a monospace font | [terminal.odmtheme](https://github.com/zbreilly/open-download-manager/raw/main/themes/terminal.odmtheme) |
+| **Sakura** | Twilight plum glass with rose outlines over a cherry blossom evening, with drifting petals | [sakura.odmtheme](https://github.com/zbreilly/open-download-manager/raw/main/themes/sakura.odmtheme) |
+| **Matrix Terminal** | A green-phosphor CRT: square wireframe boxes, scanlines, a blinking cursor and falling code | [terminal.odmtheme](https://github.com/zbreilly/open-download-manager/raw/main/themes/terminal.odmtheme) |
+| **LCARS (TNG)** | A starship console: colour-blocked pill buttons, curved elbow bars and condensed capitals on black | [lcars.odmtheme](https://github.com/zbreilly/open-download-manager/raw/main/themes/lcars.odmtheme) |
 
 <p align="center">
   <img src="docs/images/theme-gallery.jpg" alt="Eight looks of the main window: default dark, default light, black with neon outlines, high contrast dark, Synthwave, Aurora, Sakura and Terminal" width="100%">
@@ -232,6 +233,7 @@ The extension talks to the app on `127.0.0.1:8901`. Everything it sends (links a
 - Per-download progress window with a live segment map, a per-connection table, a speed graph, a speed limit for that download and a "when finished" action
 - Queues and scheduler: start and stop times, weekdays, files at a time, retrying failed downloads, a reorderable queue, and sleep, shut down or quit when the queue finishes (after a 60-second countdown you can cancel)
 - Site grabber: lists the files linked from a page, optionally following links one or two levels deep, filtered by type
+- Hugging Face repositories (More menu, the tray, or paste a repository's address into Add URL): give `owner/name` or any huggingface.co address of a model, dataset or Space (a branch, tag, commit or folder included), pick files by pattern such as `*.safetensors` or `*Q4_K_M*`, and pull them over several connections each, pinned to one commit, in the repository's own folder layout and checked against their SHA-256. Files already saved are left out. Private and gated repositories take an access token, which the app can remember encrypted by the system (Windows data protection, or the Keychain / keyring), or the token of your `hf auth login`. A token is only sent to huggingface.co: for any other address (a mirror) the window says where the files come from, sends neither the remembered token nor your login's, and sends a token you typed only if you tick the box that names that host, and only over https. A file already in the folder is only replaced by one that passes its SHA-256 check. In the app only; the native-toolkit apps don't have it yet
 - Clipboard monitor, drag links onto the window, import and export link lists, and the `odm://add?url=…` deep link
 - Menu-bar / system-tray icon showing activity state, with a menu to add a link, start the main queue, pause everything, set the speed limit and open the grabber, scheduler and settings
 - Notifications for finished and failed downloads and finished queues, launch at login (started in the tray), dark and light themes, a compact list density, and toolbar buttons that show their labels always, on hover or never
@@ -249,14 +251,16 @@ The extension talks to the app on `127.0.0.1:8901`. Everything it sends (links a
 The Theme studio (More menu, or Settings → Appearance) builds color profiles that restyle every window of the app. Changes preview live in all open windows while you edit.
 
 - Colors: one for each window layer (window, header and sidebar, panels, cards, fields, menus), for text and secondary text, the accent, and each status color. An HSV picker with a hue ring, a saturation/brightness triangle, and hex and H/S/V fields
+- Interface style: standard glass panels, a starship deck (colour-blocked pill buttons and curved elbow bars), a CRT terminal (square wireframe boxes, scanlines, inverted highlights) or soft frosted glass. Each style draws from the profile's own colors
 - Outlines: separate color and width for the window, layers and controls, an optional neon glow, and corner roundness
 - Glass: panel and header opacity, background blur, background glows, and a flat mode with no highlights or shadows
+- Effects: falling code behind the panels and cherry blossom petals drifting over the windows, each with its own strength. They pause while a window is hidden and hold still when the system asks for reduced motion
 - Fonts: the interface font and the number font, picked from the fonts installed on your computer or from an imported font file, with a size scale
-- Panel art: a `.png` or `.svg` picture behind the window, header, sidebar, download list, details panel, status bar and dialogs. Each can cover, fit, stretch, tile or take a custom size, be dragged into position, and be tinted with the panel's color
+- Panel art: a `.png`, `.jpg`, `.webp` or `.svg` picture behind the window, header, sidebar, download list, details panel, status bar and dialogs. Each can cover, fit, stretch, tile or take a custom size, be dragged into position, and be tinted with the panel's color
 - Buttons: your own pictures for 16 toolbar and menu buttons, and background skins for ordinary and primary buttons
 - Presets to start from: all black, all white, high contrast dark and light, and black or white with neon outlines
-- Profiles export to a single `.odmtheme` file that carries its pictures and fonts, and import from one. An imported profile is checked field by field before it is used, and can't replace status icons or make one action look like another
-- Every picture a profile uses, picked or imported, is decoded and saved again as a plain PNG, so only its pixels are stored and shared (no metadata or hidden data, and an SVG is kept only as the picture it draws)
+- Profiles export to a single `.odmtheme` file that carries its pictures and fonts, and import from one (Claude Prism's `.prismtheme` files import too). An imported profile is checked field by field before it is used, and can't replace status icons or make one action look like another
+- Every picture a profile uses, picked or imported, is decoded and saved again as a plain PNG, so only its pixels are stored and shared (no metadata or hidden data, and an SVG, JPEG or WebP is kept only as the picture it draws)
 - Text and status colors that can't be read against one of the profile's backgrounds are shown in black or white instead, and the studio tells you
 - A title bar drawn by the app, so the profile reaches the window frame too (Settings → Appearance; macOS keeps its own title bar)
 

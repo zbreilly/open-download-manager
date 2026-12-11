@@ -20,6 +20,7 @@ export const VIEW_TITLES: Record<string, string> = {
   scheduler: 'Queues & scheduler',
   settings: 'Settings',
   grabber: 'Site grabber',
+  hf: 'Hugging Face',
   theme: 'Theme studio',
   about: 'About Open Download Manager',
 };

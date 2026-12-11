@@ -55,7 +55,7 @@ A profile sets a color for each window layer, the text, the accent and each stat
 
 ### Ready-made themes
 
-Five profiles are in the [`themes`](themes) folder. Download one, open the Theme studio, press **Import…** and pick the file, then press **Save & use**.
+Five profiles are in the [`themes`](themes) folder. Sakura, Matrix Terminal and LCARS (TNG) are also built into the app: pick one under **Built in** in the Theme studio and press **Save & use**. For Synthwave and Aurora, download the file, open the Theme studio, press **Import…** and pick it, then press **Save & use**.
 
 | Theme | | File |
 |---|---|---|
@@ -259,6 +259,7 @@ The Theme studio (More menu, or Settings → Appearance) builds color profiles t
 - Panel art: a `.png`, `.jpg`, `.webp` or `.svg` picture behind the window, header, sidebar, download list, details panel, status bar and dialogs. Each can cover, fit, stretch, tile or take a custom size, be dragged into position, and be tinted with the panel's color
 - Buttons: your own pictures for 16 toolbar and menu buttons, and background skins for ordinary and primary buttons
 - Presets to start from: all black, all white, high contrast dark and light, and black or white with neon outlines
+- Three complete themes built in: LCARS (TNG), Sakura and Matrix Terminal, each with its own interface style, fonts and pictures. Change one and it becomes your own copy
 - Profiles export to a single `.odmtheme` file that carries its pictures and fonts, and import from one (Claude Prism's `.prismtheme` files import too). An imported profile is checked field by field before it is used, and can't replace status icons or make one action look like another
 - Every picture a profile uses, picked or imported, is decoded and saved again as a plain PNG, so only its pixels are stored and shared (no metadata or hidden data, and an SVG, JPEG or WebP is kept only as the picture it draws)
 - Text and status colors that can't be read against one of the profile's backgrounds are shown in black or white instead, and the studio tells you

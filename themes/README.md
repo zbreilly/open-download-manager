@@ -4,6 +4,10 @@ Color profiles for Open Download Manager. Each `.odmtheme` file is one profile w
 
 ## Use one
 
+Sakura, Matrix Terminal and LCARS (TNG) are built into the app: open the Theme studio, pick one under **Built in** and press **Save & use**. Their files are here too, and are what the app is built from.
+
+For the others:
+
 1. Download a file below.
 2. In the app, open the Theme studio (More menu, or Settings → Appearance → Theme studio).
 3. Press **Import…** and pick the file. Every open window shows the theme straight away.

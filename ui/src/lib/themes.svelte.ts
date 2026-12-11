@@ -21,6 +21,10 @@ import { api, on } from './ipc';
 import { setThemeOverride } from './theme';
 import { setMatrixRain } from './effects/matrix-rain';
 import { setSakuraPetals } from './effects/sakura-petals';
+// the ready-made themes that are built in (see "themes that ship with the app")
+import lcarsProfile from '../../../themes/lcars.odmtheme?profile';
+import sakuraProfile from '../../../themes/sakura.odmtheme?profile';
+import terminalProfile from '../../../themes/terminal.odmtheme?profile';
 
 // ------------------------------------------------------------------ model
 
@@ -437,6 +441,34 @@ export function assetIds(p: ThemeProfile): string[] {
   return [...new Set(ids.filter((x): x is string => !!x))];
 }
 
+// ------------------------------------------------------------------ themes that ship with the app
+// The ready-made themes that use an interface style are built in, after the
+// plain presets. Each is read from its .odmtheme file in the repository's
+// `themes` folder (see vite.config.ts), so the file people download and the
+// built-in profile are the same thing. The profile is here from the start;
+// its pictures and fonts are a chunk of their own, fetched the first time a
+// window needs one.
+//
+// Those files are the app's own: they are never written to the database,
+// listed in the file index or removed with a profile. A profile the user
+// makes from one of these themes keeps pointing at them by id.
+
+type ShippedFiles = () => Promise<{ default: Record<string, string> }>;
+const SHIPPED: { id: string; profile: unknown; files: ShippedFiles }[] = [
+  { id: 'lcars', profile: lcarsProfile, files: () => import('../../../themes/lcars.odmtheme?assets') },
+  { id: 'sakura', profile: sakuraProfile, files: () => import('../../../themes/sakura.odmtheme?assets') },
+  { id: 'matrix-terminal', profile: terminalProfile, files: () => import('../../../themes/terminal.odmtheme?assets') },
+];
+/** Asset id → the files of the built-in theme it belongs to. */
+const shippedFiles = new Map<string, ShippedFiles>();
+for (const s of SHIPPED) {
+  // checked like any other profile: a theme file is data, whoever wrote it
+  const p = s.profile && typeof s.profile === 'object' ? sanitizeProfile({ ...s.profile, id: s.id }) : null;
+  if (!p) continue;
+  BUILTIN.push({ ...p, builtin: true });
+  for (const id of assetIds(p)) shippedFiles.set(id, s.files);
+}
+
 // ------------------------------------------------------------------ assets
 
 const assets = new Map<string, string>();
@@ -482,7 +514,8 @@ export async function putAsset(dataUrl: unknown, svg = false): Promise<string> {
  */
 export async function collectAssets(keep: Iterable<string>) {
   if (!themeState.complete) return;
-  const wanted = new Set(keep);
+  // a built-in theme's files are not stored, so they are not listed either
+  const wanted = new Set([...keep].filter((id) => !shippedFiles.has(id)));
   const listed = await readIndex();
   await dropAssets(listed.filter((id) => !wanted.has(id)));
   await api.kvSet(ASSET_INDEX, JSON.stringify([...wanted]));
@@ -491,6 +524,13 @@ export const assetUrl = (id: string | undefined) => (id ? assets.get(id) : undef
 
 async function loadAssets(ids: string[]) {
   await Promise.all(ids.filter((id) => !assets.has(id)).map(async (id) => {
+    const shipped = shippedFiles.get(id);
+    if (shipped) {
+      // a built-in theme's file: from the app itself, not the database
+      const v = await shipped().then((m) => m.default[id], () => undefined);
+      if (isAssetUrl(v)) assets.set(id, v);
+      return;
+    }
     const v = await api.kvGet(`theme_asset.${id}`).catch(() => null);
     if (isAssetUrl(v)) { assets.set(id, v); return; }
     if (!v) return;
@@ -504,6 +544,8 @@ async function loadAssets(ids: string[]) {
 /** Free the stored copies of assets no saved profile uses any more. */
 async function dropAssets(ids: string[]) {
   for (const id of ids) {
+    // a built-in theme's files stay: nothing of them is stored
+    if (shippedFiles.has(id)) continue;
     assets.delete(id);
     await api.kvSet(`theme_asset.${id}`, '').catch(() => {});
   }

@@ -414,6 +414,7 @@
           {@render slider('Code rain', draft.art.window ? 'Off while the window background has a picture.' : 'Falling code behind the panels, in the accent colour. 0% is off.',
             () => draft.matrixRain, (v) => (draft.matrixRain = v), 0, MAX_RAIN, 0.01, '%')}
           {@render slider('Falling petals', 'Cherry blossom petals drifting over the windows. 0% is off.', () => draft.sakuraPetals, (v) => (draft.sakuraPetals = v), 0, 1, 0.02, '%')}
+          {@render slider('Falling snow', 'Snow drifting gently down over the windows. 0% is off.', () => draft.snowfall, (v) => (draft.snowfall = v), 0, 1, 0.02, '%')}
           <p class="muted small lead">Effects stop while a window is hidden, and hold still when your system asks for reduced motion.</p>
         {:else if tab === 'fonts'}
           <div class="rowc card">
@@ -588,6 +589,7 @@
   .rowc input[type='range'] { width: 170px; }
   .stylerow { flex-wrap: wrap; }
   .stylerow .t { flex-basis: 220px; }
+  .stylerow :global(.seg) { flex-wrap: wrap; }
   .effects { margin-top: 10px; }
   .num { width: 58px; text-align: right; font-size: var(--fs-sm); }
   .fnt { width: 240px; }

@@ -21,10 +21,12 @@ import { api, on } from './ipc';
 import { setThemeOverride } from './theme';
 import { setMatrixRain } from './effects/matrix-rain';
 import { setSakuraPetals } from './effects/sakura-petals';
+import { setSnowfall } from './effects/snowfall';
 // the ready-made themes that are built in (see "themes that ship with the app")
 import lcarsProfile from '../../../themes/lcars.odmtheme?profile';
 import sakuraProfile from '../../../themes/sakura.odmtheme?profile';
 import terminalProfile from '../../../themes/terminal.odmtheme?profile';
+import yukiProfile from '../../../themes/yuki.odmtheme?profile';
 
 // ------------------------------------------------------------------ model
 
@@ -127,6 +129,7 @@ export const LAYOUT_STYLES = [
   { value: 'lcars', label: 'Starship deck', hint: 'Colour-blocked pill buttons, curved elbow bars and black consoles, in condensed capitals.' },
   { value: 'matrix', label: 'CRT terminal', hint: 'Square wireframe boxes, scanlines, inverted highlights and a blinking cursor.' },
   { value: 'sakura', label: 'Soft glass', hint: 'Frosted plum glass with soft rose outlines.' },
+  { value: 'yuki', label: 'Winter frost', hint: 'Darkened midnight-navy panes with glacier-blue outlines and crisp, high-contrast text.' },
 ] as const;
 export type LayoutStyle = (typeof LAYOUT_STYLES)[number]['value'];
 const LAYOUT_IDS = new Set<string>(LAYOUT_STYLES.map((s) => s.value));
@@ -146,6 +149,8 @@ export interface ThemeProfile {
   matrixRain: number;
   /** 0..1: cherry blossom petals drifting over the windows; 0 is off. */
   sakuraPetals: number;
+  /** 0..1: snow drifting down over the windows; 0 is off. */
+  snowfall: number;
   colors: ThemeColors;
   /** 0..1: how see-through the panels and the header/sidebar are. */
   panelOpacity: number;
@@ -265,7 +270,7 @@ const LIGHT: ThemeColors = {
 
 function make(id: string, name: string, base: 'dark' | 'light', colors: Partial<ThemeColors>, rest: Partial<ThemeProfile> = {}): ThemeProfile {
   return {
-    v: 1, id, name, builtin: true, base, layoutStyle: 'standard', matrixRain: 0, sakuraPetals: 0,
+    v: 1, id, name, builtin: true, base, layoutStyle: 'standard', matrixRain: 0, sakuraPetals: 0, snowfall: 0,
     colors: { ...(base === 'dark' ? DARK : LIGHT), ...colors },
     panelOpacity: base === 'dark' ? 0.78 : 0.86, chromeOpacity: base === 'dark' ? 0.74 : 0.7, blur: 18, glow: 1, flat: false,
     outline: { window: 0, panel: 1, control: 1, neon: 0, radius: 1 },
@@ -400,6 +405,7 @@ export function sanitizeProfile(raw: unknown): ThemeProfile | null {
   p.layoutStyle = LAYOUT_IDS.has(r.layoutStyle) ? r.layoutStyle : 'standard';
   p.matrixRain = num(r.matrixRain, 0, MAX_RAIN, 0);
   p.sakuraPetals = num(r.sakuraPetals, 0, 1, 0);
+  p.snowfall = num(r.snowfall, 0, 1, 0);
   p.outline = {
     window: num(r.outline?.window, 0, 8, 0), panel: num(r.outline?.panel, 0, 4, 1), control: num(r.outline?.control, 0, 3, 1),
     neon: num(r.outline?.neon, 0, 30, 0), radius: num(r.outline?.radius, 0, 2, 1),
@@ -458,6 +464,7 @@ const SHIPPED: { id: string; profile: unknown; files: ShippedFiles }[] = [
   { id: 'lcars', profile: lcarsProfile, files: () => import('../../../themes/lcars.odmtheme?assets') },
   { id: 'sakura', profile: sakuraProfile, files: () => import('../../../themes/sakura.odmtheme?assets') },
   { id: 'matrix-terminal', profile: terminalProfile, files: () => import('../../../themes/terminal.odmtheme?assets') },
+  { id: 'yuki', profile: yukiProfile, files: () => import('../../../themes/yuki.odmtheme?assets') },
 ];
 /** Asset id → the files of the built-in theme it belongs to. */
 const shippedFiles = new Map<string, ShippedFiles>();
@@ -671,6 +678,7 @@ export async function applyProfile(p: ThemeProfile | null) {
     setThemeOverride(null);
     setMatrixRain({ strength: 0 });
     setSakuraPetals({ strength: 0 });
+    setSnowfall({ strength: 0 });
     return;
   }
   // Read the files first and swap the tokens in one go: clearing them while
@@ -708,6 +716,7 @@ export async function applyProfile(p: ThemeProfile | null) {
     font: p.fonts.monoAsset ? 'ODM Custom Mono' : p.fonts.mono,
   });
   setSakuraPetals({ strength: p.sakuraPetals });
+  setSnowfall({ strength: p.snowfall });
 }
 
 // ------------------------------------------------------------------ saved state

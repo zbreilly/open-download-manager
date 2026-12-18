@@ -4,7 +4,7 @@ Color profiles for Open Download Manager. Each `.odmtheme` file is one profile w
 
 ## Use one
 
-Sakura, Matrix Terminal and LCARS (TNG) are built into the app: open the Theme studio, pick one under **Built in** and press **Save & use**. Their files are here too, and are what the app is built from.
+Sakura, Yuki, Matrix Terminal and LCARS (TNG) are built into the app: open the Theme studio, pick one under **Built in** and press **Save & use**. Their files are here too, and are what the app is built from.
 
 For the others:
 
@@ -43,6 +43,12 @@ Twilight plum glass with soft rose outlines, over a cherry blossom evening by a 
 
 ![The main window with the Sakura theme](previews/sakura.png)
 
+### Yuki
+
+Darkened midnight-navy panes with glacier-blue outlines and snow-white highlights, over a winter twilight, with snow falling gently across the windows. Set in Nunito and M PLUS 1 Code. Uses the *Winter frost* interface style.
+
+[Download yuki.odmtheme](https://github.com/zbreilly/open-download-manager/raw/main/themes/yuki.odmtheme)
+
 ### Matrix Terminal
 
 A green-phosphor CRT: square wireframe boxes, scanlines, inverted highlights, a blinking cursor and code falling behind the panels. Set in VT323 and Share Tech Mono. Uses the *CRT terminal* interface style.
@@ -59,7 +65,7 @@ A starship console: colour-blocked pill buttons, curved elbow bars, condensed ca
 
 ## Fonts
 
-Sakura, Matrix Terminal and LCARS (TNG) carry their fonts inside the file. All of them are under the SIL Open Font License 1.1; the licences are in [`fonts`](fonts): Antonio, M PLUS 1 Code, Nunito, Share Tech Mono and VT323.
+Sakura, Yuki, Matrix Terminal and LCARS (TNG) carry their fonts inside the file. All of them are under the SIL Open Font License 1.1; the licences are in [`fonts`](fonts): Antonio, M PLUS 1 Code, Nunito, Share Tech Mono and VT323.
 
 ## Make your own
 

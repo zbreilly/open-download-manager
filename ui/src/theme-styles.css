@@ -1,5 +1,5 @@
 /* Interface styles: a colour profile's `layoutStyle` (lib/themes.svelte.ts).
-   The engine sets <html data-theme-style="lcars|matrix|sakura">; 'standard'
+   The engine sets <html data-theme-style="lcars|matrix|sakura|yuki">; 'standard'
    sets nothing. Each block reshapes the windows and draws everything from the
    profile's colour tokens, so a profile can recolour a style as well as pick it.
 
@@ -455,3 +455,86 @@
 :root[data-theme-style='sakura'] button.sw[role='switch'].on { background: color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: 0 0 0 3px var(--sk-wash); }
 :root[data-theme-style='sakura'] .studio .pi.on,
 :root[data-theme-style='sakura'] .studio .tabs button.on { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--text); box-shadow: inset 0 0 0 1px var(--sk-border-hi); }
+
+/* ==========================================================================
+   Winter frost (yuki)
+   Plain darkened midnight-navy panes (the profile's 70% opacity, no blur):
+   recessed ink-navy wells, lifted frost-slate cards, glacier-blue outlines
+   and snow-white highlights, with crisp, high-contrast text and no haze.
+   ========================================================================== */
+:root[data-theme-style='yuki'] {
+  --yk-border: color-mix(in srgb, var(--accent) 34%, transparent);
+  --yk-border-hi: color-mix(in srgb, var(--accent) 60%, var(--pink) 24%);
+  --yk-wash: color-mix(in srgb, var(--accent) 28%, transparent);
+  --yk-sheen: inset 0 1px 0 rgba(230,245,255,.10);
+  --yk-shadow: 0 12px 34px rgba(2,6,14,.58);
+  --yk-title-shadow: 0 2px 10px rgba(2,6,14,.65);
+}
+:root[data-theme-style='yuki'] body { font-weight: 450; letter-spacing: .01em; }
+
+:root[data-theme-style='yuki'] ::-webkit-scrollbar { width: 7px; height: 7px; }
+:root[data-theme-style='yuki'] ::-webkit-scrollbar-track { background: color-mix(in srgb, var(--surface-sunken) 58%, transparent); }
+:root[data-theme-style='yuki'] ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 38%, transparent); border: 0; border-radius: 99px; }
+:root[data-theme-style='yuki'] ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--accent) 66%, transparent); }
+
+:root[data-theme-style='yuki'] :is(header.head, :is(aside.side, nav.pages), footer.status, .bar.glass-chrome, .studio .rail) { border-color: var(--yk-border); }
+:root[data-theme-style='yuki'] header.head { box-shadow: 0 6px 24px rgba(2,6,14,.5); }
+:root[data-theme-style='yuki'] header.head .brand { color: var(--text); letter-spacing: .05em; text-shadow: var(--yk-title-shadow); }
+:root[data-theme-style='yuki'] header.head .logo,
+:root[data-theme-style='yuki'] .bar.glass-chrome .logo {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 52%, transparent), color-mix(in srgb, var(--pink) 22%, transparent));
+  border: 1px solid var(--yk-border-hi); color: var(--text); box-shadow: var(--yk-sheen), 0 0 12px var(--yk-wash);
+}
+:root[data-theme-style='yuki'] header.head .search { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); border-color: color-mix(in srgb, var(--accent) 44%, transparent); }
+:root[data-theme-style='yuki'] header.head .search:focus-within { border-color: var(--yk-border-hi); box-shadow: 0 0 0 2px var(--yk-wash); color: var(--text); }
+:root[data-theme-style='yuki'] header.head .spd { background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--text); border: 1px solid var(--yk-border); box-shadow: var(--yk-sheen); }
+
+:root[data-theme-style='yuki'] :is(.side, .pages) .nav { border: 1px solid transparent; }
+:root[data-theme-style='yuki'] :is(.side, .pages) .nav:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: color-mix(in srgb, var(--accent) 36%, transparent); color: var(--text); }
+:root[data-theme-style='yuki'] :is(.side, .pages) .nav.on {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--pink) 16%, transparent));
+  border-color: var(--yk-border-hi); color: var(--text);
+  box-shadow: inset 3.5px 0 0 var(--accent), 0 4px 14px rgba(2,6,16,.4);
+}
+:root[data-theme-style='yuki'] :is(.side, .pages) .nav::before { display: none; }
+:root[data-theme-style='yuki'] :is(.side, .pages) .nav.on .cnt { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); color: var(--text); }
+
+:root[data-theme-style='yuki'] .glass { border-color: var(--yk-border); box-shadow: var(--yk-sheen), var(--yk-shadow); }
+:root[data-theme-style='yuki'] thead th { background: color-mix(in srgb, var(--surface-2) 72%, transparent); color: var(--text); }
+:root[data-theme-style='yuki'] tbody tr:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+:root[data-theme-style='yuki'] tbody tr.sel { background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+:root[data-theme-style='yuki'] .fill { background-image: linear-gradient(90deg, transparent, rgba(230,246,255,.45)); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 32%, transparent); }
+:root[data-theme-style='yuki'] .details .big,
+:root[data-theme-style='yuki'] .dialog-head h1,
+:root[data-theme-style='yuki'] .modal h2,
+:root[data-theme-style='yuki'] :is(.studio .rail, nav.pages) h1 { color: var(--text); font-weight: 700; text-shadow: var(--yk-title-shadow); }
+:root[data-theme-style='yuki'] .pill { background: color-mix(in srgb, var(--c) 24%, transparent); border-color: color-mix(in srgb, var(--c) 64%, transparent); color: color-mix(in srgb, var(--c) 35%, #FFFFFF); }
+
+:root[data-theme-style='yuki'] .btn:not(.link) { background: color-mix(in srgb, var(--surface) 70%, transparent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); box-shadow: var(--yk-sheen); }
+:root[data-theme-style='yuki'] .btn:not(.link):hover:not(:disabled) { background: color-mix(in srgb, var(--raised) 70%, transparent); border-color: var(--yk-border-hi); color: var(--text); }
+:root[data-theme-style='yuki'] .btn.primary {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 40%, transparent), color-mix(in srgb, var(--accent) 30%, rgba(30,80,170,.3)));
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--pink) 30%); color: #FFFFFF; font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(235,248,255,.24), 0 2px 10px rgba(2,6,14,.34);
+}
+:root[data-theme-style='yuki'] .btn.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 54%, transparent), color-mix(in srgb, var(--accent) 42%, rgba(30,80,170,.4)));
+  border-color: var(--pink); filter: none;
+}
+:root[data-theme-style='yuki'] .btn.primary.destructive { background: color-mix(in srgb, var(--red) 26%, transparent); border-color: color-mix(in srgb, var(--red) 72%, transparent); color: var(--text); }
+:root[data-theme-style='yuki'] .btn.primary.destructive:hover:not(:disabled) { background: color-mix(in srgb, var(--red) 42%, transparent); border-color: color-mix(in srgb, var(--red) 50%, #FFFFFF); }
+
+:root[data-theme-style='yuki'] .dialog-head { background: linear-gradient(90deg, var(--yk-wash), transparent 70%); border-bottom-color: var(--yk-border); }
+:root[data-theme-style='yuki'] .dialog-foot,
+:root[data-theme-style='yuki'] .modal .foot { border-top-color: var(--yk-border); }
+:root[data-theme-style='yuki'] .card { background: color-mix(in srgb, var(--surface-2) 70%, transparent); border-color: var(--yk-border); box-shadow: var(--yk-sheen), 0 4px 14px rgba(2,6,14,.32); }
+:root[data-theme-style='yuki'] .glass-pop { border-color: var(--yk-border-hi); }
+:root[data-theme-style='yuki'] .input,
+:root[data-theme-style='yuki'] .select { background-color: color-mix(in srgb, var(--surface-sunken) 70%, transparent); border-color: color-mix(in srgb, var(--accent) 44%, transparent); }
+:root[data-theme-style='yuki'] .input:focus,
+:root[data-theme-style='yuki'] .select:focus { border-color: var(--yk-border-hi); box-shadow: 0 0 0 2px var(--yk-wash); }
+:root[data-theme-style='yuki'] .seg { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); border-color: var(--yk-border); }
+:root[data-theme-style='yuki'] .seg button.on { background: color-mix(in srgb, var(--accent) 34%, transparent); color: #FFFFFF; box-shadow: inset 0 0 0 1px var(--yk-border-hi); }
+:root[data-theme-style='yuki'] button.sw[role='switch'].on { background: color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: 0 0 0 3px var(--yk-wash); }
+:root[data-theme-style='yuki'] .studio .pi.on,
+:root[data-theme-style='yuki'] .studio .tabs button.on { background: color-mix(in srgb, var(--accent) 34%, transparent); color: #FFFFFF; box-shadow: inset 0 0 0 1px var(--yk-border-hi); }

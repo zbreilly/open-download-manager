@@ -255,7 +255,7 @@ The Theme studio (More menu, or Settings → Appearance) builds color profiles t
 - Interface style: standard glass panels, a starship deck (colour-blocked pill buttons and curved elbow bars), a CRT terminal (square wireframe boxes, scanlines, inverted highlights) or soft frosted glass. Each style draws from the profile's own colors
 - Outlines: separate color and width for the window, layers and controls, an optional neon glow, and corner roundness
 - Glass: panel and header opacity, background blur, background glows, and a flat mode with no highlights or shadows
-- Effects: falling code behind the panels and cherry blossom petals drifting over the windows, each with its own strength. They pause while a window is hidden and hold still when the system asks for reduced motion
+- Effects: falling code behind the panels, and cherry blossom petals or snow drifting over the windows, each with its own strength. They pause while a window is hidden and hold still when the system asks for reduced motion
 - Fonts: the interface font and the number font, picked from the fonts installed on your computer or from an imported font file, with a size scale
 - Panel art: a `.png`, `.jpg`, `.webp` or `.svg` picture behind the window, header, sidebar, download list, details panel, status bar and dialogs. Each can cover, fit, stretch, tile or take a custom size, be dragged into position, and be tinted with the panel's color
 - Buttons: your own pictures for 16 toolbar and menu buttons, and background skins for ordinary and primary buttons

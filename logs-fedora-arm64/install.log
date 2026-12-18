@@ -1,0 +1,1301 @@
+Updating and loading repositories:
+ Fedora 45 - aarch64 - Updates          100% |   9.4 MiB/s |   7.7 MiB |  00m01s
+ Fedora 45 openh264 (From Cisco) - aarc 100% |   5.5 KiB/s |   5.3 KiB |  00m01s
+ Fedora 45 - aarch64                    100% |  12.9 MiB/s |  35.4 MiB |  00m03s
+Repositories loaded.
+Package "curl-8.21.0-8.fc45.aarch64" is already installed.
+
+Package                               Arch    Version                           Repository                            Size
+Upgrading:
+ openssl-libs                         aarch64 1:4.0.4-1.fc45                    updates                            5.8 MiB
+   replacing openssl-libs             aarch64 1:4.0.3-1.fc45                    8fe5fd9b37834e14b6484423f94d910e   5.8 MiB
+Installing:
+ ImageMagick                          aarch64 1:7.1.2.38-2.fc45                 updates                          139.8 KiB
+ dbus-x11                             aarch64 1:1.16.6-1.fc45                   updates                           71.8 KiB
+ git                                  aarch64 0:2.56.1-1.fc45                   updates                           57.7 KiB
+ nodejs                               aarch64 1:22.23.4-5.fc45                  updates                          142.1 KiB
+ open-download-manager                aarch64 0:0.2.0-1                         @commandline                      22.9 MiB
+ openssl                              aarch64 1:4.0.4-1.fc45                    updates                            1.9 MiB
+ procps-ng                            aarch64 0:4.0.6-2.fc45                    fedora                             1.8 MiB
+ python3                              aarch64 0:3.15.3-1.fc45                   updates                           84.7 KiB
+ xorg-x11-server-Xvfb                 aarch64 0:21.1.26-1.fc45                  updates                            1.8 MiB
+Installing dependencies:
+ ImageMagick-libs                     aarch64 1:7.1.2.38-2.fc45                 updates                           14.2 MiB
+ LibRaw                               aarch64 0:0.22.3-1.fc45                   updates                            2.5 MiB
+ ModemManager-glib                    aarch64 0:1.24.2-5.fc45                   fedora                             1.6 MiB
+ abattis-cantarell-vf-fonts           noarch  0:0.301-18.fc45                   fedora                           192.7 KiB
+ abseil-cpp                           aarch64 0:20260526.0-3.fc45               fedora                             6.7 MiB
+ adobe-mappings-cmap                  noarch  0:20231115-6.fc45                 fedora                            15.2 MiB
+ adobe-mappings-cmap-deprecated       noarch  0:20231115-6.fc45                 fedora                           582.1 KiB
+ adobe-mappings-pdf                   noarch  0:20190401-13.fc45                fedora                             4.4 MiB
+ adwaita-cursor-theme                 noarch  0:51.0-1.fc45                     fedora                            11.4 MiB
+ adwaita-icon-theme                   noarch  0:51.0-1.fc45                     fedora                           888.7 KiB
+ adwaita-icon-theme-legacy            noarch  0:46.2-12.fc45                    fedora                             2.1 MiB
+ alsa-lib                             aarch64 0:1.2.16.1-2.fc45                 fedora                             1.5 MiB
+ aribb24                              aarch64 0:1.0.3^20160216git5e9be27-6.fc45 fedora                           139.1 KiB
+ at-spi2-atk                          aarch64 0:2.62.2-1.fc45                   updates                          359.7 KiB
+ at-spi2-core                         aarch64 0:2.62.2-1.fc45                   updates                            1.7 MiB
+ atk                                  aarch64 0:2.62.2-1.fc45                   updates                          296.8 KiB
+ avahi-glib                           aarch64 0:0.9~rc2-9.fc45                  fedora                            67.5 KiB
+ avahi-libs                           aarch64 0:0.9~rc2-9.fc45                  fedora                           230.1 KiB
+ bluez-libs                           aarch64 0:5.88-1.fc45                     updates                          278.4 KiB
+ bubblewrap                           aarch64 0:0.13.1-1.fc45                   updates                          183.8 KiB
+ cairo                                aarch64 0:1.18.6-1.fc45                   fedora                             1.8 MiB
+ cairo-gobject                        aarch64 0:1.18.6-1.fc45                   fedora                            67.1 KiB
+ cdparanoia-libs                      aarch64 0:10.2-51.fc45                    fedora                           137.3 KiB
+ codec2                               aarch64 0:1.2.0-10.fc45                   fedora                             1.4 MiB
+ colord-libs                          aarch64 0:1.4.8-5.fc45                    fedora                           969.9 KiB
+ cups-filesystem                      noarch  1:2.4.21-2.fc45                   updates                            0.0   B
+ cups-libs                            aarch64 1:2.4.21-2.fc45                   updates                          730.9 KiB
+ dbus                                 aarch64 1:1.16.6-1.fc45                   updates                            0.0   B
+ dbus-common                          noarch  1:1.16.6-1.fc45                   updates                           11.2 KiB
+ dbus-daemon                          aarch64 1:1.16.6-1.fc45                   updates                          668.5 KiB
+ dbus-libs                            aarch64 1:1.16.6-1.fc45                   updates                          397.6 KiB
+ dbus-tools                           aarch64 1:1.16.6-1.fc45                   updates                          279.0 KiB
+ default-fonts-core-sans              noarch  0:4.3-3.fc45                      fedora                            11.9 KiB
+ desktop-file-utils                   aarch64 0:0.28-8.fc45                     fedora                           318.3 KiB
+ duktape                              aarch64 0:2.7.0-12.fc45                   fedora                           671.7 KiB
+ emacs-filesystem                     aarch64 1:30.2-3.fc45                     fedora                             0.0   B
+ enchant2                             aarch64 0:2.8.22-1.fc45                   updates                          354.4 KiB
+ exempi                               aarch64 0:2.6.4-10.fc45                   fedora                             1.3 MiB
+ exiv2-libs                           aarch64 0:0.28.9-1.fc45                   fedora                             2.9 MiB
+ expat                                aarch64 0:2.11.0-1.fc45                   updates                          400.5 KiB
+ faad2-libs                           aarch64 1:2.11.4-1.fc45                   updates                          542.8 KiB
+ fdk-aac-free                         aarch64 0:2.0.3-3.fc45                    fedora                           591.8 KiB
+ fftw-libs-double                     aarch64 0:3.3.10-18.fc45                  fedora                             1.8 MiB
+ fftw-libs-single                     aarch64 0:3.3.10-18.fc45                  fedora                             1.9 MiB
+ flac-libs                            aarch64 0:1.5.0-9.fc45                    fedora                           555.1 KiB
+ fontconfig                           aarch64 0:2.18.4-1.fc45                   updates                            1.6 MiB
+ fonts-filesystem                     noarch  1:5.0.0-4.fc45                    fedora                             0.0   B
+ freetype                             aarch64 0:2.14.3-3.fc45                   updates                          878.6 KiB
+ fribidi                              aarch64 0:1.0.18-1.fc45                   updates                          455.4 KiB
+ fuse-common                          aarch64 0:3.18.3-1.fc45                   fedora                            38.0   B
+ fuse3                                aarch64 0:3.18.3-1.fc45                   fedora                           215.3 KiB
+ fuse3-libs                           aarch64 0:3.18.3-1.fc45                   fedora                           353.8 KiB
+ gdk-pixbuf2                          aarch64 0:2.44.8-3.fc45                   fedora                             2.7 MiB
+ geoclue2                             aarch64 0:2.8.2-2.fc45                    fedora                           488.9 KiB
+ giflib                               aarch64 0:6.1.3-3.fc45                    fedora                           138.2 KiB
+ git-core                             aarch64 0:2.56.1-1.fc45                   updates                           27.0 MiB
+ git-core-doc                         noarch  0:2.56.1-1.fc45                   updates                           19.1 MiB
+ glib-networking                      aarch64 0:2.90.1-1.fc45                   updates                          960.9 KiB
+ glycin-libs                          aarch64 0:2.2.6-1.fc45                    updates                            4.4 MiB
+ glycin-loaders                       aarch64 0:2.2.6-1.fc45                    updates                           13.5 MiB
+ gobject-introspection                aarch64 0:1.86.0-11.fc45                  fedora                           445.4 KiB
+ google-droid-sans-fonts              noarch  0:20200215-25.fc45                fedora                             6.3 MiB
+ google-noto-fonts-common             noarch  0:20260601-3.fc45                 fedora                            17.7 KiB
+ google-noto-sans-vf-fonts            noarch  0:20260601-3.fc45                 fedora                             1.4 MiB
+ gpgme                                aarch64 0:2.3.1-1.fc45                    updates                          764.8 KiB
+ gpgmepp                              aarch64 1:2.0.0-2.fc45                    fedora                           630.9 KiB
+ graphene                             aarch64 0:1.10.8-6.fc45                   fedora                           178.5 KiB
+ graphite2                            aarch64 0:1.3.14-22.fc45                  fedora                           239.4 KiB
+ groff-base                           aarch64 0:1.24.1-2.fc45                   fedora                             4.5 MiB
+ gsettings-desktop-schemas            aarch64 0:51.0-1.fc45                     fedora                             6.7 MiB
+ gsm                                  aarch64 0:1.0.24-3.fc45                   fedora                            77.6 KiB
+ gssdp                                aarch64 0:1.6.6-3.fc45                    fedora                           191.2 KiB
+ gstreamer1                           aarch64 0:1.28.9-1.fc45                   updates                            5.9 MiB
+ gstreamer1-plugins-bad-free-libs     aarch64 0:1.28.9-1.fc45                   updates                            4.4 MiB
+ gstreamer1-plugins-base              aarch64 0:1.28.9-1.fc45                   updates                            8.5 MiB
+ gtk-update-icon-cache                aarch64 0:3.24.52-7.fc45                  updates                           94.0 KiB
+ gtk3                                 aarch64 0:3.24.52-7.fc45                  updates                           23.1 MiB
+ gupnp                                aarch64 0:1.6.10-4.fc45                   fedora                           320.1 KiB
+ gupnp-igd                            aarch64 0:1.6.0-15.fc45                   fedora                            98.7 KiB
+ harfbuzz                             aarch64 0:15.0.0-2.fc45                   updates                            3.2 MiB
+ harfbuzz-icu                         aarch64 0:15.0.0-2.fc45                   updates                           67.4 KiB
+ hicolor-icon-theme                   noarch  0:0.18-6.fc45                     fedora                            72.4 KiB
+ hidapi                               aarch64 0:0.15.0-4.fc45                   fedora                           182.2 KiB
+ highway                              aarch64 0:1.3.0-3.fc45                    fedora                             1.5 MiB
+ hunspell                             aarch64 0:1.7.6-1.fc45                    updates                            1.4 MiB
+ hunspell-en-AU                       noarch  0:0.20260225-3.fc45               fedora                           502.1 KiB
+ hunspell-en-CA                       noarch  0:0.20260225-3.fc45               fedora                           499.6 KiB
+ hunspell-en-GB                       noarch  0:0.20260225-3.fc45               fedora                           543.2 KiB
+ hunspell-en-US                       noarch  0:0.20260225-3.fc45               fedora                           506.7 KiB
+ hunspell-filesystem                  aarch64 0:1.7.6-1.fc45                    updates                            0.0   B
+ hwdata                               noarch  0:0.414-1.fc45                    updates                           10.2 MiB
+ hyphen                               aarch64 0:2.8.10-1.fc45                   updates                           93.0 KiB
+ ilbc                                 aarch64 0:3.0.4-21.fc45                   fedora                            79.4 KiB
+ imath                                aarch64 0:3.1.12-9.fc45                   fedora                           387.7 KiB
+ inih                                 aarch64 0:62-3.fc45                       fedora                            78.3 KiB
+ inih-cpp                             aarch64 0:62-3.fc45                       fedora                            67.8 KiB
+ iso-codes                            noarch  0:4.20.1-4.fc45                   fedora                            22.3 MiB
+ javascriptcoregtk4.1                 aarch64 0:2.54.3-2.fc45                   updates                           31.9 MiB
+ jbig2dec-libs                        aarch64 0:0.20-9.fc45                     fedora                           172.9 KiB
+ jbigkit-libs                         aarch64 0:2.1-34.fc45                     fedora                           181.3 KiB
+ json-glib                            aarch64 0:1.10.8-11.fc45                  fedora                           616.3 KiB
+ lame-libs                            aarch64 0:4.0-1.fc45                      fedora                           930.4 KiB
+ lcms2                                aarch64 0:2.16-8.fc45                     fedora                           484.7 KiB
+ less                                 aarch64 0:710-2.fc45                      updates                          548.7 KiB
+ libICE                               aarch64 0:1.1.2-5.fc45                    fedora                           222.3 KiB
+ libSM                                aarch64 0:1.2.5-5.fc45                    fedora                           129.0 KiB
+ libX11                               aarch64 0:1.8.13-3.fc45                   fedora                             1.3 MiB
+ libX11-common                        noarch  0:1.8.13-3.fc45                   fedora                             1.1 MiB
+ libX11-xcb                           aarch64 0:1.8.13-3.fc45                   fedora                            66.9 KiB
+ libXau                               aarch64 0:1.0.12-5.fc45                   fedora                           120.9 KiB
+ libXcomposite                        aarch64 0:0.4.6-8.fc45                    fedora                            96.4 KiB
+ libXcursor                           aarch64 0:1.2.3-5.fc45                    fedora                            69.4 KiB
+ libXdamage                           aarch64 0:1.1.6-8.fc45                    fedora                            95.6 KiB
+ libXdmcp                             aarch64 0:1.1.5-6.fc45                    fedora                           122.1 KiB
+ libXext                              aarch64 0:1.3.6-6.fc45                    fedora                           145.8 KiB
+ libXfixes                            aarch64 0:6.0.1-8.fc45                    fedora                            70.2 KiB
+ libXfont2                            aarch64 0:2.0.10-1.fc45                   updates                          377.6 KiB
+ libXft                               aarch64 0:2.3.8-11.fc45                   fedora                           192.3 KiB
+ libXi                                aarch64 0:1.8.4-1.fc45                    updates                          136.5 KiB
+ libXinerama                          aarch64 0:1.1.5-11.fc45                   fedora                            70.9 KiB
+ libXmu                               aarch64 0:1.2.1-6.fc45                    fedora                           263.2 KiB
+ libXrandr                            aarch64 0:1.5.4-8.fc45                    fedora                            71.6 KiB
+ libXrender                           aarch64 0:0.9.12-5.fc45                   fedora                            69.9 KiB
+ libXt                                aarch64 0:1.3.1-5.fc45                    fedora                           477.4 KiB
+ libXtst                              aarch64 0:1.2.5-5.fc45                    fedora                            73.4 KiB
+ libXv                                aarch64 0:1.0.13-5.fc45                   fedora                            69.9 KiB
+ libXxf86vm                           aarch64 0:1.1.6-5.fc45                    fedora                            69.2 KiB
+ libaom                               aarch64 0:3.15.3-1.fc45                   updates                            4.1 MiB
+ libaribcaption                       aarch64 0:1.1.1-5.fc45                    fedora                           271.6 KiB
+ libasyncns                           aarch64 0:0.8-35.fc45                     fedora                            99.3 KiB
+ libavcodec-free                      aarch64 0:9.0.3-1.fc45                    updates                            9.6 MiB
+ libavif                              aarch64 0:1.3.0-7.fc45                    fedora                           281.9 KiB
+ libavutil-free                       aarch64 0:9.0.3-1.fc45                    updates                          870.6 KiB
+ libayatana-appindicator-gtk3         aarch64 0:0.6.0-1.fc45                    fedora                           147.0 KiB
+ libayatana-ido-gtk3                  aarch64 0:0.10.4-8.fc45                   fedora                           302.7 KiB
+ libayatana-indicator-gtk3            aarch64 0:0.9.5-1.fc45                    fedora                           170.5 KiB
+ libcanberra                          aarch64 0:0.30-52.fc45                    fedora                           332.9 KiB
+ libcloudproviders                    aarch64 0:0.4.2-1.fc45                    updates                          156.2 KiB
+ libcue                               aarch64 0:2.4.4-1.fc45                    updates                          112.6 KiB
+ libdatrie                            aarch64 0:0.2.14-3.fc45                   fedora                            93.8 KiB
+ libdav1d                             aarch64 0:1.5.5-1.fc45                    updates                          920.5 KiB
+ libdbusmenu                          aarch64 0:16.04.0-32.fc45                 fedora                           552.2 KiB
+ libdbusmenu-gtk3                     aarch64 0:16.04.0-32.fc45                 fedora                           136.5 KiB
+ libdeflate                           aarch64 0:1.27-1.fc45                     updates                          166.9 KiB
+ libdisplay-info                      aarch64 0:0.3.0-2.fc45                    fedora                           266.5 KiB
+ libdrm                               aarch64 0:2.4.134-2.fc45                  fedora                           765.3 KiB
+ libdvdnav                            aarch64 0:7.0.0-2.fc45                    fedora                           160.8 KiB
+ libdvdread                           aarch64 0:7.1.1-1.fc45                    fedora                           228.2 KiB
+ libebur128                           aarch64 0:1.2.6-16.fc45                   fedora                            71.3 KiB
+ libedit                              aarch64 0:3.1-60.20260512cvs.fc45         fedora                           280.3 KiB
+ libepoxy                             aarch64 0:1.5.10-13.fc45                  fedora                             1.2 MiB
+ libevdev                             aarch64 0:1.13.7-1.fc45                   fedora                           134.0 KiB
+ libfdisk                             aarch64 0:2.42.4-1.fc45                   fedora                           418.8 KiB
+ libfontenc                           aarch64 0:1.1.10-1.fc45                   updates                          113.9 KiB
+ libgexiv2                            aarch64 0:0.16.2-1.fc45                   fedora                           250.9 KiB
+ libgit2_1.9                          aarch64 0:1.9.7-3.fc45                    fedora                             1.3 MiB
+ libglvnd                             aarch64 1:1.7.0-10.fc45                   fedora                             1.3 MiB
+ libglvnd-egl                         aarch64 1:1.7.0-10.fc45                   fedora                            68.8 KiB
+ libglvnd-gles                        aarch64 1:1.7.0-10.fc45                   fedora                           394.1 KiB
+ libglvnd-glx                         aarch64 1:1.7.0-10.fc45                   fedora                             1.0 MiB
+ libgs                                aarch64 0:10.07.1-5.fc45                  updates                           24.0 MiB
+ libgsf                               aarch64 0:1.14.61-2.fc45                  updates                            1.1 MiB
+ libgudev                             aarch64 0:238-10.fc45                     fedora                           103.7 KiB
+ libgusb                              aarch64 0:0.4.9-6.fc45                    fedora                           182.0 KiB
+ libgxps                              aarch64 0:0.3.2-13.fc45                   fedora                           239.8 KiB
+ libheif                              aarch64 0:1.23.7-1.fc45                   updates                            2.7 MiB
+ libicu                               aarch64 0:78.3-9.fc45                     updates                           37.8 MiB
+ libijs                               aarch64 0:0.35-27.fc45                    fedora                           101.5 KiB
+ libjpeg-turbo                        aarch64 0:3.1.4.1-2.fc45                  fedora                           681.3 KiB
+ libjxl                               aarch64 1:0.11.2-3.fc45                   updates                            2.6 MiB
+ liblastlog2                          aarch64 0:2.42.4-1.fc45                   fedora                           137.8 KiB
+ liblc3                               aarch64 0:1.1.3-9.fc45                    fedora                           206.8 KiB
+ libldac                              aarch64 0:2.0.2.6-1.fc45                  fedora                           146.1 KiB
+ liblerc                              aarch64 0:4.3.1-1.fc45                    updates                          548.4 KiB
+ liblqr-1                             aarch64 0:0.4.2-30.fc45                   fedora                           109.1 KiB
+ libmanette                           aarch64 0:0.2.13-9.fc45                   fedora                           427.1 KiB
+ libmediainfo                         aarch64 0:26.05-2.fc45                    fedora                             9.6 MiB
+ libnice                              aarch64 0:0.1.23-3.fc45                   fedora                           614.0 KiB
+ libnotify                            aarch64 0:0.8.9-1.fc45                    updates                          187.8 KiB
+ libogg                               aarch64 2:1.3.6-4.fc45                    fedora                            77.6 KiB
+ libopenjph                           aarch64 0:0.31.0-1.fc45                   fedora                           325.9 KiB
+ libosinfo                            aarch64 0:1.12.0-12.fc45                  fedora                             1.4 MiB
+ libpaper                             aarch64 1:2.1.1-11.fc45                   fedora                            96.7 KiB
+ libpciaccess                         aarch64 0:0.16-18.fc45                    fedora                            72.4 KiB
+ libpng                               aarch64 2:1.6.59-1.fc45                   updates                          269.8 KiB
+ libproxy                             aarch64 0:0.5.12-3.fc45                   fedora                           166.1 KiB
+ libraqm                              aarch64 0:0.10.1-5.fc45                   fedora                            68.5 KiB
+ librsvg2                             aarch64 0:2.63.4-1.fc45                   updates                            4.6 MiB
+ libsbc                               aarch64 0:2.2-1.fc45                      updates                           85.2 KiB
+ libseccomp                           aarch64 0:2.6.1-3.fc45                    fedora                           246.3 KiB
+ libsecret                            aarch64 0:0.21.8.2-2.fc45                 fedora                           569.7 KiB
+ libshout                             aarch64 0:2.4.6-12.fc45                   fedora                           230.8 KiB
+ libsndfile                           aarch64 0:1.2.2-12.fc45                   fedora                           562.0 KiB
+ libsoup3                             aarch64 0:3.8.2-2.fc45                    updates                            1.3 MiB
+ libsrtp                              aarch64 0:2.8.0-3.fc45                    fedora                           169.7 KiB
+ libssh2                              aarch64 0:1.11.1-10.fc45                  fedora                           350.5 KiB
+ libstemmer                           aarch64 0:3.2.1-1.fc45                    updates                          469.6 KiB
+ libswresample-free                   aarch64 0:9.0.3-1.fc45                    updates                          154.4 KiB
+ libtdb                               aarch64 0:1.4.15-4.fc45                   fedora                           140.5 KiB
+ libthai                              aarch64 0:0.1.30-3.fc45                   fedora                           824.9 KiB
+ libtheora                            aarch64 1:1.1.1-42.fc45                   fedora                           468.5 KiB
+ libtiff                              aarch64 0:4.7.2-3.fc45                    updates                          659.4 KiB
+ libtinysparql                        aarch64 0:3.12.0-2.fc45                   fedora                             1.1 MiB
+ libultrahdr                          aarch64 0:1.4.0^20251202git8cbc983-2.fc45 fedora                           347.7 KiB
+ libunwind                            aarch64 0:1.8.3-4.fc45                    fedora                           351.5 KiB
+ libuv                                aarch64 1:1.52.1-2.fc45                   fedora                           616.4 KiB
+ libv4l                               aarch64 0:1.32.0-4.fc45                   fedora                           669.1 KiB
+ libva                                aarch64 0:2.24.1-2.fc45                   fedora                           558.2 KiB
+ libvdpau                             aarch64 0:1.5-12.fc45                     fedora                            68.7 KiB
+ libvisual                            aarch64 1:0.4.2-4.fc44                    fedora                           488.5 KiB
+ libvorbis                            aarch64 1:1.3.7-21.fc45                   fedora                           845.3 KiB
+ libvpx                               aarch64 0:1.17.0-1.fc45                   fedora                             2.7 MiB
+ libwayland-client                    aarch64 0:1.26.0-3.fc45                   fedora                            70.1 KiB
+ libwayland-cursor                    aarch64 0:1.26.0-3.fc45                   fedora                            81.2 KiB
+ libwayland-egl                       aarch64 0:1.26.0-3.fc45                   fedora                            68.3 KiB
+ libwayland-server                    aarch64 0:1.26.0-3.fc45                   fedora                           134.6 KiB
+ libwebp                              aarch64 0:1.6.0-4.fc45                    fedora                           817.0 KiB
+ libwmf-lite                          aarch64 0:0.2.17-1.fc45                   updates                          168.5 KiB
+ libxcb                               aarch64 0:1.17.0-8.fc45                   fedora                             2.1 MiB
+ libxkbcommon                         aarch64 0:1.13.1-4.fc45                   fedora                           471.6 KiB
+ libxkbfile                           aarch64 0:1.1.3-6.fc45                    fedora                           241.8 KiB
+ libxshmfence                         aarch64 0:1.3.2-9.fc45                    fedora                            68.4 KiB
+ libxslt                              aarch64 0:1.1.43-10.fc45                  fedora                           548.0 KiB
+ libyuv                               aarch64 0:0-0.63.20260213git6067afd.fc45  fedora                           590.9 KiB
+ libzen                               aarch64 0:0.4.41-11.fc45                  fedora                           339.7 KiB
+ libzip                               aarch64 0:1.12.1-1.fc45                   updates                          199.8 KiB
+ llhttp                               aarch64 0:9.4.4-1.fc45                    updates                          153.2 KiB
+ llvm-filesystem                      aarch64 0:23.1.6-1.fc45                   updates                            0.0   B
+ llvm-libs                            aarch64 0:23.1.6-1.fc45                   updates                          140.0 MiB
+ lm_sensors-libs                      aarch64 0:3.6.0-25.fc45                   fedora                            93.7 KiB
+ lpcnetfreedv                         aarch64 0:0.5-11.fc45                     fedora                            14.9 MiB
+ lzo                                  aarch64 0:2.10-17.fc45                    fedora                           162.9 KiB
+ mesa-dri-drivers                     aarch64 0:26.3.2-2.fc45                   updates                           39.8 MiB
+ mesa-filesystem                      aarch64 0:26.3.2-2.fc45                   updates                            3.6 KiB
+ mesa-libEGL                          aarch64 0:26.3.2-2.fc45                   updates                          394.0 KiB
+ mesa-libGL                           aarch64 0:26.3.2-2.fc45                   updates                          398.2 KiB
+ mesa-libgbm                          aarch64 0:26.3.2-2.fc45                   updates                           67.7 KiB
+ mpdecimal                            aarch64 0:4.0.1-4.fc45                    fedora                           281.1 KiB
+ mpg123-libs                          aarch64 0:1.33.6-3.fc45                   fedora                           758.6 KiB
+ ncurses                              aarch64 0:6.6-3.fc45                      fedora                           895.8 KiB
+ nodejs-npm                           aarch64 2:10.9.9-1.22.23.4.5.fc45         updates                           12.7 KiB
+ nodejs22                             aarch64 1:22.23.4-5.fc45                  updates                          344.9 KiB
+ nodejs22-libs                        aarch64 1:22.23.4-5.fc45                  updates                           73.5 MiB
+ nspr                                 aarch64 0:4.41.0-2.fc45                   updates                          419.4 KiB
+ nss                                  aarch64 0:3.135.0-1.fc45                  updates                            2.0 MiB
+ nss-softokn                          aarch64 0:3.135.0-1.fc45                  updates                            2.3 MiB
+ nss-softokn-freebl                   aarch64 0:3.135.0-1.fc45                  updates                            1.0 MiB
+ nss-sysinit                          aarch64 0:3.135.0-1.fc45                  updates                           70.0 KiB
+ nss-util                             aarch64 0:3.135.0-1.fc45                  updates                          216.8 KiB
+ oniguruma                            aarch64 0:6.9.10-5.fc45                   fedora                           766.7 KiB
+ openal-soft                          aarch64 0:1.24.2-10.fc45                  fedora                             1.5 MiB
+ openapv-libs                         aarch64 0:1.1.3.0-1.fc45                  updates                          153.8 KiB
+ opencore-amr                         aarch64 0:0.1.6-11.fc45                   fedora                           421.0 KiB
+ openexr-libs                         aarch64 0:3.4.13-2.fc45                   fedora                             3.2 MiB
+ openh264                             aarch64 0:2.6.0-3.fc45                    fedora-cisco-openh264              1.0 MiB
+ openjpeg                             aarch64 0:2.5.4-5.fc45                    updates                          412.3 KiB
+ openssh                              aarch64 0:10.6p1-1.fc45                   updates                            1.6 MiB
+ openssh-clients                      aarch64 0:10.6p1-1.fc45                   updates                            2.6 MiB
+ openssl3-libs                        aarch64 1:3.5.9-1.fc45                    updates                            7.5 MiB
+ opus                                 aarch64 0:1.6-3.fc45                      fedora                           455.8 KiB
+ orc                                  aarch64 0:0.4.41-4.fc45                   fedora                           874.3 KiB
+ osinfo-db                            noarch  0:20251212-2.fc45                 fedora                             4.2 MiB
+ osinfo-db-tools                      aarch64 0:1.12.0-10.fc45                  fedora                           366.4 KiB
+ pango                                aarch64 0:1.58.3-1.fc45                   updates                            1.2 MiB
+ perl-AutoLoader                      noarch  0:5.74-527.fc45                   fedora                            20.6 KiB
+ perl-B                               aarch64 0:1.92-527.fc45                   fedora                           557.5 KiB
+ perl-Carp                            noarch  0:1.54-527.fc45                   fedora                            46.6 KiB
+ perl-Class-Struct                    noarch  0:0.68-527.fc45                   fedora                            25.4 KiB
+ perl-Data-Dumper                     aarch64 0:2.192-528.fc45                  fedora                           135.5 KiB
+ perl-Digest                          noarch  0:1.20-527.fc45                   fedora                            35.2 KiB
+ perl-Digest-MD5                      aarch64 0:2.59-527.fc45                   fedora                           103.6 KiB
+ perl-DynaLoader                      aarch64 0:1.57-527.fc45                   fedora                            32.1 KiB
+ perl-Encode                          aarch64 4:3.24-527.fc45                   fedora                             4.8 MiB
+ perl-Errno                           aarch64 0:1.39-527.fc45                   fedora                             8.4 KiB
+ perl-Error                           noarch  1:0.17032-1.fc45                  updates                           77.8 KiB
+ perl-Exporter                        noarch  0:5.79-527.fc45                   fedora                            54.2 KiB
+ perl-Fcntl                           aarch64 0:1.20-527.fc45                   fedora                            92.7 KiB
+ perl-File-Basename                   noarch  0:2.86-527.fc45                   fedora                            14.0 KiB
+ perl-File-Path                       noarch  0:2.18-527.fc45                   fedora                            63.4 KiB
+ perl-File-Temp                       noarch  1:0.231.200-527.fc45              fedora                           163.7 KiB
+ perl-File-stat                       noarch  0:1.15-527.fc45                   fedora                            13.7 KiB
+ perl-FileHandle                      noarch  0:2.05-527.fc45                   fedora                             9.4 KiB
+ perl-Getopt-Long                     noarch  1:2.58-527.fc45                   fedora                           144.5 KiB
+ perl-Getopt-Std                      noarch  0:1.15-527.fc45                   fedora                            12.5 KiB
+ perl-Git                             noarch  0:2.56.1-1.fc45                   updates                           64.4 KiB
+ perl-HTTP-Tiny                       noarch  0:0.096-528.fc45                  fedora                           162.4 KiB
+ perl-IO                              aarch64 0:1.56-527.fc45                   fedora                           191.3 KiB
+ perl-IO-Socket-IP                    noarch  0:0.44-527.fc45                   fedora                           100.5 KiB
+ perl-IO-Socket-SSL                   noarch  0:2.099-2.fc45                    fedora                           726.9 KiB
+ perl-IPC-Open3                       noarch  0:1.24-527.fc45                   fedora                            27.7 KiB
+ perl-MIME-Base32                     noarch  0:1.303-26.fc45                   fedora                            30.7 KiB
+ perl-MIME-Base64                     aarch64 0:3.16-527.fc45                   fedora                            93.9 KiB
+ perl-Net-SSLeay                      aarch64 0:1.96-5.fc45                     fedora                             1.4 MiB
+ perl-POSIX                           aarch64 0:2.26-527.fc45                   fedora                           261.4 KiB
+ perl-PathTools                       aarch64 0:3.95-527.fc45                   fedora                           224.0 KiB
+ perl-Pod-Escapes                     noarch  1:1.07-527.fc45                   fedora                            24.9 KiB
+ perl-Pod-Perldoc                     noarch  0:3.28.01-527.fc45                fedora                           163.8 KiB
+ perl-Pod-Simple                      noarch  1:3.48-527.fc45                   fedora                           565.2 KiB
+ perl-Pod-Usage                       noarch  4:2.05-527.fc45                   fedora                            86.3 KiB
+ perl-Scalar-List-Utils               aarch64 5:1.70-527.fc45                   fedora                           152.9 KiB
+ perl-SelectSaver                     noarch  0:1.03-527.fc45                   fedora                             2.1 KiB
+ perl-Socket                          aarch64 4:2.043-1.fc45                    fedora                           145.8 KiB
+ perl-Storable                        aarch64 1:3.41-527.fc45                   fedora                           242.9 KiB
+ perl-Symbol                          noarch  0:1.09-527.fc45                   fedora                             6.8 KiB
+ perl-Term-ANSIColor                  noarch  0:5.01-527.fc45                   fedora                            97.5 KiB
+ perl-Term-Cap                        noarch  0:1.18-527.fc45                   fedora                            29.3 KiB
+ perl-TermReadKey                     aarch64 0:2.38-29.fc45                    fedora                           107.9 KiB
+ perl-Text-ParseWords                 noarch  0:3.31-527.fc45                   fedora                            13.6 KiB
+ perl-Text-Tabs+Wrap                  noarch  0:2024.001-527.fc45               fedora                            22.6 KiB
+ perl-Time-HiRes                      aarch64 4:1.9780-527.fc45                 fedora                           151.7 KiB
+ perl-Time-Local                      noarch  2:1.350-527.fc45                  fedora                            69.0 KiB
+ perl-URI                             noarch  0:5.40-1.fc45                     updates                          278.2 KiB
+ perl-Unicode-Normalize               aarch64 0:1.32-527.fc45                   fedora                           524.5 KiB
+ perl-base                            noarch  0:2.27-527.fc45                   fedora                            12.6 KiB
+ perl-constant                        noarch  0:1.33-528.fc45                   fedora                            26.3 KiB
+ perl-if                              noarch  0:0.61.000-527.fc45               fedora                             5.8 KiB
+ perl-interpreter                     aarch64 4:5.44.0-527.fc45                 fedora                           175.8 KiB
+ perl-lib                             aarch64 0:0.65-527.fc45                   fedora                             8.5 KiB
+ perl-libnet                          noarch  0:3.18-1.fc45                     updates                          294.8 KiB
+ perl-libs                            aarch64 4:5.44.0-527.fc45                 fedora                            12.0 MiB
+ perl-locale                          noarch  0:1.13-527.fc45                   fedora                             6.1 KiB
+ perl-mro                             aarch64 0:1.30-527.fc45                   fedora                            81.5 KiB
+ perl-overload                        noarch  0:1.40-527.fc45                   fedora                            71.6 KiB
+ perl-overloading                     noarch  0:0.03-527.fc45                   fedora                             4.8 KiB
+ perl-parent                          noarch  1:0.244-527.fc45                  fedora                            10.3 KiB
+ perl-podlators                       noarch  1:6.1.1-1.fc45                    fedora                           327.2 KiB
+ perl-vars                            noarch  0:1.05-527.fc45                   fedora                             3.9 KiB
+ pipewire-libs                        aarch64 0:1.6.12-1.fc45                   updates                           11.3 MiB
+ pixman                               aarch64 0:0.46.2-4.fc45                   fedora                           654.4 KiB
+ poppler                              aarch64 0:26.08.0-2.fc45                  updates                            3.7 MiB
+ poppler-data                         noarch  0:0.4.11-12.fc45                  fedora                            12.3 MiB
+ poppler-glib                         aarch64 0:26.08.0-2.fc45                  updates                          673.9 KiB
+ pulseaudio-libs                      aarch64 0:17.0-11.fc45                    fedora                             3.4 MiB
+ python-pip-wheel                     noarch  0:26.1.2-5.fc45                   fedora                             1.2 MiB
+ python3-libs                         aarch64 0:3.15.3-1.fc45                   updates                           50.0 MiB
+ rav1e-libs                           aarch64 0:0.8.1-4.fc45                    fedora                             2.1 MiB
+ shared-mime-info                     aarch64 0:2.5.1-3.fc45                    fedora                             6.6 MiB
+ snappy                               aarch64 0:1.2.2-6.fc45                    fedora                            83.6 KiB
+ sound-theme-freedesktop              noarch  0:0.8-34.fc45                     fedora                           460.4 KiB
+ soundtouch                           aarch64 0:2.4.0-4.fc45                    fedora                           272.7 KiB
+ soxr                                 aarch64 0:0.1.3-22.fc45                   fedora                           206.7 KiB
+ spandsp                              aarch64 0:0.0.6-23.fc45                   fedora                           896.4 KiB
+ speex                                aarch64 0:1.2.0-22.fc45                   fedora                           136.4 KiB
+ spirv-tools-libs                     aarch64 0:2026.4-1.fc45                   updates                            6.0 MiB
+ svt-av1-libs                         aarch64 0:3.1.2-3.fc45                    fedora                             3.4 MiB
+ taglib                               aarch64 0:2.3.2-3.fc45                    updates                            1.7 MiB
+ tinyxml2                             aarch64 0:11.0.0-6.fc45                   fedora                           144.5 KiB
+ totem-pl-parser                      aarch64 0:3.26.7-4.fc45                   fedora                           415.5 KiB
+ twolame-libs                         aarch64 0:0.4.0-10.fc45                   fedora                           157.4 KiB
+ uchardet                             aarch64 0:0.0.8-11.fc45                   fedora                           343.4 KiB
+ upower-libs                          aarch64 0:1.91.6-1.fc45                   updates                          228.2 KiB
+ urw-base35-bookman-fonts             noarch  0:20200910-29.fc45                fedora                             1.4 MiB
+ urw-base35-c059-fonts                noarch  0:20200910-29.fc45                fedora                             1.4 MiB
+ urw-base35-d050000l-fonts            noarch  0:20200910-29.fc45                fedora                            84.3 KiB
+ urw-base35-fonts                     noarch  0:20200910-29.fc45                fedora                             5.3 KiB
+ urw-base35-fonts-common              noarch  0:20200910-29.fc45                fedora                            37.4 KiB
+ urw-base35-gothic-fonts              noarch  0:20200910-29.fc45                fedora                             1.2 MiB
+ urw-base35-nimbus-mono-ps-fonts      noarch  0:20200910-29.fc45                fedora                             1.0 MiB
+ urw-base35-nimbus-roman-fonts        noarch  0:20200910-29.fc45                fedora                             1.4 MiB
+ urw-base35-nimbus-sans-fonts         noarch  0:20200910-29.fc45                fedora                             2.4 MiB
+ urw-base35-p052-fonts                noarch  0:20200910-29.fc45                fedora                             1.5 MiB
+ urw-base35-standard-symbols-ps-fonts noarch  0:20200910-29.fc45                fedora                            64.9 KiB
+ urw-base35-z003-fonts                noarch  0:20200910-29.fc45                fedora                           390.8 KiB
+ util-linux                           aarch64 0:2.42.4-1.fc45                   fedora                             6.9 MiB
+ vo-amrwbenc                          aarch64 0:0.1.3-25.fc45                   fedora                           177.8 KiB
+ vulkan-loader                        aarch64 0:1.4.363.0-1.fc45                updates                          678.6 KiB
+ wavpack                              aarch64 0:5.9.0-3.fc45                    fedora                           698.4 KiB
+ webkit2gtk4.1                        aarch64 0:2.54.3-2.fc45                   updates                           93.8 MiB
+ webrtc-audio-processing              aarch64 0:2.1-11.fc45                     fedora                           980.3 KiB
+ xdg-dbus-proxy                       aarch64 0:0.1.9-1.fc45                    fedora                            99.5 KiB
+ xdg-desktop-portal                   aarch64 0:1.22.1-2.fc45                   fedora                             2.1 MiB
+ xevd-libs                            aarch64 0:0.7.0-2.fc45                    fedora                           267.7 KiB
+ xeve-libs                            aarch64 0:0.7.0-2.fc45                    fedora                           780.7 KiB
+ xkbcomp                              aarch64 0:1.5.0-3.fc45                    fedora                           208.9 KiB
+ xkeyboard-config                     noarch  0:2.48-4.fc45                     fedora                             6.4 MiB
+ xml-common                           noarch  0:0.6.3-70.fc45                   fedora                            78.4 KiB
+ xorg-x11-server-common               aarch64 0:21.1.26-1.fc45                  updates                          127.3 KiB
+ xorg-x11-xauth                       aarch64 1:1.1.5-6.fc45                    fedora                            76.1 KiB
+ xprop                                aarch64 0:1.2.8-6.fc45                    fedora                            78.6 KiB
+ xvidcore                             aarch64 0:1.3.7-20.fc45                   fedora                           680.3 KiB
+ zvbi                                 aarch64 0:0.2.46-1.fc45                   updates                            1.3 MiB
+Installing weak dependencies:
+ 7zip                                 aarch64 0:26.06-1.fc45                    updates                            3.2 MiB
+ adwaita-mono-fonts                   noarch  0:51.0-1.fc45                     fedora                             5.6 MiB
+ adwaita-sans-fonts                   noarch  0:51.0-1.fc45                     fedora                             1.7 MiB
+ bat                                  aarch64 0:0.26.1-4.fc45                   fedora                             4.9 MiB
+ dconf                                aarch64 0:51.0-1.fc45                     fedora                           371.4 KiB
+ exiv2                                aarch64 0:0.28.9-1.fc45                   fedora                            12.2 MiB
+ gstreamer1-plugins-bad-free          aarch64 0:1.28.9-1.fc45                   updates                           12.7 MiB
+ gstreamer1-plugins-good              aarch64 0:1.28.9-2.fc45                   updates                            9.1 MiB
+ hunspell-en                          noarch  0:0.20260225-3.fc45               fedora                             7.1 KiB
+ icu-tzdata                           noarch  0:2026f-1.fc45                    updates                            1.2 MiB
+ less-color                           aarch64 0:710-2.fc45                      updates                            2.4 KiB
+ libcanberra-backend-alsa             aarch64 0:0.30-52.fc45                    fedora                            67.1 KiB
+ libcanberra-backend-gstreamer        aarch64 0:0.30-52.fc45                    fedora                            67.1 KiB
+ libcanberra-backend-pulse            aarch64 0:0.30-52.fc45                    fedora                            67.2 KiB
+ libcanberra-gtk3                     aarch64 0:0.30-52.fc45                    fedora                           202.5 KiB
+ libheif-ffmpeg                       aarch64 0:1.23.7-1.fc45                   updates                           68.0 KiB
+ localsearch                          aarch64 0:3.12.0-2.fc45                   fedora                             4.7 MiB
+ mesa-vulkan-drivers                  aarch64 0:26.3.2-2.fc45                   updates                          124.4 MiB
+ nodejs22-docs                        noarch  1:22.23.4-5.fc45                  updates                           49.8 MiB
+ nodejs22-full-i18n                   aarch64 1:22.23.4-5.fc45                  updates                           31.6 MiB
+ nodejs22-npm                         noarch  2:10.9.9-1.22.23.4.5.fc45         updates                            8.2 MiB
+ open-sans-fonts                      noarch  0:1.10-26.fc45                    fedora                             2.1 MiB
+ perl-NDBM_File                       aarch64 0:1.18-527.fc45                   fedora                            72.4 KiB
+ python-unversioned-command           noarch  0:3.15.3-1.fc45                   updates                           23.0   B
+ python3-html2text                    noarch  0:2025.4.15-8.fc45                fedora                           290.6 KiB
+ tinysparql                           aarch64 0:3.12.0-2.fc45                   fedora                             2.6 MiB
+ unzip                                aarch64 0:6.0-71.fc45                     fedora                           469.9 KiB
+ xdg-desktop-portal-gtk               aarch64 0:1.15.3-6.fc45                   fedora                           513.1 KiB
+
+Transaction Summary:
+ Installing:       418 packages
+ Upgrading:          1 package
+ Replacing:          1 package
+
+Total size of inbound packages is 332 MiB. Need to download 320 MiB.
+After this operation, 1 GiB extra will be used (install 1 GiB, remove 6 MiB).
+[  1/418] desktop-file-utils-0:0.28-8.f 100% | 338.4 KiB/s |  69.7 KiB |  00m00s
+[  2/418] libayatana-appindicator-gtk3- 100% | 247.2 KiB/s |  54.1 KiB |  00m00s
+[  3/418] emacs-filesystem-1:30.2-3.fc4 100% | 116.8 KiB/s |   8.1 KiB |  00m00s
+[  4/418] libayatana-indicator-gtk3-0:0 100% | 607.3 KiB/s |  50.4 KiB |  00m00s
+[  5/418] libdbusmenu-gtk3-0:16.04.0-32 100% | 526.8 KiB/s |  36.3 KiB |  00m00s
+[  6/418] procps-ng-0:4.0.6-2.fc45.aarc 100% |   1.1 MiB/s | 394.7 KiB |  00m00s
+[  7/418] libdbusmenu-0:16.04.0-32.fc45 100% | 961.3 KiB/s | 130.7 KiB |  00m00s
+[  8/418] libayatana-ido-gtk3-0:0.10.4- 100% |   1.0 MiB/s |  85.0 KiB |  00m00s
+[  9/418] cairo-gobject-0:1.18.6-1.fc45 100% | 244.8 KiB/s |  16.9 KiB |  00m00s
+[ 10/418] gdk-pixbuf2-0:2.44.8-3.fc45.a 100% |   1.8 MiB/s | 504.6 KiB |  00m00s
+[ 11/418] cairo-0:1.18.6-1.fc45.aarch64 100% |   2.5 MiB/s | 702.4 KiB |  00m00s
+[ 12/418] shared-mime-info-0:2.5.1-3.fc 100% |   3.4 MiB/s | 474.1 KiB |  00m00s
+[ 13/418] libXext-0:1.3.6-6.fc45.aarch6 100% | 556.1 KiB/s |  38.4 KiB |  00m00s
+[ 14/418] libXrender-0:0.9.12-5.fc45.aa 100% | 392.8 KiB/s |  26.7 KiB |  00m00s
+[ 15/418] libX11-0:1.8.13-3.fc45.aarch6 100% |   4.6 MiB/s | 649.6 KiB |  00m00s
+[ 16/418] libxcb-0:1.17.0-8.fc45.aarch6 100% |   3.4 MiB/s | 242.8 KiB |  00m00s
+[ 17/418] lzo-0:2.10-17.fc45.aarch64    100% | 954.9 KiB/s |  65.9 KiB |  00m00s
+[ 18/418] pixman-0:0.46.2-4.fc45.aarch6 100% |   3.0 MiB/s | 212.4 KiB |  00m00s
+[ 19/418] libX11-common-0:1.8.13-3.fc45 100% |   2.5 MiB/s | 175.3 KiB |  00m00s
+[ 20/418] libXau-0:1.0.12-5.fc45.aarch6 100% | 486.6 KiB/s |  33.6 KiB |  00m00s
+[ 21/418] xorg-x11-server-common-0:21.1 100% |   1.5 MiB/s |  35.4 KiB |  00m00s
+[ 22/418] libXdmcp-0:1.1.5-6.fc45.aarch 100% | 534.4 KiB/s |  36.9 KiB |  00m00s
+[ 23/418] libglvnd-glx-1:1.7.0-10.fc45. 100% |   1.8 MiB/s | 128.8 KiB |  00m00s
+[ 24/418] libunwind-0:1.8.3-4.fc45.aarc 100% |   1.2 MiB/s |  81.8 KiB |  00m00s
+[ 25/418] xorg-x11-xauth-1:1.1.5-6.fc45 100% | 501.2 KiB/s |  34.6 KiB |  00m00s
+[ 26/418] util-linux-0:2.42.4-1.fc45.aa 100% |   8.8 MiB/s |   1.2 MiB |  00m00s
+[ 27/418] xkbcomp-0:1.5.0-3.fc45.aarch6 100% |   1.4 MiB/s |  97.3 KiB |  00m00s
+[ 28/418] xorg-x11-server-Xvfb-0:21.1.2 100% |   2.6 MiB/s | 811.5 KiB |  00m00s
+[ 29/418] xkeyboard-config-0:2.48-4.fc4 100% |  13.5 MiB/s |   1.0 MiB |  00m00s
+[ 30/418] libglvnd-1:1.7.0-10.fc45.aarc 100% |   1.5 MiB/s | 108.5 KiB |  00m00s
+[ 31/418] libfdisk-0:2.42.4-1.fc45.aarc 100% |   2.2 MiB/s | 156.1 KiB |  00m00s
+[ 32/418] liblastlog2-0:2.42.4-1.fc45.a 100% | 360.8 KiB/s |  24.9 KiB |  00m00s
+[ 33/418] libXmu-0:1.2.1-6.fc45.aarch64 100% |   1.1 MiB/s |  77.2 KiB |  00m00s
+[ 34/418] libxkbfile-0:1.1.3-6.fc45.aar 100% |   1.1 MiB/s |  89.4 KiB |  00m00s
+[ 35/418] libXt-0:1.3.1-5.fc45.aarch64  100% |   2.4 MiB/s | 173.6 KiB |  00m00s
+[ 36/418] libICE-0:1.1.2-5.fc45.aarch64 100% |   1.1 MiB/s |  77.1 KiB |  00m00s
+[ 37/418] ImageMagick-1:7.1.2.38-2.fc45 100% |   3.2 MiB/s |  75.4 KiB |  00m00s
+[ 38/418] libSM-0:1.2.5-5.fc45.aarch64  100% | 640.3 KiB/s |  44.2 KiB |  00m00s
+[ 39/418] fftw-libs-double-0:3.3.10-18. 100% |   9.2 MiB/s | 667.9 KiB |  00m00s
+[ 40/418] imath-0:3.1.12-9.fc45.aarch64 100% |   1.3 MiB/s |  94.7 KiB |  00m00s
+[ 41/418] jbigkit-libs-0:2.1-34.fc45.aa 100% | 770.6 KiB/s |  53.2 KiB |  00m00s
+[ 42/418] lcms2-0:2.16-8.fc45.aarch64   100% |   2.5 MiB/s | 180.5 KiB |  00m00s
+[ 43/418] libjpeg-turbo-0:3.1.4.1-2.fc4 100% |   3.5 MiB/s | 251.9 KiB |  00m00s
+[ 44/418] liblqr-1-0:0.4.2-30.fc45.aarc 100% | 564.1 KiB/s |  47.9 KiB |  00m00s
+[ 45/418] libraqm-0:0.10.1-5.fc45.aarch 100% | 321.1 KiB/s |  22.2 KiB |  00m00s
+[ 46/418] libultrahdr-0:1.4.0^20251202g 100% |   2.1 MiB/s | 149.1 KiB |  00m00s
+[ 47/418] libwebp-0:1.6.0-4.fc45.aarch6 100% |   3.6 MiB/s | 258.4 KiB |  00m00s
+[ 48/418] dbus-x11-1:1.16.6-1.fc45.aarc 100% |   2.0 MiB/s |  24.9 KiB |  00m00s
+[ 49/418] dbus-daemon-1:1.16.6-1.fc45.a 100% |   5.0 MiB/s | 178.2 KiB |  00m00s
+[ 50/418] openexr-libs-0:3.4.13-2.fc45. 100% |  11.0 MiB/s | 830.3 KiB |  00m00s
+[ 51/418] ImageMagick-libs-1:7.1.2.38-2 100% |   5.9 MiB/s |   2.6 MiB |  00m00s
+[ 52/418] dbus-tools-1:1.16.6-1.fc45.aa 100% |   3.6 MiB/s |  44.3 KiB |  00m00s
+[ 53/418] dbus-libs-1:1.16.6-1.fc45.aar 100% |   4.3 MiB/s | 146.7 KiB |  00m00s
+[ 54/418] dbus-common-1:1.16.6-1.fc45.n 100% | 771.2 KiB/s |  14.7 KiB |  00m00s
+[ 55/418] python3-0:3.15.3-1.fc45.aarch 100% |   2.3 MiB/s |  28.3 KiB |  00m00s
+[ 56/418] expat-0:2.11.0-1.fc45.aarch64 100% |   4.1 MiB/s | 139.1 KiB |  00m00s
+[ 57/418] mpdecimal-0:4.0.1-4.fc45.aarc 100% |   1.4 MiB/s |  95.4 KiB |  00m00s
+[ 58/418] python-pip-wheel-0:26.1.2-5.f 100% |  16.1 MiB/s |   1.2 MiB |  00m00s
+[ 59/418] git-0:2.56.1-1.fc45.aarch64   100% |   1.1 MiB/s |  41.1 KiB |  00m00s
+[ 60/418] git-core-doc-0:2.56.1-1.fc45. 100% |   5.8 MiB/s |   3.2 MiB |  00m01s
+[ 61/418] perl-Git-0:2.56.1-1.fc45.noar 100% |   3.1 MiB/s |  37.7 KiB |  00m00s
+[ 62/418] perl-File-Basename-0:2.86-527 100% | 244.1 KiB/s |  16.8 KiB |  00m00s
+[ 63/418] perl-Getopt-Long-1:2.58-527.f 100% | 916.0 KiB/s |  63.2 KiB |  00m00s
+[ 64/418] perl-IPC-Open3-0:1.24-527.fc4 100% | 343.8 KiB/s |  23.7 KiB |  00m00s
+[ 65/418] perl-PathTools-0:3.95-527.fc4 100% |   1.2 MiB/s |  88.0 KiB |  00m00s
+[ 66/418] git-core-0:2.56.1-1.fc45.aarc 100% |   6.1 MiB/s |   5.7 MiB |  00m01s
+[ 67/418] perl-TermReadKey-0:2.38-29.fc 100% | 446.4 KiB/s |  35.3 KiB |  00m00s
+[ 68/418] perl-interpreter-4:5.44.0-527 100% |   1.0 MiB/s |  72.8 KiB |  00m00s
+[ 69/418] perl-lib-0:0.65-527.fc45.aarc 100% | 211.3 KiB/s |  14.6 KiB |  00m00s
+[ 70/418] perl-Exporter-0:5.79-527.fc45 100% | 443.6 KiB/s |  30.6 KiB |  00m00s
+[ 71/418] perl-constant-0:1.33-528.fc45 100% | 329.4 KiB/s |  22.7 KiB |  00m00s
+[ 72/418] perl-Carp-0:1.54-527.fc45.noa 100% | 413.9 KiB/s |  28.6 KiB |  00m00s
+[ 73/418] perl-libs-4:5.44.0-527.fc45.a 100% |   9.3 MiB/s |   2.6 MiB |  00m00s
+[ 74/418] perl-Pod-Usage-4:2.05-527.fc4 100% | 585.3 KiB/s |  40.4 KiB |  00m00s
+[ 75/418] perl-Text-ParseWords-0:3.31-5 100% | 234.7 KiB/s |  16.2 KiB |  00m00s
+[ 76/418] perl-base-0:2.27-527.fc45.noa 100% | 233.8 KiB/s |  15.9 KiB |  00m00s
+[ 77/418] python3-libs-0:3.15.3-1.fc45. 100% |   7.0 MiB/s |  10.9 MiB |  00m02s
+[ 78/418] perl-overload-0:1.40-527.fc45 100% | 435.0 KiB/s |  45.2 KiB |  00m00s
+[ 79/418] perl-Fcntl-0:1.20-527.fc45.aa 100% | 295.1 KiB/s |  29.5 KiB |  00m00s
+[ 80/418] perl-IO-0:1.56-527.fc45.aarch 100% |   1.2 MiB/s |  83.0 KiB |  00m00s
+[ 81/418] perl-POSIX-0:2.26-527.fc45.aa 100% |   1.4 MiB/s |  96.5 KiB |  00m00s
+[ 82/418] perl-Symbol-0:1.09-527.fc45.n 100% | 102.1 KiB/s |  13.9 KiB |  00m00s
+[ 83/418] perl-Errno-0:1.39-527.fc45.aa 100% | 208.6 KiB/s |  14.6 KiB |  00m00s
+[ 84/418] perl-Scalar-List-Utils-5:1.70 100% |   1.0 MiB/s |  73.7 KiB |  00m00s
+[ 85/418] perl-DynaLoader-0:1.57-527.fc 100% | 371.7 KiB/s |  25.6 KiB |  00m00s
+[ 86/418] perl-vars-0:1.05-527.fc45.noa 100% | 183.6 KiB/s |  12.7 KiB |  00m00s
+[ 87/418] perl-Pod-Perldoc-0:3.28.01-52 100% |   1.2 MiB/s |  84.7 KiB |  00m00s
+[ 88/418] perl-podlators-1:6.1.1-1.fc45 100% |   1.8 MiB/s | 132.4 KiB |  00m00s
+[ 89/418] perl-mro-0:1.30-527.fc45.aarc 100% | 425.6 KiB/s |  28.9 KiB |  00m00s
+[ 90/418] perl-overloading-0:0.03-527.f 100% | 181.7 KiB/s |  12.5 KiB |  00m00s
+[ 91/418] perl-File-stat-0:1.15-527.fc4 100% | 252.8 KiB/s |  17.2 KiB |  00m00s
+[ 92/418] perl-SelectSaver-0:1.03-527.f 100% | 166.8 KiB/s |  11.3 KiB |  00m00s
+[ 93/418] perl-Socket-4:2.043-1.fc45.aa 100% | 803.5 KiB/s |  55.4 KiB |  00m00s
+[ 94/418] perl-locale-0:1.13-527.fc45.n 100% | 191.1 KiB/s |  13.2 KiB |  00m00s
+[ 95/418] perl-Encode-4:3.24-527.fc45.a 100% |   2.6 MiB/s |   1.0 MiB |  00m00s
+[ 96/418] perl-Getopt-Std-0:1.15-527.fc 100% | 225.8 KiB/s |  15.4 KiB |  00m00s
+[ 97/418] perl-MIME-Base64-0:3.16-527.f 100% | 431.9 KiB/s |  29.8 KiB |  00m00s
+[ 98/418] perl-Storable-1:3.41-527.fc45 100% |   1.4 MiB/s |  95.7 KiB |  00m00s
+[ 99/418] perl-parent-1:0.244-527.fc45. 100% | 216.6 KiB/s |  14.7 KiB |  00m00s
+[100/418] perl-File-Temp-1:0.231.200-52 100% | 859.0 KiB/s |  59.3 KiB |  00m00s
+[101/418] perl-HTTP-Tiny-0:0.096-528.fc 100% | 858.1 KiB/s |  58.4 KiB |  00m00s
+[102/418] perl-Pod-Simple-1:3.48-527.fc 100% |   3.1 MiB/s | 222.0 KiB |  00m00s
+[103/418] groff-base-0:1.24.1-2.fc45.aa 100% |   5.7 MiB/s |   1.2 MiB |  00m00s
+[104/418] perl-Term-ANSIColor-0:5.01-52 100% | 676.2 KiB/s |  47.3 KiB |  00m00s
+[105/418] perl-Term-Cap-0:1.18-527.fc45 100% | 314.8 KiB/s |  21.7 KiB |  00m00s
+[106/418] perl-Class-Struct-0:0.68-527. 100% | 320.0 KiB/s |  21.8 KiB |  00m00s
+[107/418] perl-File-Path-0:2.18-527.fc4 100% | 504.9 KiB/s |  34.8 KiB |  00m00s
+[108/418] perl-IO-Socket-SSL-0:2.099-2. 100% |   3.3 MiB/s | 236.2 KiB |  00m00s
+[109/418] perl-Net-SSLeay-0:1.96-5.fc45 100% |   5.3 MiB/s | 378.8 KiB |  00m00s
+[110/418] perl-Time-HiRes-4:1.9780-527. 100% | 817.2 KiB/s |  57.2 KiB |  00m00s
+[111/418] perl-Time-Local-2:1.350-527.f 100% | 496.0 KiB/s |  34.2 KiB |  00m00s
+[112/418] perl-Pod-Escapes-1:1.07-527.f 100% | 287.6 KiB/s |  19.6 KiB |  00m00s
+[113/418] perl-Text-Tabs+Wrap-0:2024.00 100% | 312.3 KiB/s |  21.5 KiB |  00m00s
+[114/418] perl-if-0:0.61.000-527.fc45.n 100% | 198.3 KiB/s |  13.7 KiB |  00m00s
+[115/418] perl-IO-Socket-IP-0:0.44-527. 100% | 618.1 KiB/s |  42.0 KiB |  00m00s
+[116/418] ncurses-0:6.6-3.fc45.aarch64  100% |   5.9 MiB/s | 428.8 KiB |  00m00s
+[117/418] perl-AutoLoader-0:5.74-527.fc 100% | 303.4 KiB/s |  20.9 KiB |  00m00s
+[118/418] nodejs22-1:22.23.4-5.fc45.aar 100% | 805.7 KiB/s |  72.5 KiB |  00m00s
+[119/418] libuv-1:1.52.1-2.fc45.aarch64 100% |   2.5 MiB/s | 265.0 KiB |  00m00s
+[120/418] openssl-1:4.0.4-1.fc45.aarch6 100% |   6.0 MiB/s |   1.3 MiB |  00m00s
+[121/418] nodejs-1:22.23.4-5.fc45.aarch 100% |  64.6 KiB/s |  31.5 KiB |  00m00s
+[122/418] adwaita-icon-theme-0:51.0-1.f 100% |   5.6 MiB/s | 400.0 KiB |  00m00s
+[123/418] colord-libs-0:1.4.8-5.fc45.aa 100% |   3.0 MiB/s | 219.7 KiB |  00m00s
+[124/418] hicolor-icon-theme-0:0.18-6.f 100% | 954.3 KiB/s |  65.8 KiB |  00m00s
+[125/418] libXcomposite-0:0.4.6-8.fc45. 100% | 350.3 KiB/s |  24.2 KiB |  00m00s
+[126/418] libXcursor-0:1.2.3-5.fc45.aar 100% | 451.4 KiB/s |  31.1 KiB |  00m00s
+[127/418] libXdamage-0:1.1.6-8.fc45.aar 100% | 337.4 KiB/s |  23.3 KiB |  00m00s
+[128/418] libXfixes-0:6.0.1-8.fc45.aarc 100% | 281.6 KiB/s |  19.2 KiB |  00m00s
+[129/418] libXinerama-0:1.1.5-11.fc45.a 100% | 205.2 KiB/s |  14.2 KiB |  00m00s
+[130/418] libXrandr-0:1.5.4-8.fc45.aarc 100% | 390.8 KiB/s |  27.0 KiB |  00m00s
+[131/418] libepoxy-0:1.5.10-13.fc45.aar 100% |   3.4 MiB/s | 240.6 KiB |  00m00s
+[132/418] libtinysparql-0:3.12.0-2.fc45 100% |   4.7 MiB/s | 339.1 KiB |  00m00s
+[133/418] libwayland-client-0:1.26.0-3. 100% | 490.0 KiB/s |  33.8 KiB |  00m00s
+[134/418] gtk3-0:3.24.52-7.fc45.aarch64 100% |   6.2 MiB/s |   5.9 MiB |  00m01s
+[135/418] libwayland-cursor-0:1.26.0-3. 100% | 279.5 KiB/s |  19.0 KiB |  00m00s
+[136/418] libwayland-egl-0:1.26.0-3.fc4 100% | 182.5 KiB/s |  12.6 KiB |  00m00s
+[137/418] libxkbcommon-0:1.13.1-4.fc45. 100% |   2.5 MiB/s | 177.1 KiB |  00m00s
+[138/418] adwaita-icon-theme-legacy-0:4 100% |  17.3 MiB/s |   2.5 MiB |  00m00s
+[139/418] libgusb-0:0.4.9-6.fc45.aarch6 100% | 880.0 KiB/s |  60.7 KiB |  00m00s
+[140/418] adwaita-cursor-theme-0:51.0-1 100% |   1.4 MiB/s | 380.2 KiB |  00m00s
+[141/418] avahi-glib-0:0.9~rc2-9.fc45.a 100% | 219.5 KiB/s |  14.9 KiB |  00m00s
+[142/418] avahi-libs-0:0.9~rc2-9.fc45.a 100% | 949.0 KiB/s |  65.5 KiB |  00m00s
+[143/418] json-glib-0:1.10.8-11.fc45.aa 100% |   2.4 MiB/s | 170.4 KiB |  00m00s
+[144/418] javascriptcoregtk4.1-0:2.54.3 100% |  46.4 MiB/s |   8.4 MiB |  00m00s
+[145/418] libavif-0:1.3.0-7.fc45.aarch6 100% |   1.6 MiB/s | 114.8 KiB |  00m00s
+[146/418] libdrm-0:2.4.134-2.fc45.aarch 100% |   2.7 MiB/s | 192.2 KiB |  00m00s
+[147/418] libglvnd-gles-1:1.7.0-10.fc45 100% | 436.6 KiB/s |  30.1 KiB |  00m00s
+[148/418] webkit2gtk4.1-0:2.54.3-2.fc45 100% |  45.9 MiB/s |  27.8 MiB |  00m01s
+[149/418] libmanette-0:0.2.13-9.fc45.aa 100% | 363.9 KiB/s |  65.5 KiB |  00m00s
+[150/418] libseccomp-0:2.6.1-3.fc45.aar 100% |   1.1 MiB/s |  75.5 KiB |  00m00s
+[151/418] libsecret-0:0.21.8.2-2.fc45.a 100% |   1.2 MiB/s | 174.9 KiB |  00m00s
+[152/418] libwayland-server-0:1.26.0-3. 100% | 608.3 KiB/s |  42.6 KiB |  00m00s
+[153/418] libxslt-0:1.1.43-10.fc45.aarc 100% |   2.6 MiB/s | 182.0 KiB |  00m00s
+[154/418] xdg-dbus-proxy-0:0.1.9-1.fc45 100% | 667.7 KiB/s |  46.1 KiB |  00m00s
+[155/418] libyuv-0:0-0.63.20260213git60 100% |   2.4 MiB/s | 172.5 KiB |  00m00s
+[156/418] rav1e-libs-0:0.8.1-4.fc45.aar 100% |   5.7 MiB/s | 811.9 KiB |  00m00s
+[157/418] svt-av1-libs-0:3.1.2-3.fc45.a 100% |  17.2 MiB/s |   1.3 MiB |  00m00s
+[158/418] libpciaccess-0:0.16-18.fc45.a 100% | 383.9 KiB/s |  26.5 KiB |  00m00s
+[159/418] hidapi-0:0.15.0-4.fc45.aarch6 100% | 693.1 KiB/s |  47.1 KiB |  00m00s
+[160/418] libevdev-0:1.13.7-1.fc45.aarc 100% | 548.0 KiB/s |  37.8 KiB |  00m00s
+[161/418] libgudev-0:238-10.fc45.aarch6 100% | 497.7 KiB/s |  33.8 KiB |  00m00s
+[162/418] dbus-1:1.16.6-1.fc45.aarch64  100% | 719.5 KiB/s |   7.9 KiB |  00m00s
+[163/418] perl-URI-0:5.40-1.fc45.noarch 100% |   6.4 MiB/s | 151.9 KiB |  00m00s
+[164/418] perl-Data-Dumper-0:2.192-528. 100% | 797.1 KiB/s |  55.0 KiB |  00m00s
+[165/418] perl-MIME-Base32-0:1.303-26.f 100% | 296.4 KiB/s |  20.4 KiB |  00m00s
+[166/418] perl-Unicode-Normalize-0:1.32 100% |   1.0 MiB/s |  72.1 KiB |  00m00s
+[167/418] libdeflate-0:1.27-1.fc45.aarc 100% |   5.1 MiB/s |  67.9 KiB |  00m00s
+[168/418] perl-B-0:1.92-527.fc45.aarch6 100% |   2.6 MiB/s | 182.1 KiB |  00m00s
+[169/418] libsoup3-0:3.8.2-2.fc45.aarch 100% |  16.7 MiB/s | 409.2 KiB |  00m00s
+[170/418] libstemmer-0:3.2.1-1.fc45.aar 100% |  10.9 MiB/s | 145.4 KiB |  00m00s
+[171/418] freetype-0:2.14.3-3.fc45.aarc 100% |  29.0 MiB/s | 415.4 KiB |  00m00s
+[172/418] libicu-0:78.3-9.fc45.aarch64  100% | 105.9 MiB/s |  10.9 MiB |  00m00s
+[173/418] fribidi-0:1.0.18-1.fc45.aarch 100% |   2.1 MiB/s | 104.6 KiB |  00m00s
+[174/418] harfbuzz-0:15.0.0-2.fc45.aarc 100% |  74.0 MiB/s |   1.3 MiB |  00m00s
+[175/418] harfbuzz-icu-0:15.0.0-2.fc45. 100% |   1.4 MiB/s |  17.8 KiB |  00m00s
+[176/418] hwdata-0:0.414-1.fc45.noarch  100% |  90.9 MiB/s |   1.7 MiB |  00m00s
+[177/418] mesa-libGL-0:26.3.2-2.fc45.aa 100% |  10.6 MiB/s | 130.5 KiB |  00m00s
+[178/418] graphite2-0:1.3.14-22.fc45.aa 100% |   1.3 MiB/s |  90.2 KiB |  00m00s
+[179/418] mesa-dri-drivers-0:26.3.2-2.f 100% | 108.2 MiB/s |  10.4 MiB |  00m00s
+[180/418] libX11-xcb-0:1.8.13-3.fc45.aa 100% | 123.7 KiB/s |  11.0 KiB |  00m00s
+[181/418] mesa-filesystem-0:26.3.2-2.fc 100% | 801.4 KiB/s |   8.8 KiB |  00m00s
+[182/418] mesa-libgbm-0:26.3.2-2.fc45.a 100% |   1.4 MiB/s |  15.3 KiB |  00m00s
+[183/418] libXxf86vm-0:1.1.6-5.fc45.aar 100% | 253.6 KiB/s |  17.5 KiB |  00m00s
+[184/418] libxshmfence-0:1.3.2-9.fc45.a 100% | 194.0 KiB/s |  13.4 KiB |  00m00s
+[185/418] mesa-libEGL-0:26.3.2-2.fc45.a 100% |  10.4 MiB/s | 127.8 KiB |  00m00s
+[186/418] lm_sensors-libs-0:3.6.0-25.fc 100% | 588.3 KiB/s |  40.6 KiB |  00m00s
+[187/418] atk-0:2.62.2-1.fc45.aarch64   100% |   6.6 MiB/s |  81.6 KiB |  00m00s
+[188/418] at-spi2-core-0:2.62.2-1.fc45. 100% |  29.9 MiB/s | 397.6 KiB |  00m00s
+[189/418] libglvnd-egl-1:1.7.0-10.fc45. 100% | 522.6 KiB/s |  36.1 KiB |  00m00s
+[190/418] libXtst-0:1.2.5-5.fc45.aarch6 100% | 303.1 KiB/s |  20.6 KiB |  00m00s
+[191/418] xprop-0:1.2.8-6.fc45.aarch64  100% | 507.4 KiB/s |  35.0 KiB |  00m00s
+[192/418] at-spi2-atk-0:2.62.2-1.fc45.a 100% |   6.5 MiB/s |  87.1 KiB |  00m00s
+[193/418] pango-0:1.58.3-1.fc45.aarch64 100% |  14.5 MiB/s | 357.4 KiB |  00m00s
+[194/418] libXft-0:2.3.8-11.fc45.aarch6 100% |   1.0 MiB/s |  70.7 KiB |  00m00s
+[195/418] libthai-0:0.1.30-3.fc45.aarch 100% |   3.0 MiB/s | 214.8 KiB |  00m00s
+[196/418] libaom-0:3.15.3-1.fc45.aarch6 100% |  93.0 MiB/s |   1.7 MiB |  00m00s
+[197/418] libdav1d-0:1.5.5-1.fc45.aarch 100% |  28.4 MiB/s | 377.6 KiB |  00m00s
+[198/418] libXi-0:1.8.4-1.fc45.aarch64  100% |   3.3 MiB/s |  40.7 KiB |  00m00s
+[199/418] libdatrie-0:0.2.14-3.fc45.aar 100% | 457.9 KiB/s |  32.1 KiB |  00m00s
+[200/418] fontconfig-0:2.18.4-1.fc45.aa 100% |  28.6 MiB/s | 380.9 KiB |  00m00s
+[201/418] default-fonts-core-sans-0:4.3 100% | 421.9 KiB/s |  29.1 KiB |  00m00s
+[202/418] fonts-filesystem-1:5.0.0-4.fc 100% | 125.7 KiB/s |   8.7 KiB |  00m00s
+[203/418] nodejs22-libs-1:22.23.4-5.fc4 100% |   5.0 MiB/s |  19.3 MiB |  00m04s
+[204/418] xml-common-0:0.6.3-70.fc45.no 100% | 221.8 KiB/s |  31.0 KiB |  00m00s
+[205/418] abattis-cantarell-vf-fonts-0: 100% | 939.5 KiB/s | 120.3 KiB |  00m00s
+[206/418] glycin-libs-0:2.2.6-1.fc45.aa 100% |  87.9 MiB/s |   1.7 MiB |  00m00s
+[207/418] glycin-loaders-0:2.2.6-1.fc45 100% |  87.3 MiB/s |   3.2 MiB |  00m00s
+[208/418] google-noto-sans-vf-fonts-0:2 100% |   8.4 MiB/s | 613.8 KiB |  00m00s
+[209/418] google-noto-fonts-common-0:20 100% | 235.6 KiB/s |  16.7 KiB |  00m00s
+[210/418] libpng-2:1.6.59-1.fc45.aarch6 100% |   8.2 MiB/s | 117.9 KiB |  00m00s
+[211/418] bubblewrap-0:0.13.1-1.fc45.aa 100% |   5.4 MiB/s |  66.5 KiB |  00m00s
+[212/418] libXfont2-0:2.0.10-1.fc45.aar 100% |   9.3 MiB/s | 133.7 KiB |  00m00s
+[213/418] enchant2-0:2.8.22-1.fc45.aarc 100% |   7.0 MiB/s |  93.1 KiB |  00m00s
+[214/418] gstreamer1-0:1.28.9-1.fc45.aa 100% |  80.6 MiB/s |   1.6 MiB |  00m00s
+[215/418] gstreamer1-plugins-base-0:1.2 100% |  46.0 MiB/s |   2.2 MiB |  00m00s
+[216/418] alsa-lib-0:1.2.16.1-2.fc45.aa 100% |   7.3 MiB/s | 521.7 KiB |  00m00s
+[217/418] cdparanoia-libs-0:10.2-51.fc4 100% | 774.3 KiB/s |  53.4 KiB |  00m00s
+[218/418] libXv-0:1.0.13-5.fc45.aarch64 100% | 269.8 KiB/s |  18.6 KiB |  00m00s
+[219/418] iso-codes-0:4.20.1-4.fc45.noa 100% |  26.4 MiB/s |   4.0 MiB |  00m00s
+[220/418] libogg-2:1.3.6-4.fc45.aarch64 100% | 484.9 KiB/s |  33.5 KiB |  00m00s
+[221/418] graphene-0:1.10.8-6.fc45.aarc 100% | 305.8 KiB/s |  62.1 KiB |  00m00s
+[222/418] libtheora-1:1.1.1-42.fc45.aar 100% |   2.2 MiB/s | 155.5 KiB |  00m00s
+[223/418] libvisual-1:0.4.2-4.fc44.aarc 100% |   2.1 MiB/s | 145.7 KiB |  00m00s
+[224/418] opus-0:1.6-3.fc45.aarch64     100% |   3.5 MiB/s | 250.0 KiB |  00m00s
+[225/418] orc-0:0.4.41-4.fc45.aarch64   100% |   3.1 MiB/s | 219.9 KiB |  00m00s
+[226/418] hyphen-0:2.8.10-1.fc45.aarch6 100% |   2.5 MiB/s |  30.8 KiB |  00m00s
+[227/418] libjxl-1:0.11.2-3.fc45.aarch6 100% |  52.2 MiB/s | 855.5 KiB |  00m00s
+[228/418] libvorbis-1:1.3.7-21.fc45.aar 100% |   1.3 MiB/s | 184.3 KiB |  00m00s
+[229/418] perl-libnet-0:3.18-1.fc45.noa 100% |  10.6 MiB/s | 130.7 KiB |  00m00s
+[230/418] highway-0:1.3.0-3.fc45.aarch6 100% |   2.4 MiB/s | 171.6 KiB |  00m00s
+[231/418] perl-Digest-MD5-0:2.59-527.fc 100% | 514.3 KiB/s |  35.5 KiB |  00m00s
+[232/418] perl-FileHandle-0:2.05-527.fc 100% | 220.1 KiB/s |  15.2 KiB |  00m00s
+[233/418] perl-Error-1:0.17032-1.fc45.n 100% |   2.7 MiB/s |  41.2 KiB |  00m00s
+[234/418] perl-Digest-0:1.20-527.fc45.n 100% | 364.2 KiB/s |  24.8 KiB |  00m00s
+[235/418] llvm-filesystem-0:23.1.6-1.fc 100% | 676.4 KiB/s |   7.4 KiB |  00m00s
+[236/418] libedit-0:3.1-60.20260512cvs. 100% |   1.5 MiB/s | 106.4 KiB |  00m00s
+[237/418] spirv-tools-libs-0:2026.4-1.f 100% |  47.8 MiB/s |   1.7 MiB |  00m00s
+[238/418] glib-networking-0:2.90.1-1.fc 100% |  16.1 MiB/s | 213.8 KiB |  00m00s
+[239/418] llvm-libs-0:23.1.6-1.fc45.aar 100% | 113.7 MiB/s |  34.8 MiB |  00m00s
+[240/418] openssl3-libs-1:3.5.9-1.fc45. 100% |   7.6 MiB/s |   2.5 MiB |  00m00s
+[241/418] gsettings-desktop-schemas-0:5 100% |   6.2 MiB/s | 938.6 KiB |  00m00s
+[242/418] libfontenc-0:1.1.10-1.fc45.aa 100% |   2.8 MiB/s |  34.5 KiB |  00m00s
+[243/418] cups-libs-1:2.4.21-2.fc45.aar 100% |  19.5 MiB/s | 260.0 KiB |  00m00s
+[244/418] cups-filesystem-1:2.4.21-2.fc 100% | 918.0 KiB/s |  11.0 KiB |  00m00s
+[245/418] gtk-update-icon-cache-0:3.24. 100% |   2.8 MiB/s |  34.1 KiB |  00m00s
+[246/418] libproxy-0:0.5.12-3.fc45.aarc 100% | 635.0 KiB/s |  43.8 KiB |  00m00s
+[247/418] libcloudproviders-0:0.4.2-1.f 100% |   3.7 MiB/s |  45.3 KiB |  00m00s
+[248/418] libheif-0:1.23.7-1.fc45.aarch 100% |  47.4 MiB/s | 776.9 KiB |  00m00s
+[249/418] librsvg2-0:2.63.4-1.fc45.aarc 100% |  84.9 MiB/s |   1.8 MiB |  00m00s
+[250/418] less-0:710-2.fc45.aarch64     100% |  17.0 MiB/s | 226.2 KiB |  00m00s
+[251/418] libopenjph-0:0.31.0-1.fc45.aa 100% |   1.7 MiB/s | 119.5 KiB |  00m00s
+[252/418] duktape-0:2.7.0-12.fc45.aarch 100% |   1.2 MiB/s | 170.2 KiB |  00m00s
+[253/418] openssh-clients-0:10.6p1-1.fc 100% |  30.7 MiB/s | 816.3 KiB |  00m00s
+[254/418] openssh-0:10.6p1-1.fc45.aarch 100% |  24.4 MiB/s | 374.1 KiB |  00m00s
+[255/418] hunspell-0:1.7.6-1.fc45.aarch 100% |  29.7 MiB/s | 456.0 KiB |  00m00s
+[256/418] hunspell-filesystem-0:1.7.6-1 100% | 560.0 KiB/s |   7.8 KiB |  00m00s
+[257/418] LibRaw-0:0.22.3-1.fc45.aarch6 100% |  32.2 MiB/s | 462.3 KiB |  00m00s
+[258/418] hunspell-en-US-0:0.20260225-3 100% |   2.4 MiB/s | 171.2 KiB |  00m00s
+[259/418] adobe-mappings-cmap-deprecate 100% |   1.5 MiB/s | 102.6 KiB |  00m00s
+[260/418] adobe-mappings-pdf-0:20190401 100% |   8.6 MiB/s | 619.9 KiB |  00m00s
+[261/418] google-droid-sans-fonts-0:202 100% |  35.1 MiB/s |   2.7 MiB |  00m00s
+[262/418] adobe-mappings-cmap-0:2023111 100% |   8.0 MiB/s |   2.2 MiB |  00m00s
+[263/418] jbig2dec-libs-0:0.20-9.fc45.a 100% |   1.0 MiB/s |  71.5 KiB |  00m00s
+[264/418] libijs-0:0.35-27.fc45.aarch64 100% | 317.7 KiB/s |  28.9 KiB |  00m00s
+[265/418] libpaper-1:2.1.1-11.fc45.aarc 100% | 308.8 KiB/s |  26.2 KiB |  00m00s
+[266/418] urw-base35-fonts-0:20200910-2 100% | 143.7 KiB/s |   9.8 KiB |  00m00s
+[267/418] urw-base35-c059-fonts-0:20200 100% |  12.0 MiB/s | 872.7 KiB |  00m00s
+[268/418] urw-base35-d050000l-fonts-0:2 100% |   1.1 MiB/s |  75.1 KiB |  00m00s
+[269/418] urw-base35-bookman-fonts-0:20 100% |   4.0 MiB/s | 845.0 KiB |  00m00s
+[270/418] urw-base35-fonts-common-0:202 100% | 297.5 KiB/s |  20.5 KiB |  00m00s
+[271/418] urw-base35-gothic-fonts-0:202 100% |   8.7 MiB/s | 640.7 KiB |  00m00s
+[272/418] urw-base35-nimbus-mono-ps-fon 100% |  10.9 MiB/s | 793.7 KiB |  00m00s
+[273/418] urw-base35-nimbus-roman-fonts 100% |  11.6 MiB/s | 852.9 KiB |  00m00s
+[274/418] urw-base35-nimbus-sans-fonts- 100% |  17.8 MiB/s |   1.3 MiB |  00m00s
+[275/418] urw-base35-p052-fonts-0:20200 100% |  13.2 MiB/s | 972.1 KiB |  00m00s
+[276/418] urw-base35-standard-symbols-p 100% | 811.3 KiB/s |  57.6 KiB |  00m00s
+[277/418] libtiff-0:4.7.2-3.fc45.aarch6 100% |  16.1 MiB/s | 214.5 KiB |  00m00s
+[278/418] urw-base35-z003-fonts-0:20200 100% |   3.8 MiB/s | 274.8 KiB |  00m00s
+[279/418] libzip-0:1.12.1-1.fc45.aarch6 100% |   3.6 MiB/s |  72.8 KiB |  00m00s
+[280/418] openjpeg-0:2.5.4-5.fc45.aarch 100% |   9.0 MiB/s | 183.7 KiB |  00m00s
+[281/418] liblerc-0:4.3.1-1.fc45.aarch6 100% |  17.5 MiB/s | 197.5 KiB |  00m00s
+[282/418] libwmf-lite-0:0.2.17-1.fc45.a 100% | 545.4 KiB/s |  74.7 KiB |  00m00s
+[283/418] libgs-0:10.07.1-5.fc45.aarch6 100% |   3.5 MiB/s |   3.7 MiB |  00m01s
+[284/418] hunspell-en-0:0.20260225-3.fc 100% | 205.4 KiB/s |  14.2 KiB |  00m00s
+[285/418] hunspell-en-AU-0:0.20260225-3 100% |   2.4 MiB/s | 168.8 KiB |  00m00s
+[286/418] hunspell-en-CA-0:0.20260225-3 100% |   2.4 MiB/s | 168.1 KiB |  00m00s
+[287/418] hunspell-en-GB-0:0.20260225-3 100% |   3.2 MiB/s | 225.2 KiB |  00m00s
+[288/418] xdg-desktop-portal-gtk-0:1.15 100% |   2.0 MiB/s | 139.6 KiB |  00m00s
+[289/418] xdg-desktop-portal-0:1.22.1-2 100% |   6.7 MiB/s | 496.5 KiB |  00m00s
+[290/418] fuse3-0:3.18.3-1.fc45.aarch64 100% | 910.8 KiB/s |  62.8 KiB |  00m00s
+[291/418] fuse3-libs-0:3.18.3-1.fc45.aa 100% |   1.4 MiB/s |  96.8 KiB |  00m00s
+[292/418] openh264-0:2.6.0-3.fc45.aarch 100% |   1.2 MiB/s | 381.5 KiB |  00m00s
+[293/418] geoclue2-0:2.8.2-2.fc45.aarch 100% |   2.0 MiB/s | 143.5 KiB |  00m00s
+[294/418] fuse-common-0:3.18.3-1.fc45.a 100% | 118.0 KiB/s |   8.0 KiB |  00m00s
+[295/418] python-unversioned-command-0: 100% | 925.6 KiB/s |  10.2 KiB |  00m00s
+[296/418] open-sans-fonts-0:1.10-26.fc4 100% |   6.5 MiB/s | 471.6 KiB |  00m00s
+[297/418] perl-NDBM_File-0:1.18-527.fc4 100% | 321.2 KiB/s |  21.8 KiB |  00m00s
+[298/418] nodejs-npm-2:10.9.9-1.22.23.4 100% | 647.7 KiB/s |  27.2 KiB |  00m00s
+[299/418] pipewire-libs-0:1.6.12-1.fc45 100% |  49.9 MiB/s |   2.5 MiB |  00m00s
+[300/418] fdk-aac-free-0:2.0.3-3.fc45.a 100% |   4.6 MiB/s | 326.4 KiB |  00m00s
+[301/418] fftw-libs-single-0:3.3.10-18. 100% |   9.4 MiB/s | 691.0 KiB |  00m00s
+[302/418] nodejs22-npm-2:10.9.9-1.22.23 100% |   8.0 MiB/s |   2.3 MiB |  00m00s
+[303/418] libebur128-0:1.2.6-16.fc45.aa 100% | 353.3 KiB/s |  24.4 KiB |  00m00s
+[304/418] liblc3-0:1.1.3-9.fc45.aarch64 100% |   1.4 MiB/s | 101.0 KiB |  00m00s
+[305/418] ModemManager-glib-0:1.24.2-5. 100% | 960.0 KiB/s | 329.3 KiB |  00m00s
+[306/418] libldac-0:2.0.2.6-1.fc45.aarc 100% | 599.0 KiB/s |  41.3 KiB |  00m00s
+[307/418] libsndfile-0:1.2.2-12.fc45.aa 100% |   3.0 MiB/s | 214.7 KiB |  00m00s
+[308/418] spandsp-0:0.0.6-23.fc45.aarch 100% |   4.6 MiB/s | 332.1 KiB |  00m00s
+[309/418] webrtc-audio-processing-0:2.1 100% |   5.4 MiB/s | 389.2 KiB |  00m00s
+[310/418] pulseaudio-libs-0:17.0-11.fc4 100% |   4.7 MiB/s | 668.1 KiB |  00m00s
+[311/418] flac-libs-0:1.5.0-9.fc45.aarc 100% |   2.7 MiB/s | 191.4 KiB |  00m00s
+[312/418] gsm-0:1.0.24-3.fc45.aarch64   100% | 512.9 KiB/s |  35.4 KiB |  00m00s
+[313/418] lame-libs-0:4.0-1.fc45.aarch6 100% |   3.8 MiB/s | 272.7 KiB |  00m00s
+[314/418] mpg123-libs-0:1.33.6-3.fc45.a 100% |   5.0 MiB/s | 361.3 KiB |  00m00s
+[315/418] libasyncns-0:0.8-35.fc45.aarc 100% | 434.7 KiB/s |  29.6 KiB |  00m00s
+[316/418] libnotify-0:0.8.9-1.fc45.aarc 100% |   4.6 MiB/s |  56.3 KiB |  00m00s
+[317/418] bluez-libs-0:5.88-1.fc45.aarc 100% |   7.3 MiB/s |  90.1 KiB |  00m00s
+[318/418] abseil-cpp-0:20260526.0-3.fc4 100% |  10.7 MiB/s | 777.3 KiB |  00m00s
+[319/418] libsbc-0:2.2-1.fc45.aarch64   100% |   3.7 MiB/s |  45.0 KiB |  00m00s
+[320/418] libcanberra-gtk3-0:0.30-52.fc 100% | 444.6 KiB/s |  30.7 KiB |  00m00s
+[321/418] nodejs22-docs-1:22.23.4-5.fc4 100% |  39.9 MiB/s |   4.7 MiB |  00m00s
+[322/418] libcanberra-0:0.30-52.fc45.aa 100% | 894.2 KiB/s |  61.7 KiB |  00m00s
+[323/418] libtdb-0:1.4.15-4.fc45.aarch6 100% | 813.1 KiB/s |  56.1 KiB |  00m00s
+[324/418] sound-theme-freedesktop-0:0.8 100% |   5.3 MiB/s | 382.6 KiB |  00m00s
+[325/418] dconf-0:51.0-1.fc45.aarch64   100% |   1.6 MiB/s | 112.9 KiB |  00m00s
+[326/418] localsearch-0:3.12.0-2.fc45.a 100% |   9.0 MiB/s | 852.9 KiB |  00m00s
+[327/418] exempi-0:2.6.4-10.fc45.aarch6 100% |   5.6 MiB/s | 534.3 KiB |  00m00s
+[328/418] giflib-0:6.1.3-3.fc45.aarch64 100% | 786.5 KiB/s |  54.3 KiB |  00m00s
+[329/418] libgexiv2-0:0.16.2-1.fc45.aar 100% |   1.3 MiB/s |  91.4 KiB |  00m00s
+[330/418] libgxps-0:0.3.2-13.fc45.aarch 100% |   1.1 MiB/s |  76.6 KiB |  00m00s
+[331/418] libosinfo-0:1.12.0-12.fc45.aa 100% |   4.4 MiB/s | 317.4 KiB |  00m00s
+[332/418] totem-pl-parser-0:3.26.7-4.fc 100% |   2.0 MiB/s | 145.3 KiB |  00m00s
+[333/418] exiv2-libs-0:0.28.9-1.fc45.aa 100% |  11.8 MiB/s | 855.2 KiB |  00m00s
+[334/418] libzen-0:0.4.41-11.fc45.aarch 100% |   1.6 MiB/s | 110.3 KiB |  00m00s
+[335/418] libmediainfo-0:26.05-2.fc45.a 100% |   9.6 MiB/s |   3.2 MiB |  00m00s
+[336/418] tinyxml2-0:11.0.0-6.fc45.aarc 100% | 651.4 KiB/s |  44.9 KiB |  00m00s
+[337/418] gobject-introspection-0:1.86. 100% |   1.7 MiB/s | 119.1 KiB |  00m00s
+[338/418] osinfo-db-0:20251212-2.fc45.n 100% |   6.9 MiB/s | 491.9 KiB |  00m00s
+[339/418] osinfo-db-tools-0:1.12.0-10.f 100% |   1.0 MiB/s |  73.2 KiB |  00m00s
+[340/418] uchardet-0:0.0.8-11.fc45.aarc 100% |   1.5 MiB/s | 106.3 KiB |  00m00s
+[341/418] inih-cpp-0:62-3.fc45.aarch64  100% | 320.7 KiB/s |  22.1 KiB |  00m00s
+[342/418] inih-0:62-3.fc45.aarch64      100% | 262.8 KiB/s |  18.1 KiB |  00m00s
+[343/418] gstreamer1-plugins-good-0:1.2 100% |  38.5 MiB/s |   2.3 MiB |  00m00s
+[344/418] tinysparql-0:3.12.0-2.fc45.aa 100% |   6.5 MiB/s |   1.0 MiB |  00m00s
+[345/418] libshout-0:2.4.6-12.fc45.aarc 100% |   1.1 MiB/s |  75.3 KiB |  00m00s
+[346/418] libv4l-0:1.32.0-4.fc45.aarch6 100% |   2.0 MiB/s | 138.4 KiB |  00m00s
+[347/418] libvpx-0:1.17.0-1.fc45.aarch6 100% |  17.2 MiB/s |   1.3 MiB |  00m00s
+[348/418] opencore-amr-0:0.1.6-11.fc45. 100% |   2.5 MiB/s | 174.7 KiB |  00m00s
+[349/418] speex-0:1.2.0-22.fc45.aarch64 100% | 945.6 KiB/s |  65.2 KiB |  00m00s
+[350/418] twolame-libs-0:0.4.0-10.fc45. 100% | 994.3 KiB/s |  68.6 KiB |  00m00s
+[351/418] wavpack-0:5.9.0-3.fc45.aarch6 100% |   1.1 MiB/s | 227.5 KiB |  00m00s
+[352/418] gstreamer1-plugins-bad-free-l 100% |  15.9 MiB/s |   1.1 MiB |  00m00s
+[353/418] libdvdnav-0:7.0.0-2.fc45.aarc 100% | 800.0 KiB/s |  55.2 KiB |  00m00s
+[354/418] libdvdread-0:7.1.1-1.fc45.aar 100% |   1.2 MiB/s |  86.6 KiB |  00m00s
+[355/418] gstreamer1-plugins-bad-free-0 100% |   7.0 MiB/s |   3.0 MiB |  00m00s
+[356/418] libsrtp-0:2.8.0-3.fc45.aarch6 100% | 884.0 KiB/s |  61.0 KiB |  00m00s
+[357/418] libva-0:2.24.1-2.fc45.aarch64 100% |   1.7 MiB/s | 119.6 KiB |  00m00s
+[358/418] openal-soft-0:1.24.2-10.fc45. 100% |   8.2 MiB/s | 605.9 KiB |  00m00s
+[359/418] soundtouch-0:2.4.0-4.fc45.aar 100% |   1.2 MiB/s |  85.8 KiB |  00m00s
+[360/418] libnice-0:0.1.23-3.fc45.aarch 100% |   2.7 MiB/s | 193.5 KiB |  00m00s
+[361/418] gupnp-igd-0:1.6.0-15.fc45.aar 100% | 484.3 KiB/s |  33.4 KiB |  00m00s
+[362/418] gssdp-0:1.6.6-3.fc45.aarch64  100% | 856.2 KiB/s |  59.1 KiB |  00m00s
+[363/418] icu-tzdata-0:2026f-1.fc45.noa 100% |  14.9 MiB/s | 198.2 KiB |  00m00s
+[364/418] gupnp-0:1.6.10-4.fc45.aarch64 100% |   1.5 MiB/s | 105.3 KiB |  00m00s
+[365/418] adwaita-mono-fonts-0:51.0-1.f 100% |  10.5 MiB/s |   1.4 MiB |  00m00s
+[366/418] libheif-ffmpeg-0:1.23.7-1.fc4 100% |   2.2 MiB/s |  26.8 KiB |  00m00s
+[367/418] unzip-0:6.0-71.fc45.aarch64   100% |   2.8 MiB/s | 199.1 KiB |  00m00s
+[368/418] adwaita-sans-fonts-0:51.0-1.f 100% |   3.6 MiB/s | 765.3 KiB |  00m00s
+[369/418] 7zip-0:26.06-1.fc45.aarch64   100% |  42.3 MiB/s |   1.2 MiB |  00m00s
+[370/418] less-color-0:710-2.fc45.aarch 100% | 571.4 KiB/s |  10.9 KiB |  00m00s
+[371/418] libcue-0:2.4.4-1.fc45.aarch64 100% |   3.1 MiB/s |  37.6 KiB |  00m00s
+[372/418] libgsf-0:1.14.61-2.fc45.aarch 100% |  20.4 MiB/s | 271.1 KiB |  00m00s
+[373/418] poppler-glib-0:26.08.0-2.fc45 100% |  16.4 MiB/s | 201.6 KiB |  00m00s
+[374/418] python3-html2text-0:2025.4.15 100% |   1.1 MiB/s |  81.2 KiB |  00m00s
+[375/418] poppler-0:26.08.0-2.fc45.aarc 100% |  48.6 MiB/s |   1.3 MiB |  00m00s
+[376/418] gpgmepp-1:2.0.0-2.fc45.aarch6 100% |   2.4 MiB/s | 170.5 KiB |  00m00s
+[377/418] upower-libs-0:1.91.6-1.fc45.a 100% |   4.9 MiB/s |  60.1 KiB |  00m00s
+[378/418] gpgme-0:2.3.1-1.fc45.aarch64  100% |  16.8 MiB/s | 223.8 KiB |  00m00s
+[379/418] nspr-0:4.41.0-2.fc45.aarch64  100% |  11.1 MiB/s | 136.9 KiB |  00m00s
+[380/418] nss-0:3.135.0-1.fc45.aarch64  100% |  46.2 MiB/s | 710.0 KiB |  00m00s
+[381/418] nss-softokn-0:3.135.0-1.fc45. 100% |  30.6 MiB/s | 438.3 KiB |  00m00s
+[382/418] nss-util-0:3.135.0-1.fc45.aar 100% |   6.6 MiB/s |  88.2 KiB |  00m00s
+[383/418] poppler-data-0:0.4.11-12.fc45 100% |  13.9 MiB/s |   2.0 MiB |  00m00s
+[384/418] nss-softokn-freebl-0:3.135.0- 100% |  23.9 MiB/s | 366.5 KiB |  00m00s
+[385/418] nss-sysinit-0:3.135.0-1.fc45. 100% |   2.1 MiB/s |  21.2 KiB |  00m00s
+[386/418] libavutil-free-0:9.0.3-1.fc45 100% |  11.3 MiB/s | 348.1 KiB |  00m00s
+[387/418] libswresample-free-0:9.0.3-1. 100% |   5.6 MiB/s |  62.8 KiB |  00m00s
+[388/418] openapv-libs-0:1.1.3.0-1.fc45 100% |   6.6 MiB/s |  74.5 KiB |  00m00s
+[389/418] libavcodec-free-0:9.0.3-1.fc4 100% |  56.4 MiB/s |   4.9 MiB |  00m00s
+[390/418] aribb24-0:1.0.3^20160216git5e 100% | 586.4 KiB/s |  40.5 KiB |  00m00s
+[391/418] codec2-0:1.2.0-10.fc45.aarch6 100% |   8.8 MiB/s | 637.9 KiB |  00m00s
+[392/418] ilbc-0:3.0.4-21.fc45.aarch64  100% | 780.3 KiB/s |  54.6 KiB |  00m00s
+[393/418] libaribcaption-0:1.1.1-5.fc45 100% |   1.5 MiB/s | 107.7 KiB |  00m00s
+[394/418] nodejs22-full-i18n-1:22.23.4- 100% |   3.2 MiB/s |   8.8 MiB |  00m03s
+[395/418] snappy-0:1.2.2-6.fc45.aarch64 100% | 497.9 KiB/s |  41.8 KiB |  00m00s
+[396/418] vo-amrwbenc-0:0.1.3-25.fc45.a 100% |   1.1 MiB/s |  80.0 KiB |  00m00s
+[397/418] xevd-libs-0:0.7.0-2.fc45.aarc 100% |   2.0 MiB/s | 140.3 KiB |  00m00s
+[398/418] xvidcore-0:1.3.7-20.fc45.aarc 100% |   3.1 MiB/s | 218.3 KiB |  00m00s
+[399/418] libvdpau-0:1.5-12.fc45.aarch6 100% | 238.0 KiB/s |  16.4 KiB |  00m00s
+[400/418] soxr-0:0.1.3-22.fc45.aarch64  100% |   1.0 MiB/s |  69.3 KiB |  00m00s
+[401/418] zvbi-0:0.2.46-1.fc45.aarch64  100% |   9.9 MiB/s | 426.5 KiB |  00m00s
+[402/418] taglib-0:2.3.2-3.fc45.aarch64 100% |  30.5 MiB/s | 468.2 KiB |  00m00s
+[403/418] vulkan-loader-0:1.4.363.0-1.f 100% |  16.4 MiB/s | 201.1 KiB |  00m00s
+[404/418] faad2-libs-1:2.11.4-1.fc45.aa 100% |   9.3 MiB/s | 219.8 KiB |  00m00s
+[405/418] libcanberra-backend-alsa-0:0. 100% | 229.8 KiB/s |  15.9 KiB |  00m00s
+[406/418] lpcnetfreedv-0:0.5-11.fc45.aa 100% |  32.0 MiB/s |   7.3 MiB |  00m00s
+[407/418] libcanberra-backend-gstreamer 100% | 240.1 KiB/s |  16.6 KiB |  00m00s
+[408/418] libcanberra-backend-pulse-0:0 100% | 294.4 KiB/s |  20.3 KiB |  00m00s
+[409/418] xeve-libs-0:0.7.0-2.fc45.aarc 100% | 750.4 KiB/s | 273.9 KiB |  00m00s
+[410/418] bat-0:0.26.1-4.fc45.aarch64   100% |  31.6 MiB/s |   2.4 MiB |  00m00s
+[411/418] exiv2-0:0.28.9-1.fc45.aarch64 100% |  15.7 MiB/s |   2.0 MiB |  00m00s
+[412/418] oniguruma-0:6.9.10-5.fc45.aar 100% |   3.0 MiB/s | 212.8 KiB |  00m00s
+[413/418] libssh2-0:1.11.1-10.fc45.aarc 100% |   2.0 MiB/s | 139.8 KiB |  00m00s
+[414/418] libgit2_1.9-0:1.9.7-3.fc45.aa 100% |   3.9 MiB/s | 556.1 KiB |  00m00s
+[415/418] libdisplay-info-0:0.3.0-2.fc4 100% |   1.3 MiB/s |  92.2 KiB |  00m00s
+[416/418] mesa-vulkan-drivers-0:26.3.2- 100% | 108.2 MiB/s |  19.8 MiB |  00m00s
+[417/418] llhttp-0:9.4.4-1.fc45.aarch64 100% | 310.6 KiB/s |  38.2 KiB |  00m00s
+[418/418] openssl-libs-1:4.0.4-1.fc45.a 100% |  16.2 MiB/s |   2.1 MiB |  00m00s
+--------------------------------------------------------------------------------
+[418/418] Total                         100% |  21.0 MiB/s | 320.2 MiB |  00m15s
+Running transaction
+[  1/422] Verify package files          100% | 488.0   B/s | 419.0   B |  00m01s
+[  2/422] Prepare transaction           100% |   2.6 KiB/s | 420.0   B |  00m00s
+[  3/422] Upgrading openssl-libs-1:4.0. 100% | 276.8 MiB/s |   5.8 MiB |  00m00s
+[  4/422] Installing libjpeg-turbo-0:3. 100% | 166.7 MiB/s | 683.0 KiB |  00m00s
+[  5/422] Installing libpng-2:1.6.59-1. 100% | 132.3 MiB/s | 271.0 KiB |  00m00s
+[  6/422] Installing expat-0:2.11.0-1.f 100% |  18.7 MiB/s | 402.5 KiB |  00m00s
+[  7/422] Installing libwayland-client- 100% |  34.8 MiB/s |  71.2 KiB |  00m00s
+[  8/422] Installing lcms2-0:2.16-8.fc4 100% | 158.3 MiB/s | 486.3 KiB |  00m00s
+[  9/422] Installing fonts-filesystem-1 100% | 769.5 KiB/s | 788.0   B |  00m00s
+[ 10/422] Installing urw-base35-fonts-c 100% |  37.5 MiB/s |  38.4 KiB |  00m00s
+[ 11/422] Installing dbus-libs-1:1.16.6 100% | 194.7 MiB/s | 398.7 KiB |  00m00s
+[ 12/422] Installing dbus-1:1.16.6-1.fc 100% | 121.1 KiB/s | 124.0   B |  00m00s
+[ 13/422] Installing json-glib-0:1.10.8 100% | 153.4 MiB/s | 628.3 KiB |  00m00s
+[ 14/422] Installing libwebp-0:1.6.0-4. 100% | 200.5 MiB/s | 821.1 KiB |  00m00s
+[ 15/422] Installing avahi-libs-0:0.9~r 100% |  75.7 MiB/s | 232.7 KiB |  00m00s
+[ 16/422] Installing nspr-0:4.41.0-2.fc 100% | 137.1 MiB/s | 421.2 KiB |  00m00s
+[ 17/422] Installing openjpeg-0:2.5.4-5 100% | 134.9 MiB/s | 414.3 KiB |  00m00s
+[ 18/422] Installing libogg-2:1.3.6-4.f 100% |  77.2 MiB/s |  79.1 KiB |  00m00s
+[ 19/422] Installing libvorbis-1:1.3.7- 100% | 207.0 MiB/s | 847.9 KiB |  00m00s
+[ 20/422] Installing libX11-xcb-0:1.8.1 100% |  66.1 MiB/s |  67.7 KiB |  00m00s
+[ 21/422] Installing libicu-0:78.3-9.fc 100% | 382.3 MiB/s |  37.9 MiB |  00m00s
+[ 22/422] Installing libtdb-0:1.4.15-4. 100% |  69.1 MiB/s | 141.6 KiB |  00m00s
+[ 23/422] Installing hunspell-filesyste 100% | 378.9 KiB/s | 388.0   B |  00m00s
+[ 24/422] Installing opus-0:1.6-3.fc45. 100% | 148.7 MiB/s | 456.9 KiB |  00m00s
+[ 25/422] Installing libgudev-0:238-10. 100% |  51.4 MiB/s | 105.2 KiB |  00m00s
+[ 26/422] Installing nss-util-0:3.135.0 100% | 106.3 MiB/s | 217.8 KiB |  00m00s
+[ 27/422] Installing libdav1d-0:1.5.5-1 100% | 225.0 MiB/s | 921.8 KiB |  00m00s
+[ 28/422] Installing libaom-0:3.15.3-1. 100% | 316.4 MiB/s |   4.1 MiB |  00m00s
+[ 29/422] Installing svt-av1-libs-0:3.1 100% | 279.5 MiB/s |   3.4 MiB |  00m00s
+[ 30/422] Installing libtheora-1:1.1.1- 100% | 153.3 MiB/s | 470.9 KiB |  00m00s
+[ 31/422] Installing avahi-glib-0:0.9~r 100% |  66.7 MiB/s |  68.3 KiB |  00m00s
+[ 32/422] Installing vulkan-loader-0:1. 100% | 166.3 MiB/s | 681.2 KiB |  00m00s
+[ 33/422] Installing speex-0:1.2.0-22.f 100% |  67.6 MiB/s | 138.4 KiB |  00m00s
+[ 34/422] Installing gobject-introspect 100% | 109.8 MiB/s | 449.7 KiB |  00m00s
+[ 35/422] Installing mpg123-libs-0:1.33 100% | 185.8 MiB/s | 761.2 KiB |  00m00s
+[ 36/422] Installing lame-libs-0:4.0-1. 100% | 303.4 MiB/s | 932.0 KiB |  00m00s
+[ 37/422] Installing gsm-0:1.0.24-3.fc4 100% |  77.4 MiB/s |  79.3 KiB |  00m00s
+[ 38/422] Installing liblc3-0:1.1.3-9.f 100% | 101.4 MiB/s | 207.8 KiB |  00m00s
+[ 39/422] Installing fdk-aac-free-0:2.0 100% | 193.1 MiB/s | 593.3 KiB |  00m00s
+[ 40/422] Installing orc-0:0.4.41-4.fc4 100% |  37.2 MiB/s | 876.8 KiB |  00m00s
+[ 41/422] Installing alsa-lib-0:1.2.16. 100% |  55.2 MiB/s |   1.5 MiB |  00m00s
+[ 42/422] Installing mesa-filesystem-0: 100% |   4.2 MiB/s |   4.3 KiB |  00m00s
+[ 43/422] Installing hwdata-0:0.414-1.f 100% | 443.6 MiB/s |  10.2 MiB |  00m00s
+[ 44/422] Installing fribidi-0:1.0.18-1 100% |  21.3 MiB/s | 458.0 KiB |  00m00s
+[ 45/422] Installing rav1e-libs-0:0.8.1 100% | 257.2 MiB/s |   2.1 MiB |  00m00s
+[ 46/422] Installing libseccomp-0:2.6.1 100% | 121.2 MiB/s | 248.1 KiB |  00m00s
+[ 47/422] Installing libICE-0:1.1.2-5.f 100% | 109.2 MiB/s | 223.7 KiB |  00m00s
+[ 48/422] Installing libglvnd-1:1.7.0-1 100% | 443.4 MiB/s |   1.3 MiB |  00m00s
+[ 49/422] Installing libXau-0:1.0.12-5. 100% |  59.8 MiB/s | 122.4 KiB |  00m00s
+[ 50/422] Installing libxcb-0:1.17.0-8. 100% | 196.8 MiB/s |   2.2 MiB |  00m00s
+[ 51/422] Installing pixman-0:0.46.2-4. 100% | 213.4 MiB/s | 655.5 KiB |  00m00s
+[ 52/422] Installing libSM-0:1.2.5-5.fc 100% |  63.6 MiB/s | 130.3 KiB |  00m00s
+[ 53/422] Installing hunspell-en-US-0:0 100% | 247.7 MiB/s | 507.4 KiB |  00m00s
+[ 54/422] Installing flac-libs-0:1.5.0- 100% | 181.6 MiB/s | 557.9 KiB |  00m00s
+[ 55/422] Installing libsndfile-0:1.2.2 100% | 183.4 MiB/s | 563.5 KiB |  00m00s
+[ 56/422] Installing libwayland-cursor- 100% |  80.5 MiB/s |  82.4 KiB |  00m00s
+[ 57/422] Installing libzip-0:1.12.1-1. 100% |  98.1 MiB/s | 200.9 KiB |  00m00s
+[ 58/422] Installing libdvdread-0:7.1.1 100% | 112.3 MiB/s | 229.9 KiB |  00m00s
+[ 59/422] Installing twolame-libs-0:0.4 100% |  77.4 MiB/s | 158.6 KiB |  00m00s
+[ 60/422] Installing opencore-amr-0:0.1 100% | 137.8 MiB/s | 423.5 KiB |  00m00s
+[ 61/422] Installing libvpx-0:1.17.0-1. 100% | 265.4 MiB/s |   2.7 MiB |  00m00s
+[ 62/422] Installing libsbc-0:2.2-1.fc4 100% |  42.1 MiB/s |  86.3 KiB |  00m00s
+[ 63/422] Installing fuse3-libs-0:3.18. 100% | 173.3 MiB/s | 354.9 KiB |  00m00s
+[ 64/422] Installing openh264-0:2.6.0-3 100% | 203.5 MiB/s |   1.0 MiB |  00m00s
+[ 65/422] Installing adobe-mappings-cma 100% | 323.2 MiB/s |  15.2 MiB |  00m00s
+[ 66/422] Installing less-0:710-2.fc45. 100% |  23.4 MiB/s | 552.0 KiB |  00m00s
+[ 67/422] Installing gsettings-desktop- 100% | 609.0 MiB/s |   6.7 MiB |  00m00s
+[ 68/422] Installing spirv-tools-libs-0 100% | 353.8 MiB/s |   6.0 MiB |  00m00s
+[ 69/422] Installing libedit-0:3.1-60.2 100% | 137.7 MiB/s | 282.0 KiB |  00m00s
+[ 70/422] Installing bubblewrap-0:0.13. 100% |   7.3 MiB/s | 186.0 KiB |  00m00s
+[ 71/422] Installing xml-common-0:0.6.3 100% |  26.4 MiB/s |  81.1 KiB |  00m00s
+[ 72/422] Installing libxshmfence-0:1.3 100% |  34.0 MiB/s |  69.6 KiB |  00m00s
+[ 73/422] Installing libxslt-0:1.1.43-1 100% |  23.4 MiB/s | 551.1 KiB |  00m00s
+[ 74/422] Installing libwayland-egl-0:1 100% |  33.9 MiB/s |  69.5 KiB |  00m00s
+[ 75/422] Installing libepoxy-0:1.5.10- 100% | 312.7 MiB/s |   1.3 MiB |  00m00s
+[ 76/422] Installing jbigkit-libs-0:2.1 100% |  89.5 MiB/s | 183.3 KiB |  00m00s
+[ 77/422] Installing imath-0:3.1.12-9.f 100% |  95.2 MiB/s | 389.8 KiB |  00m00s
+[ 78/422] Installing xkeyboard-config-0 100% | 239.7 MiB/s |   6.5 MiB |  00m00s
+[ 79/422] Installing shared-mime-info-0 100% |  96.4 MiB/s |   3.3 MiB |  00m00s
+[ 80/422] Installing libdbusmenu-0:16.0 100% | 180.4 MiB/s | 554.3 KiB |  00m00s
+[ 81/422] Installing libxkbcommon-0:1.1 100% |  92.4 MiB/s | 473.3 KiB |  00m00s
+[ 82/422] Installing iso-codes-0:4.20.1 100% | 563.3 MiB/s |  22.5 MiB |  00m00s
+[ 83/422] Installing adobe-mappings-cma 100% | 142.9 MiB/s | 585.2 KiB |  00m00s
+[ 84/422] Installing libdvdnav-0:7.0.0- 100% |  79.3 MiB/s | 162.5 KiB |  00m00s
+[ 85/422] Installing hunspell-0:1.7.6-1 100% |  60.1 MiB/s |   1.4 MiB |  00m00s
+[ 86/422] Installing enchant2-0:2.8.22- 100% |  15.9 MiB/s | 358.7 KiB |  00m00s
+[ 87/422] Installing libpciaccess-0:0.1 100% |  36.1 MiB/s |  73.9 KiB |  00m00s
+[ 88/422] Installing libdrm-0:2.4.134-2 100% | 107.5 MiB/s | 770.8 KiB |  00m00s
+[ 89/422] Installing osinfo-db-0:202512 100% |  72.1 MiB/s |   4.4 MiB |  00m00s
+[ 90/422] Installing upower-libs-0:1.91 100% |  74.7 MiB/s | 229.5 KiB |  00m00s
+[ 91/422] Installing libshout-0:2.4.6-1 100% |  10.8 MiB/s | 232.9 KiB |  00m00s
+[ 92/422] Installing nss-softokn-freebl 100% | 196.1 MiB/s |   1.0 MiB |  00m00s
+[ 93/422] Installing nss-softokn-0:3.13 100% | 327.5 MiB/s |   2.3 MiB |  00m00s
+[ 94/422] Installing nss-sysinit-0:3.13 100% |   3.5 MiB/s |  71.1 KiB |  00m00s
+[ 95/422] Installing nss-0:3.135.0-1.fc 100% | 164.5 MiB/s |   2.0 MiB |  00m00s
+[ 96/422] Installing hunspell-en-AU-0:0 100% | 163.6 MiB/s | 502.5 KiB |  00m00s
+[ 97/422] Installing hunspell-en-CA-0:0 100% | 244.2 MiB/s | 500.0 KiB |  00m00s
+[ 98/422] Installing hunspell-en-GB-0:0 100% | 177.1 MiB/s | 543.9 KiB |  00m00s
+[ 99/422] Installing javascriptcoregtk4 100% | 413.9 MiB/s |  31.9 MiB |  00m00s
+[100/422] Installing libgusb-0:0.4.9-6. 100% |  59.8 MiB/s | 183.6 KiB |  00m00s
+[101/422] Installing colord-libs-0:1.4. 100% | 237.5 MiB/s | 972.7 KiB |  00m00s
+[102/422] Installing xdg-dbus-proxy-0:0 100% |   4.7 MiB/s | 101.1 KiB |  00m00s
+[103/422] Installing dbus-tools-1:1.16. 100% |  13.1 MiB/s | 281.9 KiB |  00m00s
+[104/422] Installing urw-base35-bookman 100% | 273.0 MiB/s |   1.4 MiB |  00m00s
+[105/422] Installing urw-base35-c059-fo 100% | 279.0 MiB/s |   1.4 MiB |  00m00s
+[106/422] Installing urw-base35-d050000 100% |  83.4 MiB/s |  85.4 KiB |  00m00s
+[107/422] Installing urw-base35-gothic- 100% | 290.7 MiB/s |   1.2 MiB |  00m00s
+[108/422] Installing urw-base35-nimbus- 100% | 263.0 MiB/s |   1.1 MiB |  00m00s
+[109/422] Installing urw-base35-nimbus- 100% | 273.2 MiB/s |   1.4 MiB |  00m00s
+[110/422] Installing urw-base35-nimbus- 100% | 299.3 MiB/s |   2.4 MiB |  00m00s
+[111/422] Installing urw-base35-p052-fo 100% | 297.5 MiB/s |   1.5 MiB |  00m00s
+[112/422] Installing urw-base35-standar 100% |  64.4 MiB/s |  66.0 KiB |  00m00s
+[113/422] Installing urw-base35-z003-fo 100% | 191.3 MiB/s | 391.8 KiB |  00m00s
+[114/422] Installing urw-base35-fonts-0 100% |   5.5 MiB/s |   5.6 KiB |  00m00s
+[115/422] Installing abattis-cantarell- 100% |  94.9 MiB/s | 194.4 KiB |  00m00s
+[116/422] Installing google-droid-sans- 100% | 312.9 MiB/s |   6.3 MiB |  00m00s
+[117/422] Installing LibRaw-0:0.22.3-1. 100% | 351.8 MiB/s |   2.5 MiB |  00m00s
+[118/422] Installing exempi-0:2.6.4-10. 100% |  54.1 MiB/s |   1.3 MiB |  00m00s
+[119/422] Installing aribb24-0:1.0.3^20 100% |  68.6 MiB/s | 140.5 KiB |  00m00s
+[120/422] Installing zvbi-0:0.2.46-1.fc 100% |  46.0 MiB/s |   1.3 MiB |  00m00s
+[121/422] Installing libultrahdr-0:1.4. 100% | 113.7 MiB/s | 349.3 KiB |  00m00s
+[122/422] Installing libyuv-0:0-0.63.20 100% | 144.7 MiB/s | 592.6 KiB |  00m00s
+[123/422] Installing libavif-0:1.3.0-7. 100% |  92.1 MiB/s | 283.0 KiB |  00m00s
+[124/422] Installing libv4l-0:1.32.0-4. 100% | 164.5 MiB/s | 673.9 KiB |  00m00s
+[125/422] Installing openssh-0:10.6p1-1 100% |  69.3 MiB/s |   1.6 MiB |  00m00s
+[126/422] Installing openssh-clients-0: 100% |  78.0 MiB/s |   2.6 MiB |  00m00s
+[127/422] Installing git-core-0:2.56.1- 100% | 355.6 MiB/s |  27.0 MiB |  00m00s
+[128/422] Installing git-core-doc-0:2.5 100% |   1.0 GiB/s |  19.3 MiB |  00m00s
+[129/422] Installing libsrtp-0:2.8.0-3. 100% |  83.5 MiB/s | 171.0 KiB |  00m00s
+[130/422] Installing libssh2-0:1.11.1-1 100% | 172.0 MiB/s | 352.2 KiB |  00m00s
+[131/422] Installing llhttp-0:9.4.4-1.f 100% |  75.5 MiB/s | 154.6 KiB |  00m00s
+[132/422] Installing libgit2_1.9-0:1.9. 100% | 268.9 MiB/s |   1.3 MiB |  00m00s
+[133/422] Installing libdisplay-info-0: 100% | 130.8 MiB/s | 267.9 KiB |  00m00s
+[134/422] Installing oniguruma-0:6.9.10 100% | 250.3 MiB/s | 768.8 KiB |  00m00s
+[135/422] Installing faad2-libs-1:2.11. 100% | 177.2 MiB/s | 544.5 KiB |  00m00s
+[136/422] Installing taglib-0:2.3.2-3.f 100% | 277.1 MiB/s |   1.7 MiB |  00m00s
+[137/422] Installing lpcnetfreedv-0:0.5 100% | 594.4 MiB/s |  14.9 MiB |  00m00s
+[138/422] Installing codec2-0:1.2.0-10. 100% | 274.6 MiB/s |   1.4 MiB |  00m00s
+[139/422] Installing soxr-0:0.1.3-22.fc 100% | 101.9 MiB/s | 208.8 KiB |  00m00s
+[140/422] Installing xvidcore-0:1.3.7-2 100% | 222.0 MiB/s | 682.0 KiB |  00m00s
+[141/422] Installing xeve-libs-0:0.7.0- 100% | 254.5 MiB/s | 781.8 KiB |  00m00s
+[142/422] Installing xevd-libs-0:0.7.0- 100% | 131.3 MiB/s | 268.8 KiB |  00m00s
+[143/422] Installing vo-amrwbenc-0:0.1. 100% |  87.6 MiB/s | 179.3 KiB |  00m00s
+[144/422] Installing snappy-0:1.2.2-6.f 100% |  41.6 MiB/s |  85.3 KiB |  00m00s
+[145/422] Installing ilbc-0:3.0.4-21.fc 100% |  39.5 MiB/s |  80.9 KiB |  00m00s
+[146/422] Installing openapv-libs-0:1.1 100% |  75.8 MiB/s | 155.2 KiB |  00m00s
+[147/422] Installing gpgme-0:2.3.1-1.fc 100% |  34.1 MiB/s | 767.7 KiB |  00m00s
+[148/422] Installing gpgmepp-1:2.0.0-2. 100% | 154.5 MiB/s | 633.0 KiB |  00m00s
+[149/422] Installing poppler-data-0:0.4 100% | 288.1 MiB/s |  12.4 MiB |  00m00s
+[150/422] Installing libcue-0:2.4.4-1.f 100% |  55.7 MiB/s | 114.2 KiB |  00m00s
+[151/422] Installing soundtouch-0:2.4.0 100% |  12.8 MiB/s | 274.6 KiB |  00m00s
+[152/422] Installing openal-soft-0:1.24 100% |  61.1 MiB/s |   1.5 MiB |  00m00s
+[153/422] Installing wavpack-0:5.9.0-3. 100% |  29.8 MiB/s | 702.3 KiB |  00m00s
+[154/422] Installing inih-0:62-3.fc45.a 100% |  38.8 MiB/s |  79.6 KiB |  00m00s
+[155/422] Installing inih-cpp-0:62-3.fc 100% |  33.4 MiB/s |  68.5 KiB |  00m00s
+[156/422] Installing exiv2-libs-0:0.28. 100% | 317.2 MiB/s |   2.9 MiB |  00m00s
+[157/422] Installing libgexiv2-0:0.16.2 100% | 123.6 MiB/s | 253.0 KiB |  00m00s
+[158/422] Installing uchardet-0:0.0.8-1 100% |  15.3 MiB/s | 345.5 KiB |  00m00s
+[159/422] Installing totem-pl-parser-0: 100% |  85.0 MiB/s | 434.9 KiB |  00m00s
+[160/422] Installing tinyxml2-0:11.0.0- 100% |  71.2 MiB/s | 145.9 KiB |  00m00s
+[161/422] Installing libzen-0:0.4.41-11 100% | 111.1 MiB/s | 341.3 KiB |  00m00s
+[162/422] Installing libmediainfo-0:26. 100% | 355.8 MiB/s |   9.6 MiB |  00m00s
+[163/422] Installing giflib-0:6.1.3-3.f 100% |  10.5 MiB/s | 139.8 KiB |  00m00s
+[164/422] Installing sound-theme-freede 100% |  57.0 MiB/s | 467.2 KiB |  00m00s
+[165/422] Installing libcanberra-0:0.30 100% |  13.1 MiB/s | 336.4 KiB |  00m00s
+[166/422] Installing bluez-libs-0:5.88- 100% |  91.0 MiB/s | 279.5 KiB |  00m00s
+[167/422] Installing abseil-cpp-0:20260 100% | 260.3 MiB/s |   6.8 MiB |  00m00s
+[168/422] Installing webrtc-audio-proce 100% | 239.7 MiB/s | 981.9 KiB |  00m00s
+[169/422] Installing libasyncns-0:0.8-3 100% |  49.2 MiB/s | 100.7 KiB |  00m00s
+[170/422] Installing pulseaudio-libs-0: 100% | 429.6 MiB/s |   3.4 MiB |  00m00s
+[171/422] Installing libldac-0:2.0.2.6- 100% |  72.3 MiB/s | 148.1 KiB |  00m00s
+[172/422] Installing libebur128-0:1.2.6 100% |  71.0 MiB/s |  72.7 KiB |  00m00s
+[173/422] Installing fftw-libs-single-0 100% | 309.7 MiB/s |   1.9 MiB |  00m00s
+[174/422] Installing ModemManager-glib- 100% | 323.9 MiB/s |   1.6 MiB |  00m00s
+[175/422] Installing fuse-common-0:3.18 100% |   0.0   B/s | 292.0   B |  00m00s
+[176/422] Installing fuse3-0:3.18.3-1.f 100% |  10.6 MiB/s | 217.6 KiB |  00m00s
+[177/422] Installing liblerc-0:4.3.1-1. 100% | 179.0 MiB/s | 549.9 KiB |  00m00s
+[178/422] Installing libtiff-0:4.7.2-3. 100% | 215.4 MiB/s | 661.7 KiB |  00m00s
+[179/422] Installing spandsp-0:0.0.6-23 100% | 175.5 MiB/s | 898.5 KiB |  00m00s
+[180/422] Installing pipewire-libs-0:1. 100% | 277.7 MiB/s |  11.4 MiB |  00m00s
+[181/422] Installing libwmf-lite-0:0.2. 100% |  83.0 MiB/s | 170.0 KiB |  00m00s
+[182/422] Installing libpaper-1:2.1.1-1 100% |  96.1 MiB/s |  98.4 KiB |  00m00s
+[183/422] Installing libijs-0:0.35-27.f 100% | 100.1 MiB/s | 102.5 KiB |  00m00s
+[184/422] Installing jbig2dec-libs-0:0. 100% | 170.4 MiB/s | 174.4 KiB |  00m00s
+[185/422] Installing adobe-mappings-pdf 100% | 338.2 MiB/s |   4.4 MiB |  00m00s
+[186/422] Installing libopenjph-0:0.31. 100% | 159.7 MiB/s | 327.0 KiB |  00m00s
+[187/422] Installing libheif-0:1.23.7-1 100% | 295.7 MiB/s |   2.7 MiB |  00m00s
+[188/422] Installing libcloudproviders- 100% |  77.2 MiB/s | 158.1 KiB |  00m00s
+[189/422] Installing cups-filesystem-1: 100% |   1.7 MiB/s |   1.8 KiB |  00m00s
+[190/422] Installing cups-libs-1:2.4.21 100% | 238.4 MiB/s | 732.4 KiB |  00m00s
+[191/422] Installing libfontenc-0:1.1.1 100% | 112.6 MiB/s | 115.3 KiB |  00m00s
+[192/422] Installing duktape-0:2.7.0-12 100% | 219.3 MiB/s | 673.7 KiB |  00m00s
+[193/422] Installing libproxy-0:0.5.12- 100% |  82.2 MiB/s | 168.4 KiB |  00m00s
+[194/422] Installing glib-networking-0: 100% | 190.7 MiB/s | 976.5 KiB |  00m00s
+[195/422] Installing libsoup3-0:3.8.2-2 100% | 253.8 MiB/s |   1.3 MiB |  00m00s
+[196/422] Installing gssdp-0:1.6.6-3.fc 100% |  94.3 MiB/s | 193.1 KiB |  00m00s
+[197/422] Installing gupnp-0:1.6.10-4.f 100% | 157.2 MiB/s | 321.9 KiB |  00m00s
+[198/422] Installing gupnp-igd-0:1.6.0- 100% |  49.1 MiB/s | 100.6 KiB |  00m00s
+[199/422] Installing libnice-0:0.1.23-3 100% |  27.4 MiB/s | 616.9 KiB |  00m00s
+[200/422] Installing osinfo-db-tools-0: 100% |  17.3 MiB/s | 372.7 KiB |  00m00s
+[201/422] Installing libosinfo-0:1.12.0 100% |  62.9 MiB/s |   1.4 MiB |  00m00s
+[202/422] Installing llvm-filesystem-0: 100% |   1.0 MiB/s |   1.1 KiB |  00m00s
+[203/422] Installing llvm-libs-0:23.1.6 100% | 432.3 MiB/s | 140.1 MiB |  00m00s
+[204/422] Installing openssl3-libs-1:3. 100% | 356.3 MiB/s |   7.5 MiB |  00m00s
+[205/422] Installing highway-0:1.3.0-3. 100% | 368.0 MiB/s |   1.5 MiB |  00m00s
+[206/422] Installing libjxl-1:0.11.2-3. 100% | 327.1 MiB/s |   2.6 MiB |  00m00s
+[207/422] Installing hyphen-0:2.8.10-1. 100% |  93.0 MiB/s |  95.2 KiB |  00m00s
+[208/422] Installing libvisual-1:0.4.2- 100% | 239.7 MiB/s | 491.0 KiB |  00m00s
+[209/422] Installing graphene-0:1.10.8- 100% |  88.0 MiB/s | 180.2 KiB |  00m00s
+[210/422] Installing cdparanoia-libs-0: 100% | 135.5 MiB/s | 138.8 KiB |  00m00s
+[211/422] Installing google-noto-fonts- 100% |  18.1 MiB/s |  18.5 KiB |  00m00s
+[212/422] Installing google-noto-sans-v 100% | 278.3 MiB/s |   1.4 MiB |  00m00s
+[213/422] Installing default-fonts-core 100% |   8.9 MiB/s |  18.2 KiB |  00m00s
+[214/422] Installing libdatrie-0:0.2.14 100% |  92.7 MiB/s |  94.9 KiB |  00m00s
+[215/422] Installing libthai-0:0.1.30-3 100% | 269.1 MiB/s | 826.7 KiB |  00m00s
+[216/422] Installing lm_sensors-libs-0: 100% |  92.6 MiB/s |  94.9 KiB |  00m00s
+[217/422] Installing mesa-dri-drivers-0 100% | 401.7 MiB/s |  39.8 MiB |  00m00s
+[218/422] Installing mesa-libgbm-0:26.3 100% |  66.9 MiB/s |  68.5 KiB |  00m00s
+[219/422] Installing graphite2-0:1.3.14 100% |  11.2 MiB/s | 241.5 KiB |  00m00s
+[220/422] Installing freetype-0:2.14.3- 100% | 214.9 MiB/s | 880.3 KiB |  00m00s
+[221/422] Installing harfbuzz-0:15.0.0- 100% | 291.8 MiB/s |   3.2 MiB |  00m00s
+[222/422] Installing fontconfig-0:2.18. 100% |   1.3 MiB/s |   1.6 MiB |  00m01s
+[223/422] Installing poppler-0:26.08.0- 100% | 310.8 MiB/s |   3.7 MiB |  00m00s
+[224/422] Installing libaribcaption-0:1 100% | 133.3 MiB/s | 273.0 KiB |  00m00s
+[225/422] Installing libraqm-0:0.10.1-5 100% |  68.0 MiB/s |  69.6 KiB |  00m00s
+[226/422] Installing harfbuzz-icu-0:15. 100% |  66.6 MiB/s |  68.2 KiB |  00m00s
+[227/422] Installing libXfont2-0:2.0.10 100% | 185.2 MiB/s | 379.2 KiB |  00m00s
+[228/422] Installing libstemmer-0:3.2.1 100% | 230.0 MiB/s | 471.0 KiB |  00m00s
+[229/422] Installing libtinysparql-0:3. 100% | 220.2 MiB/s |   1.1 MiB |  00m00s
+[230/422] Installing libdeflate-0:1.27- 100% | 164.4 MiB/s | 168.3 KiB |  00m00s
+[231/422] Installing openexr-libs-0:3.4 100% | 355.8 MiB/s |   3.2 MiB |  00m00s
+[232/422] Installing libevdev-0:1.13.7- 100% | 131.9 MiB/s | 135.1 KiB |  00m00s
+[233/422] Installing hidapi-0:0.15.0-4. 100% |  90.2 MiB/s | 184.7 KiB |  00m00s
+[234/422] Installing libmanette-0:0.2.1 100% | 209.4 MiB/s | 428.9 KiB |  00m00s
+[235/422] Installing libwayland-server- 100% |  66.3 MiB/s | 135.7 KiB |  00m00s
+[236/422] Installing libsecret-0:0.21.8 100% |  21.9 MiB/s | 582.9 KiB |  00m00s
+[237/422] Installing adwaita-icon-theme 100% |  29.0 MiB/s |   2.4 MiB |  00m00s
+[238/422] Installing adwaita-cursor-the 100% | 571.4 MiB/s |  11.4 MiB |  00m00s
+[239/422] Installing adwaita-icon-theme 100% |  27.2 MiB/s |   1.0 MiB |  00m00s
+[240/422] Installing hicolor-icon-theme 100% |   8.0 MiB/s | 179.7 KiB |  00m00s
+[241/422] Installing libuv-1:1.52.1-2.f 100% | 201.6 MiB/s | 619.3 KiB |  00m00s
+[242/422] Installing nodejs22-libs-1:22 100% | 424.9 MiB/s |  73.5 MiB |  00m00s
+[243/422] Installing nodejs-1:22.23.4-5 100% |   7.0 MiB/s | 142.8 KiB |  00m00s
+[244/422] Installing nodejs22-1:22.23.4 100% |  16.2 MiB/s | 347.6 KiB |  00m00s
+[245/422] Installing nodejs-npm-2:10.9. 100% |   1.1 MiB/s |  26.3 KiB |  00m00s
+[246/422] Installing nodejs22-npm-2:10. 100% |  51.2 MiB/s |   8.6 MiB |  00m00s
+[247/422] Installing ncurses-0:6.6-3.fc 100% |  32.6 MiB/s | 902.4 KiB |  00m00s
+[248/422] Installing groff-base-0:1.24. 100% |  95.9 MiB/s |   4.5 MiB |  00m00s
+[249/422] Installing perl-Digest-0:1.20 100% |  36.1 MiB/s |  37.0 KiB |  00m00s
+[250/422] Installing perl-Digest-MD5-0: 100% | 103.0 MiB/s | 105.5 KiB |  00m00s
+[251/422] Installing perl-FileHandle-0: 100% |   9.6 MiB/s |   9.8 KiB |  00m00s
+[252/422] Installing perl-B-0:1.92-527. 100% | 182.6 MiB/s | 560.9 KiB |  00m00s
+[253/422] Installing perl-libnet-0:3.18 100% |  97.7 MiB/s | 300.1 KiB |  00m00s
+[254/422] Installing perl-Data-Dumper-0 100% |  67.1 MiB/s | 137.4 KiB |  00m00s
+[255/422] Installing perl-Unicode-Norma 100% | 257.2 MiB/s | 526.8 KiB |  00m00s
+[256/422] Installing perl-MIME-Base32-0 100% |  31.4 MiB/s |  32.2 KiB |  00m00s
+[257/422] Installing perl-URI-0:5.40-1. 100% |  57.0 MiB/s | 292.0 KiB |  00m00s
+[258/422] Installing perl-AutoLoader-0: 100% |  20.5 MiB/s |  21.0 KiB |  00m00s
+[259/422] Installing perl-IO-Socket-IP- 100% |  99.9 MiB/s | 102.3 KiB |  00m00s
+[260/422] Installing perl-IO-Socket-SSL 100% | 238.0 MiB/s | 731.0 KiB |  00m00s
+[261/422] Installing perl-Net-SSLeay-0: 100% | 180.3 MiB/s |   1.4 MiB |  00m00s
+[262/422] Installing perl-if-0:0.61.000 100% |   6.1 MiB/s |   6.2 KiB |  00m00s
+[263/422] Installing perl-Text-Tabs+Wra 100% |  23.3 MiB/s |  23.9 KiB |  00m00s
+[264/422] Installing perl-Pod-Escapes-1 100% |  25.3 MiB/s |  25.9 KiB |  00m00s
+[265/422] Installing perl-Time-Local-2: 100% |  68.9 MiB/s |  70.6 KiB |  00m00s
+[266/422] Installing perl-Time-HiRes-4: 100% | 150.1 MiB/s | 153.7 KiB |  00m00s
+[267/422] Installing perl-File-Path-0:2 100% |  62.9 MiB/s |  64.4 KiB |  00m00s
+[268/422] Installing perl-locale-0:1.13 100% |   6.4 MiB/s |   6.5 KiB |  00m00s
+[269/422] Installing perl-HTTP-Tiny-0:0 100% |  80.3 MiB/s | 164.5 KiB |  00m00s
+[270/422] Installing perl-Pod-Simple-1: 100% | 140.3 MiB/s | 574.8 KiB |  00m00s
+[271/422] Installing perl-File-Temp-1:0 100% | 161.6 MiB/s | 165.5 KiB |  00m00s
+[272/422] Installing perl-Class-Struct- 100% |  25.3 MiB/s |  25.9 KiB |  00m00s
+[273/422] Installing perl-IPC-Open3-0:1 100% |  27.8 MiB/s |  28.5 KiB |  00m00s
+[274/422] Installing perl-Term-Cap-0:1. 100% |  29.8 MiB/s |  30.6 KiB |  00m00s
+[275/422] Installing perl-Term-ANSIColo 100% |  96.8 MiB/s |  99.1 KiB |  00m00s
+[276/422] Installing perl-POSIX-0:2.26- 100% | 128.3 MiB/s | 262.7 KiB |  00m00s
+[277/422] Installing perl-Pod-Perldoc-0 100% |   7.9 MiB/s | 169.4 KiB |  00m00s
+[278/422] Installing perl-podlators-1:6 100% |  16.2 MiB/s | 331.1 KiB |  00m00s
+[279/422] Installing perl-File-stat-0:1 100% |  13.9 MiB/s |  14.2 KiB |  00m00s
+[280/422] Installing perl-Socket-4:2.04 100% |  72.2 MiB/s | 147.8 KiB |  00m00s
+[281/422] Installing perl-SelectSaver-0 100% |   2.5 MiB/s |   2.5 KiB |  00m00s
+[282/422] Installing perl-Symbol-0:1.09 100% |   7.1 MiB/s |   7.3 KiB |  00m00s
+[283/422] Installing perl-Pod-Usage-4:2 100% |   4.3 MiB/s |  87.8 KiB |  00m00s
+[284/422] Installing perl-IO-0:1.56-527 100% |  95.5 MiB/s | 195.6 KiB |  00m00s
+[285/422] Installing perl-overloading-0 100% |   5.4 MiB/s |   5.5 KiB |  00m00s
+[286/422] Installing perl-mro-0:1.30-52 100% |  80.7 MiB/s |  82.6 KiB |  00m00s
+[287/422] Installing perl-Fcntl-0:1.20- 100% |  91.6 MiB/s |  93.8 KiB |  00m00s
+[288/422] Installing perl-base-0:2.27-5 100% |  12.7 MiB/s |  13.0 KiB |  00m00s
+[289/422] Installing perl-Text-ParseWor 100% |  14.2 MiB/s |  14.6 KiB |  00m00s
+[290/422] Installing perl-File-Basename 100% |  14.3 MiB/s |  14.6 KiB |  00m00s
+[291/422] Installing perl-Getopt-Long-1 100% | 143.8 MiB/s | 147.2 KiB |  00m00s
+[292/422] Installing perl-Storable-1:3. 100% | 119.4 MiB/s | 244.5 KiB |  00m00s
+[293/422] Installing perl-parent-1:0.24 100% |  10.7 MiB/s |  11.0 KiB |  00m00s
+[294/422] Installing perl-MIME-Base64-0 100% |  46.9 MiB/s |  96.1 KiB |  00m00s
+[295/422] Installing perl-Getopt-Std-0: 100% |  12.7 MiB/s |  13.0 KiB |  00m00s
+[296/422] Installing perl-overload-0:1. 100% |  70.3 MiB/s |  72.0 KiB |  00m00s
+[297/422] Installing perl-vars-0:1.05-5 100% |   4.2 MiB/s |   4.3 KiB |  00m00s
+[298/422] Installing perl-Scalar-List-U 100% |  51.0 MiB/s | 156.6 KiB |  00m00s
+[299/422] Installing perl-Errno-0:1.39- 100% |   8.6 MiB/s |   8.8 KiB |  00m00s
+[300/422] Installing perl-constant-0:1. 100% |  26.8 MiB/s |  27.4 KiB |  00m00s
+[301/422] Installing perl-Encode-4:3.24 100% | 146.8 MiB/s |   4.8 MiB |  00m00s
+[302/422] Installing perl-DynaLoader-0: 100% |  31.7 MiB/s |  32.5 KiB |  00m00s
+[303/422] Installing perl-PathTools-0:3 100% | 111.6 MiB/s | 228.6 KiB |  00m00s
+[304/422] Installing perl-Carp-0:1.54-5 100% |  46.6 MiB/s |  47.7 KiB |  00m00s
+[305/422] Installing perl-Exporter-0:5. 100% |  18.1 MiB/s |  55.5 KiB |  00m00s
+[306/422] Installing perl-libs-4:5.44.0 100% | 193.1 MiB/s |  12.2 MiB |  00m00s
+[307/422] Installing perl-interpreter-4 100% |   2.3 MiB/s | 177.5 KiB |  00m00s
+[308/422] Installing perl-TermReadKey-0 100% |  53.8 MiB/s | 110.1 KiB |  00m00s
+[309/422] Installing perl-lib-0:0.65-52 100% |   8.7 MiB/s |   8.9 KiB |  00m00s
+[310/422] Installing perl-Error-1:0.170 100% |  79.1 MiB/s |  81.0 KiB |  00m00s
+[311/422] Installing git-0:2.56.1-1.fc4 100% |  57.6 MiB/s |  59.0 KiB |  00m00s
+[312/422] Installing perl-Git-0:2.56.1- 100% |  63.9 MiB/s |  65.4 KiB |  00m00s
+[313/422] Installing python-pip-wheel-0 100% | 623.2 MiB/s |   1.2 MiB |  00m00s
+[314/422] Installing mpdecimal-0:4.0.1- 100% |  39.4 MiB/s | 282.7 KiB |  00m00s
+[315/422] Installing python3-libs-0:3.1 100% | 223.0 MiB/s |  50.4 MiB |  00m00s
+[316/422] Installing python3-0:3.15.3-1 100% |   4.2 MiB/s |  86.5 KiB |  00m00s
+[317/422] Installing gstreamer1-0:1.28. 100% | 113.9 MiB/s |   5.9 MiB |  00m00s
+>>> Running sysusers scriptlet: dbus-common-1:1.16.6-1.fc45.noarch
+>>> Finished sysusers scriptlet: dbus-common-1:1.16.6-1.fc45.noarch
+>>> Scriptlet output:
+>>> Creating group 'dbus' with GID 81.
+>>> Creating user 'dbus' (System Message Bus) with UID 81 and GID 81.
+>>> 
+[318/422] Installing dbus-common-1:1.16 100% |   1.3 MiB/s |  13.6 KiB |  00m00s
+[319/422] Installing dbus-daemon-1:1.16 100% |  21.9 MiB/s | 673.3 KiB |  00m00s
+[320/422] Installing liblqr-1-0:0.4.2-3 100% |  54.0 MiB/s | 110.5 KiB |  00m00s
+[321/422] Installing fftw-libs-double-0 100% | 256.5 MiB/s |   1.8 MiB |  00m00s
+[322/422] Installing liblastlog2-0:2.42 100% |  22.8 MiB/s | 139.9 KiB |  00m00s
+[323/422] Installing libfdisk-0:2.42.4- 100% | 102.5 MiB/s | 419.9 KiB |  00m00s
+[324/422] Installing util-linux-0:2.42. 100% | 116.8 MiB/s |   7.0 MiB |  00m00s
+[325/422] Installing libunwind-0:1.8.3- 100% |  86.6 MiB/s | 354.8 KiB |  00m00s
+[326/422] Installing libXdmcp-0:1.1.5-6 100% |  60.4 MiB/s | 123.7 KiB |  00m00s
+[327/422] Installing libX11-common-0:1. 100% |  69.7 MiB/s |   1.2 MiB |  00m00s
+[328/422] Installing libX11-0:1.8.13-3. 100% | 268.6 MiB/s |   1.3 MiB |  00m00s
+[329/422] Installing libXext-0:1.3.6-6. 100% | 143.6 MiB/s | 147.0 KiB |  00m00s
+[330/422] Installing libXrender-0:0.9.1 100% |  69.5 MiB/s |  71.2 KiB |  00m00s
+[331/422] Installing libXfixes-0:6.0.1- 100% |  69.9 MiB/s |  71.6 KiB |  00m00s
+[332/422] Installing libXi-0:1.8.4-1.fc 100% | 134.4 MiB/s | 137.6 KiB |  00m00s
+[333/422] Installing libXt-0:1.3.1-5.fc 100% | 233.7 MiB/s | 478.6 KiB |  00m00s
+[334/422] Installing libXtst-0:1.2.5-5. 100% |  72.8 MiB/s |  74.5 KiB |  00m00s
+[335/422] Installing libXdamage-0:1.1.6 100% |  94.9 MiB/s |  97.1 KiB |  00m00s
+[336/422] Installing mesa-libEGL-0:26.3 100% | 192.9 MiB/s | 395.0 KiB |  00m00s
+[337/422] Installing libglvnd-egl-1:1.7 100% |  34.4 MiB/s |  70.4 KiB |  00m00s
+[338/422] Installing libglvnd-gles-1:1. 100% | 193.1 MiB/s | 395.5 KiB |  00m00s
+[339/422] Installing libXmu-0:1.2.1-6.f 100% | 129.5 MiB/s | 265.1 KiB |  00m00s
+[340/422] Installing xorg-x11-xauth-1:1 100% |   3.4 MiB/s |  77.4 KiB |  00m00s
+[341/422] Installing libgs-0:10.07.1-5. 100% | 388.8 MiB/s |  24.1 MiB |  00m00s
+[342/422] Installing libXcursor-0:1.2.3 100% |  34.7 MiB/s |  71.1 KiB |  00m00s
+[343/422] Installing libXrandr-0:1.5.4- 100% |  71.1 MiB/s |  72.8 KiB |  00m00s
+[344/422] Installing libXft-0:2.3.8-11. 100% | 189.3 MiB/s | 193.8 KiB |  00m00s
+[345/422] Installing libXinerama-0:1.1. 100% |  70.3 MiB/s |  72.0 KiB |  00m00s
+[346/422] Installing libXxf86vm-0:1.1.6 100% |  68.8 MiB/s |  70.4 KiB |  00m00s
+[347/422] Installing mesa-libGL-0:26.3. 100% | 194.9 MiB/s | 399.1 KiB |  00m00s
+[348/422] Installing libglvnd-glx-1:1.7 100% | 340.6 MiB/s |   1.0 MiB |  00m00s
+[349/422] Installing libva-0:2.24.1-2.f 100% | 183.0 MiB/s | 562.2 KiB |  00m00s
+[350/422] Installing libXv-0:1.0.13-5.f 100% |  69.5 MiB/s |  71.1 KiB |  00m00s
+[351/422] Installing libvdpau-0:1.5-12. 100% |  68.7 MiB/s |  70.3 KiB |  00m00s
+[352/422] Installing libavutil-free-0:9 100% | 212.9 MiB/s | 871.9 KiB |  00m00s
+[353/422] Installing libswresample-free 100% |  76.0 MiB/s | 155.7 KiB |  00m00s
+[354/422] Installing libxkbfile-0:1.1.3 100% | 118.7 MiB/s | 243.1 KiB |  00m00s
+[355/422] Installing xkbcomp-0:1.5.0-3. 100% |   9.8 MiB/s | 210.0 KiB |  00m00s
+[356/422] Installing xorg-x11-server-co 100% | 125.2 MiB/s | 128.2 KiB |  00m00s
+[357/422] Installing libXcomposite-0:0. 100% |  95.7 MiB/s |  98.0 KiB |  00m00s
+[358/422] Installing xprop-0:1.2.8-6.fc 100% |   3.9 MiB/s |  79.9 KiB |  00m00s
+[359/422] Installing at-spi2-core-0:2.6 100% | 240.7 MiB/s |   1.7 MiB |  00m00s
+[360/422] Installing atk-0:2.62.2-1.fc4 100% | 145.6 MiB/s | 298.2 KiB |  00m00s
+[361/422] Installing at-spi2-atk-0:2.62 100% | 176.6 MiB/s | 361.8 KiB |  00m00s
+[362/422] Installing lzo-0:2.10-17.fc45 100% | 160.6 MiB/s | 164.5 KiB |  00m00s
+[363/422] Installing cairo-0:1.18.6-1.f 100% | 297.5 MiB/s |   1.8 MiB |  00m00s
+[364/422] Installing pango-0:1.58.3-1.f 100% |  46.7 MiB/s |   1.2 MiB |  00m00s
+[365/422] Installing gstreamer1-plugins 100% | 274.2 MiB/s |   8.5 MiB |  00m00s
+[366/422] Installing cairo-gobject-0:1. 100% |  66.3 MiB/s |  67.9 KiB |  00m00s
+[367/422] Installing gdk-pixbuf2-0:2.44 100% | 108.0 MiB/s |   2.7 MiB |  00m00s
+[368/422] Installing librsvg2-0:2.63.4- 100% | 331.5 MiB/s |   4.6 MiB |  00m00s
+[369/422] Installing glycin-loaders-0:2 100% | 436.3 MiB/s |  13.5 MiB |  00m00s
+[370/422] Installing glycin-libs-0:2.2. 100% | 316.9 MiB/s |   4.4 MiB |  00m00s
+[371/422] Installing ImageMagick-libs-1 100% | 255.6 MiB/s |  14.3 MiB |  00m00s
+[372/422] Installing libavcodec-free-0: 100% | 331.4 MiB/s |   9.6 MiB |  00m00s
+[373/422] Installing gtk-update-icon-ca 100% |   4.6 MiB/s |  95.2 KiB |  00m00s
+[374/422] Installing gtk3-0:3.24.52-7.f 100% | 325.4 MiB/s |  23.1 MiB |  00m00s
+[375/422] Installing libdbusmenu-gtk3-0 100% |  67.2 MiB/s | 137.5 KiB |  00m00s
+[376/422] Installing libayatana-ido-gtk 100% | 148.9 MiB/s | 305.0 KiB |  00m00s
+[377/422] Installing libayatana-indicat 100% |  84.1 MiB/s | 172.2 KiB |  00m00s
+[378/422] Installing libayatana-appindi 100% |  72.8 MiB/s | 149.2 KiB |  00m00s
+[379/422] Installing webkit2gtk4.1-0:2. 100% | 434.3 MiB/s |  93.8 MiB |  00m00s
+[380/422] Installing libnotify-0:0.8.9- 100% |   4.2 MiB/s | 190.2 KiB |  00m00s
+>>> Running sysusers scriptlet: geoclue2-0:2.8.2-2.fc45.aarch64
+>>> Finished sysusers scriptlet: geoclue2-0:2.8.2-2.fc45.aarch64
+>>> Scriptlet output:
+>>> Creating group 'geoclue' with GID 999.
+>>> Creating user 'geoclue' (n/a) with UID 999 and GID 999.
+>>> 
+[381/422] Installing geoclue2-0:2.8.2-2 100% |  48.2 MiB/s | 493.1 KiB |  00m00s
+[382/422] Installing xdg-desktop-portal 100% | 139.7 MiB/s |   2.1 MiB |  00m00s
+[383/422] Installing libgsf-0:1.14.61-2 100% |  41.1 MiB/s |   1.1 MiB |  00m00s
+[384/422] Installing gstreamer1-plugins 100% | 243.1 MiB/s |   4.4 MiB |  00m00s
+[385/422] Installing libgxps-0:0.3.2-13 100% | 118.2 MiB/s | 242.0 KiB |  00m00s
+[386/422] Installing poppler-glib-0:26. 100% | 219.7 MiB/s | 674.9 KiB |  00m00s
+[387/422] Installing emacs-filesystem-1 100% | 793.0 KiB/s | 812.0   B |  00m00s
+[388/422] Installing desktop-file-utils 100% |  15.0 MiB/s | 322.1 KiB |  00m00s
+[389/422] Installing open-download-mana 100% |   1.2 KiB/s | 100.0   B |  00m00s
+[390/422] Installing localsearch-0:3.12 100% | 112.0 MiB/s |   4.7 MiB |  00m00s
+[391/422] Installing gstreamer1-plugins 100% | 182.5 MiB/s |  12.8 MiB |  00m00s
+[392/422] Installing xdg-desktop-portal 100% |  63.6 MiB/s | 521.0 KiB |  00m00s
+[393/422] Installing libcanberra-gtk3-0 100% |   8.4 MiB/s | 206.1 KiB |  00m00s
+[394/422] Installing libheif-ffmpeg-0:1 100% |  33.5 MiB/s |  68.6 KiB |  00m00s
+[395/422] Installing ImageMagick-1:7.1. 100% |   6.7 MiB/s | 144.7 KiB |  00m00s
+[396/422] Installing gstreamer1-plugins 100% | 270.1 MiB/s |   9.2 MiB |  00m00s
+[397/422] Installing xorg-x11-server-Xv 100% |  73.6 MiB/s |   1.8 MiB |  00m00s
+[398/422] Installing dbus-x11-1:1.16.6- 100% |   3.6 MiB/s |  72.8 KiB |  00m00s
+[399/422] Installing libcanberra-backen 100% |  66.2 MiB/s |  67.8 KiB |  00m00s
+[400/422] Installing python-unversioned 100% |  21.8 KiB/s | 424.0   B |  00m00s
+[401/422] Installing python3-html2text- 100% |  13.3 MiB/s | 299.2 KiB |  00m00s
+[402/422] Installing perl-NDBM_File-0:1 100% |  35.8 MiB/s |  73.4 KiB |  00m00s
+[403/422] Installing nodejs22-full-i18n 100% | 405.2 MiB/s |  31.6 MiB |  00m00s
+[404/422] Installing tinysparql-0:3.12. 100% |  85.2 MiB/s |   2.6 MiB |  00m00s
+[405/422] Installing mesa-vulkan-driver 100% | 562.8 MiB/s | 124.4 MiB |  00m00s
+[406/422] Installing libcanberra-backen 100% |  66.3 MiB/s |  67.9 KiB |  00m00s
+[407/422] Installing libcanberra-backen 100% |  66.2 MiB/s |  67.8 KiB |  00m00s
+[408/422] Installing exiv2-0:0.28.9-1.f 100% | 359.3 MiB/s |  12.2 MiB |  00m00s
+[409/422] Installing bat-0:0.26.1-4.fc4 100% | 153.4 MiB/s |   4.9 MiB |  00m00s
+[410/422] Installing hunspell-en-0:0.20 100% |   6.5 MiB/s |  13.3 KiB |  00m00s
+[411/422] Installing less-color-0:710-2 100% | 139.6 KiB/s |   2.7 KiB |  00m00s
+[412/422] Installing icu-tzdata-0:2026f 100% | 234.4 MiB/s |   1.2 MiB |  00m00s
+[413/422] Installing dconf-0:51.0-1.fc4 100% |  14.1 MiB/s | 376.0 KiB |  00m00s
+[414/422] Installing open-sans-fonts-0: 100% | 347.8 MiB/s |   2.1 MiB |  00m00s
+[415/422] Installing adwaita-mono-fonts 100% | 398.2 MiB/s |   5.6 MiB |  00m00s
+[416/422] Installing adwaita-sans-fonts 100% | 245.6 MiB/s |   1.7 MiB |  00m00s
+[417/422] Installing openssl-1:4.0.4-1. 100% |  77.4 MiB/s |   2.0 MiB |  00m00s
+[418/422] Installing 7zip-0:26.06-1.fc4 100% | 110.1 MiB/s |   3.2 MiB |  00m00s
+[419/422] Installing unzip-0:6.0-71.fc4 100% |  20.1 MiB/s | 473.4 KiB |  00m00s
+[420/422] Installing nodejs22-docs-1:22 100% |   1.6 GiB/s |  49.9 MiB |  00m00s
+[421/422] Installing procps-ng-0:4.0.6- 100% |  67.9 MiB/s |   1.8 MiB |  00m00s
+[422/422] Removing openssl-libs-1:4.0.3 100% |   4.0   B/s |  23.0   B |  00m06s
+Warning: skipped OpenPGP checks for 1 package from repository: @commandline
+Complete!
+/usr/sbin/open-download-manager
+{"ok":true}
+e2e ok: /root/Downloads/Programs/odm-ci-533.bin matches the source (17 range requests)
+launch and download ok
